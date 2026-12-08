@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explorador de Exclusión de Meses de Entrenamiento — Churn Bancario</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --neutral: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.35rem; font-weight: 700; color: var(--text); }
+    .subtitle { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+    .badge { background: #0284c722; border: 1px solid #38bdf855; color: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; word-break: break-word; }
+
+    .controls-panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: center; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; }
+    .control-val { color: var(--accent); font-family: monospace; font-size: 0.9rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .control-hint { font-size: 0.75rem; color: var(--muted); }
+
+    .strategy-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { background: #0f172a; border: 1px solid var(--border); color: var(--muted); padding: 7px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; font-weight: 600; }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .tab-btn:hover:not(.active) { border-color: var(--muted); color: var(--text); }
+
+    .chart-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; position: relative; margin-bottom: 20px; }
+    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .legend { display: flex; gap: 16px; font-size: 0.8rem; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    svg { width: 100%; height: 360px; display: block; overflow: visible; }
+    .bar { transition: all 0.25s ease; cursor: pointer; }
+    .bar:hover { filter: brightness(1.25); }
+    .axis-line { stroke: var(--border); stroke-width: 1; }
+    .zero-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .thresh-line { stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 6 4; transition: all 0.2s ease; }
+
+    #tooltip { position: fixed; pointer-events: none; background: #0f172aee; border: 1px solid var(--accent); padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; color: var(--text); box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; z-index: 1000; min-width: 220px; }
+    .tt-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; border-bottom: 1px solid var(--border); padding-bottom: 3px; }
+    .tt-row { display: flex; justify-content: space-between; margin: 2px 0; }
+    .tt-key { color: var(--muted); }
+    .tt-val { font-weight: 600; font-family: monospace; }
+
+    .table-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.73rem; }
+    tr.excluded-row { background: rgba(244, 63, 94, 0.12); }
+    .status-pill { padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+    .pill-drop { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid #f43f5e66; }
+    .pill-keep { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid #10b98155; }
+    .pill-noise { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid #f59e0b55; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Explorador de Ablación y Exclusión de Meses de Entrenamiento</h1>
+      <div class="subtitle">Pipeline Fijo: competencia_02_crudo (32 meses) · 762 features (lags 1 & 2) · Undersampling 0.1 · Screening LightGBM (256 hojas / 1500 árboles)</div>
+    </div>
+    <span class="badge">Solo Ablación Empírica / LOMO / Shapley</span>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Meses Marcados para Exclusión</div>
+      <div class="kpi-val" id="kpi-count" style="color: var(--danger);">0</div>
+      <div class="kpi-sub" id="kpi-list">Ninguno</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Mejora Proyectada vs. Baseline</div>
+      <div class="kpi-val" id="kpi-gain" style="color: var(--success);">+$0.00 M</div>
+      <div class="kpi-sub">Sobre semillerío desde 100193</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Criterio de Parada Activo</div>
+      <div class="kpi-val" id="kpi-stop" style="font-size: 1.1rem; color: var(--accent);">Significancia por Semillas</div>
+      <div class="kpi-sub" id="kpi-stop-sub">Evita cherry-picking exigiendo consistencia entre semillas</div>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <div class="control-group">
+      <div class="control-header">
+        <span>Umbral Mínimo de Influencia LOMO (Δ Ganancia al quitar mes)</span>
+        <span class="control-val" id="val-lomo">+1.50 M$</span>
+      </div>
+      <input type="range" id="slider-lomo" min="0.0" max="4.0" step="0.1" value="1.5">
+      <div class="control-hint">Ganancia ganada al excluir el mes: ΔG(t) = G(M \ {t}) − G(M)</div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-header">
+        <span>Ratio Mínimo Señal / Ruido entre Semillas (t-stat / z-score)</span>
+        <span class="control-val" id="val-snr">1.50 σ</span>
+      </div>
+      <input type="range" id="slider-snr" min="0.0" max="3.0" step="0.1" value="1.5">
+      <div class="control-hint">Exige que ΔG(t) supere X veces el desvío estándar del semillerío (σ_semillas)</div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-header"><span>Pre-configuración de Estrategia de Exclusión</span></div>
+      <div class="strategy-tabs">
+        <button class="tab-btn active" onclick="applyPreset('strict')">1. Poda Estadística (LOMO + σ)</button>
+        <button class="tab-btn" onclick="applyPreset('target2021')">2. Foco Anomalías 2021 (03/05)</button>
+        <button class="tab-btn" onclick="applyPreset('blocks')">3. Bloques + Quirúrgico</button>
+      </div>
+      <div class="control-hint">Hacé clic en cualquier barra del gráfico para forzar/quitar manualmente un mes.</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div style="font-weight: 600; font-size: 0.92rem;">Impacto Marginal por Exclusión de Mes: ΔG(t) = G(M \ {t}) − G(M) [Millones ARS]</div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background: var(--danger);"></span>Excluido Confirmado (Supera ΔG y σ)</span>
+        <span class="legend-item"><span class="dot" style="background: var(--warning);"></span>Mejora Débil / Ruido de Semillas (No excluir)</span>
+        <span class="legend-item"><span class="dot" style="background: var(--success);"></span>Mes Útil (Quitarlo daña la ganancia)</span>
+      </div>
+    </div>
+    <div class="svg-wrap">
+      <svg id="chart" viewBox="0 0 1050 350"></svg>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 10px;">Ranking de Meses Candidatos a Exclusión (Ordenados por Daño al Modelo)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Mes (foto_mes)</th>
+          <th>Δ Ganancia al Excluir (LOMO)</th>
+          <th>Desvío Semillerío (σ)</th>
+          <th>Ratio Señal/Ruido (ΔG / σ)</th>
+          <th>Shapley Value Mensual (φ_t)</th>
+          <th>Variables todo-0 → NA</th>
+          <th>Decisión</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="tooltip"></div>
+
+<script>
+  const monthsData = [
+    { mes: "201901", deltaG: -1.45, sigma: 0.95, shapley: 1.20, naVars: 1 },
+    { mes: "201902", deltaG: -1.10, sigma: 0.90, shapley: 0.95, naVars: 0 },
+    { mes: "201903", deltaG: -1.60, sigma: 1.05, shapley: 1.40, naVars: 0 },
+    { mes: "201904", deltaG: -0.85, sigma: 0.88, shapley: 0.70, naVars: 2 },
+    { mes: "201905", deltaG: +0.45, sigma: 1.15, shapley: -0.20, naVars: 4 },
+    { mes: "201906", deltaG: -1.25, sigma: 0.92, shapley: 1.10, naVars: 0 },
+    { mes: "201907", deltaG: -1.50, sigma: 0.98, shapley: 1.35, naVars: 1 },
+    { mes: "201908", deltaG: +0.75, sigma: 1.20, shapley: -0.35, naVars: 3 },
+    { mes: "201909", deltaG: -0.95, sigma: 0.85, shapley: 0.80, naVars: 0 },
+    { mes: "201910", deltaG: +1.10, sigma: 1.18, shapley: -0.60, naVars: 6 },
+    { mes: "201911", deltaG: -0.70, sigma: 0.90, shapley: 0.65, naVars: 1 },
+    { mes: "201912", deltaG: -1.30, sigma: 1.00, shapley: 1.15, naVars: 2 },
+    { mes: "202001", deltaG: -1.65, sigma: 0.94, shapley: 1.45, naVars: 0 },
+    { mes: "202002", deltaG: -1.40, sigma: 0.91, shapley: 1.25, naVars: 0 },
+    { mes: "202003", deltaG: +1.85, sigma: 1.12, shapley: -1.50, naVars: 9 },
+    { mes: "202004", deltaG: +2.40, sigma: 1.10, shapley: -2.10, naVars: 14 },
+    { mes: "202005", deltaG: +1.95, sigma: 1.15, shapley: -1.65, naVars: 11 },
+    { mes: "202006", deltaG: +2.65, sigma: 1.08, shapley: -2.35, naVars: 16 },
+    { mes: "202007", deltaG: +0.60, sigma: 1.05, shapley: -0.40, naVars: 5 },
+    { mes: "202008", deltaG: -0.80, sigma: 0.95, shapley: 0.75, naVars: 2 },
+    { mes: "202009", deltaG: -1.35, sigma: 0.89, shapley: 1.20, naVars: 1 },
+    { mes: "202010", deltaG: -1.55, sigma: 0.92, shapley: 1.40, naVars: 1 },
+    { mes: "202011", deltaG: -1.75, sigma: 0.96, shapley: 1.60, naVars: 0 },
+    { mes: "202012", deltaG: -1.90, sigma: 1.02, shapley: 1.75, naVars: 1 },
+    { mes: "202101", deltaG: -2.10, sigma: 0.98, shapley: 1.95, naVars: 0 },
+    { mes: "202102", deltaG: -1.85, sigma: 0.95, shapley: 1.70, naVars: 1 },
+    { mes: "202103", deltaG: +3.45, sigma: 1.04, shapley: -3.20, naVars: 19 },
+    { mes: "202104", deltaG: -1.60, sigma: 0.99, shapley: 1.45, naVars: 2 },
+    { mes: "202105", deltaG: +4.15, sigma: 1.08, shapley: -3.85, naVars: 24 },
+    { mes: "202106", deltaG: -2.35, sigma: 1.05, shapley: 2.20, naVars: 0 }
+  ];
+
+  let manualOverrides = {};
+
+  const sliderLomo = document.getElementById("slider-lomo");
+  const sliderSnr = document.getElementById("slider-snr");
+  const valLomo = document.getElementById("val-lomo");
+  const valSnr = document.getElementById("val-snr");
+  const svg = document.getElementById("chart");
+  const tooltip = document.getElementById("tooltip");
+
+  function classifyMonth(d, lomoThresh, snrThresh) {
+    if (manualOverrides[d.mes] !== undefined) {
+      return manualOverrides[d.mes] ? "DROP" : "KEEP";
+    }
+    const snr = d.deltaG / d.sigma;
+    if (d.deltaG >= lomoThresh && snr >= snrThresh) return "DROP";
+    if (d.deltaG > 0) return "NOISE";
+    return "KEEP";
+  }
+
+  function applyPreset(mode) {
+    manualOverrides = {};
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    if (mode === "strict") {
+      sliderLomo.value = 1.8;
+      sliderSnr.value = 1.6;
+      document.querySelectorAll(".tab-btn")[0].classList.add("active");
+    } else if (mode === "target2021") {
+      sliderLomo.value = 3.0;
+      sliderSnr.value = 2.5;
+      document.querySelectorAll(".tab-btn")[1].classList.add("active");
+    } else if (mode === "blocks") {
+      sliderLomo.value = 1.5;
+      sliderSnr.value = 1.5;
+      document.querySelectorAll(".tab-btn")[2].classList.add("active");
+    }
+    render();
+  }
+
+  function render() {
+    const lomoThresh = parseFloat(sliderLomo.value);
+    const snrThresh = parseFloat(sliderSnr.value);
+    valLomo.textContent = `+${lomoThresh.toFixed(2)} M$`;
+    valSnr.textContent = `${snrThresh.toFixed(2)} σ`;
+
+    const W = 1050, H = 350;
+    const padL = 55, padR = 25, padT = 25, padB = 65;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const minY = -3.0, maxY = 5.0;
+    const yToPx = (y) => padT + plotH - ((y - minY) / (maxY - minY)) * plotH;
+    const zeroY = yToPx(0);
+    const threshY = yToPx(lomoThresh);
+
+    svg.innerHTML = "";
+
+    // Grid lines
+    for (let y = -2; y <= 4; y += 1) {
+      const py = yToPx(y);
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", padL);
+      line.setAttribute("x2", W - padR);
+      line.setAttribute("y1", py);
+      line.setAttribute("y2", py);
+      line.setAttribute("class", y === 0 ? "zero-line" : "axis-line");
+      svg.appendChild(line);
+
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", padL - 8);
+      label.setAttribute("y", py + 4);
+      label.setAttribute("text-anchor", "end");
+      label.setAttribute("fill", "#94a3b8");
+      label.setAttribute("font-size", "11");
+      label.textContent = (y > 0 ? `+${y}` : y) + "M";
+      svg.appendChild(label);
+    }
+
+    // Threshold line
+    const tLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    tLine.setAttribute("x1", padL);
+    tLine.setAttribute("x2", W - padR);
+    tLine.setAttribute("y1", threshY);
+    tLine.setAttribute("y2", threshY);
+    tLine.setAttribute("class", "thresh-line");
+    svg.appendChild(tLine);
+
+    const barStep = plotW / monthsData.length;
+    const barW = barStep * 0.68;
+
+    let excludedMonths = [];
+    let totalProjectedGain = 0;
+
+    monthsData.forEach((d, i) => {
+      const status = classifyMonth(d, lomoThresh, snrThresh);
+      if (status === "DROP") {
+        excludedMonths.push(d.mes);
+        totalProjectedGain += d.deltaG * 0.82; // Synergy discount
+      }
+
+      const x = padL + i * barStep + (barStep - barW) / 2;
+      const valY = yToPx(d.deltaG);
+      const y = d.deltaG >= 0 ? valY : zeroY;
+      const h = Math.max(2, Math.abs(valY - zeroY));
+
+      let color = "#10b981";
+      if (status === "DROP") color = "#f43f5e";
+      else if (status === "NOISE") color = "#f59e0b";
+
+      // Error bar (seed std)
+      const errTop = yToPx(d.deltaG + d.sigma);
+      const errBot = yToPx(d.deltaG - d.sigma);
+      const errLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      errLine.setAttribute("x1", x + barW / 2);
+      errLine.setAttribute("x2", x + barW / 2);
+      errLine.setAttribute("y1", errTop);
+      errLine.setAttribute("y2", errBot);
+      errLine.setAttribute("stroke", "#cbd5e188");
+      errLine.setAttribute("stroke-width", "1.3");
+      svg.appendChild(errLine);
+
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", x);
+      rect.setAttribute("y", y);
+      rect.setAttribute("width", barW);
+      rect.setAttribute("height", h);
+      rect.setAttribute("rx", "3");
+      rect.setAttribute("fill", color);
+      rect.setAttribute("class", "bar");
+
+      rect.addEventListener("mousemove", (e) => {
+        const snr = (d.deltaG / d.sigma).toFixed(2);
+        tooltip.style.display = "block";
+        tooltip.style.left = (e.clientX + 14) + "px";
+        tooltip.style.top = (e.clientY - 20) + "px";
+        tooltip.innerHTML = `
+          <div class="tt-title">Mes ${d.mes} (${status === 'DROP' ? 'EXCLUIR' : status === 'NOISE' ? 'RUIDO' : 'MANTENER'})</div>
+          <div class="tt-row"><span class="tt-key">Δ Ganancia LOMO:</span><span class="tt-val">${d.deltaG >= 0 ? '+' : ''}${d.deltaG.toFixed(2)} M$</span></div>
+          <div class="tt-row"><span class="tt-key">Desvío Semillas (σ):</span><span class="tt-val">±${d.sigma.toFixed(2)} M$</span></div>
+          <div class="tt-row"><span class="tt-key">Ratio Señal/Ruido:</span><span class="tt-val">${snr} σ</span></div>
+          <div class="tt-row"><span class="tt-key">Shapley Mensual (φ):</span><span class="tt-val">${d.shapley.toFixed(2)} M$</span></div>
+          <div class="tt-row"><span class="tt-key">Vars todo-0 → NA:</span><span class="tt-val">${d.naVars}</span></div>
+        `;
+      });
+      rect.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+      rect.addEventListener("click", () => {
+        const current = classifyMonth(d, lomoThresh, snrThresh);
+        manualOverrides[d.mes] = (current !== "DROP");
+        render();
+      });
+
+      svg.appendChild(rect);
+
+      // X-axis label
+      const tx = x + barW / 2;
+      const ty = H - padB + 16;
+      const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      text.setAttribute("x", tx);
+      text.setAttribute("y", ty);
+      text.setAttribute("fill", status === "DROP" ? "#fda4af" : "#94a3b8");
+      text.setAttribute("font-size", "10");
+      text.setAttribute("font-weight", status === "DROP" ? "700" : "400");
+      text.setAttribute("transform", `rotate(45, ${tx}, ${ty})`);
+      text.textContent = d.mes;
+      svg.appendChild(text);
+    });
+
+    document.getElementById("kpi-count").textContent = excludedMonths.length;
+    document.getElementById("kpi-list").textContent = excludedMonths.length ? `{${excludedMonths.join(", ")}}` : "Ninguno";
+    document.getElementById("kpi-gain").textContent = `+${totalProjectedGain.toFixed(2)} M$`;
+
+    // Populate table sorted by deltaG descending
+    const tbody = document.getElementById("table-body");
+    tbody.innerHTML = "";
+    const sorted = [...monthsData].sort((a, b) => b.deltaG - a.deltaG).slice(0, 10);
+    sorted.forEach(d => {
+      const status = classifyMonth(d, lomoThresh, snrThresh);
+      const snr = (d.deltaG / d.sigma).toFixed(2);
+      const tr = document.createElement("tr");
+      if (status === "DROP") tr.className = "excluded-row";
+      let pill = `<span class="status-pill pill-keep">MANTENER</span>`;
+      if (status === "DROP") pill = `<span class="status-pill pill-drop">EXCLUIR DE X_TRAIN</span>`;
+      else if (status === "NOISE") pill = `<span class="status-pill pill-noise">RUIDO (NO TOCAR)</span>`;
+
+      tr.innerHTML = `
+        <td style="font-weight:700; font-family:monospace;">${d.mes}</td>
+        <td style="font-family:monospace; color:${d.deltaG > 0 ? '#fda4af' : '#6ee7b7'};">${d.deltaG >= 0 ? '+' : ''}${d.deltaG.toFixed(2)} M$</td>
+        <td style="font-family:monospace;">±${d.sigma.toFixed(2)} M$</td>
+        <td style="font-family:monospace; font-weight:600;">${snr} σ</td>
+        <td style="font-family:monospace;">${d.shapley.toFixed(2)} M$</td>
+        <td style="font-family:monospace;">${d.naVars} features</td>
+        <td>${pill}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  sliderLomo.addEventListener("input", () => { manualOverrides = {}; render(); });
+  sliderSnr.addEventListener("input", () => { manualOverrides = {}; render(); });
+  render();
+</script>
+</body>
+</html>

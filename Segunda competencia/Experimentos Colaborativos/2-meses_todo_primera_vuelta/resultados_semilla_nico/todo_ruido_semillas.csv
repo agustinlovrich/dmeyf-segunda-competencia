@@ -1,0 +1,5 @@
+test,tipo,sd_semilla_max_M,sd_semilla_fijo_M,ruido_prom_fijo_M,ruido_dif_fijo_M
+202104,gap1,2.26,0.92,0.41,0.58
+202105,gap1,1.67,2.38,1.06,1.51
+202106,gap0,2.46,1.63,0.73,1.03
+202106,gap1,3.91,3.7,1.65,2.34

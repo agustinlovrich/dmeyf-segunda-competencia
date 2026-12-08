@@ -1,0 +1,3 @@
+descartado
+202105
+gap0: dif=4.9 t=0.81 ok=False | gap1 afectados con dano: ['202105'] ok=False

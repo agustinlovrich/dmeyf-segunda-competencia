@@ -1,0 +1,3 @@
+test,tipo,iter,estrategia,drop,meses_train,auc,gan_meseta_M,envios_meseta,gan_max_M,envios,gan_fijo_M,gan_vent_M,sd_semilla_meseta_M,ref_meseta,ref_max,ref_fijo,ref_vent,ref_auc,dif_meseta_M,dif_max_M,dif_fijo_M,dif_vent_M,dif_auc,dif_par_M,t_par
+202106,gap1,test,expansiva,"",28,0.91531,498.4,12749,505.4,13021,490.6,491.5,,498.4,505.4,490.6,491.5,0.91531,0,0,0,0,0,0,
+202106,gap1,test,vigente,"",28,0.91531,498.4,12749,505.4,13021,490.6,491.5,,498.4,505.4,490.6,491.5,0.91531,0,0,0,0,0,0,

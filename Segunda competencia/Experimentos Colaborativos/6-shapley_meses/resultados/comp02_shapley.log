@@ -1,0 +1,902 @@
+[2026-11-08 22:53:12] LANZADOR: arranco  | NTHREAD=8 | crudo=/home/nicolas_matayoshi/competencia_02_crudo.csv | bucket=gs://nicolas_matayoshi_buckito2026 | NSEEDS=2 NPERM=15 MES_MIN=0 TARGET=202106 H=2
+[2026-11-08 22:53:12] LANZADOR: intento 1 de 3
+== comp02 SHAPLEY MESES == target=202106 (h=2) | nseeds=2 | nperm=15 | trunc_tol=5.0 | corte=10000 ==
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1519837   81.2    3010530  160.8   1815143   97.0
+Vcells 736370654 5618.1 1075037382 8201.9 836408017 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526209    81.6    3010530   160.8    3010530   160.8
+Vcells 2857112745 21798.1 4633068420 35347.6 2857113354 21798.1
+features para entrenar: 762 
+jugadores: 28 meses (201901 201902 201903 201904 201905 201906 201907 201908 201909 201910 201911 201912 202001 202002 202003 202004 202005 202006 202007 202008 202009 202010 202011 202012 202101 202102 202103 202104)
+sincronizando cache desde el bucket...
+cache cargado: 0 entrenamientos ya hechos
+   fit #1 | 28 meses | gan@10000=495.0 | gan_max=501.6 | 11.9 min
+
+ganancia TOTAL (todos los jugadores) = 495.0 M | vacio/background = 0.0 M | a repartir = 495.0 M
+   fit #2 | 1 meses | gan@10000=400.4 | gan_max=418.9 | 2.2 min
+   fit #3 | 2 meses | gan@10000=443.3 | gan_max=449.3 | 3.1 min
+   fit #4 | 3 meses | gan@10000=463.1 | gan_max=481.3 | 3.4 min
+   fit #5 | 4 meses | gan@10000=470.8 | gan_max=475.6 | 3.8 min
+   fit #6 | 5 meses | gan@10000=470.8 | gan_max=476.9 | 4.2 min
+   fit #7 | 6 meses | gan@10000=471.9 | gan_max=491.4 | 4.7 min
+   fit #8 | 7 meses | gan@10000=486.2 | gan_max=493.0 | 5.0 min
+   fit #9 | 8 meses | gan@10000=480.7 | gan_max=489.1 | 5.4 min
+   fit #10 | 9 meses | gan@10000=488.4 | gan_max=490.3 | 5.6 min
+[2026-11-08 23:57:50] LANZADOR: arranco  | NTHREAD=8 | crudo=/home/nicolas_matayoshi/competencia_02_crudo.csv | bucket=gs://nicolas_matayoshi_buckito2026 | NSEEDS=2 NPERM=28 MES_MIN=0 TARGET=202106 H=2
+[2026-11-08 23:57:50] LANZADOR: intento 1 de 3
+== comp02 SHAPLEY MESES == target=202106 (h=2) | nseeds=2 | nperm=28 | trunc_tol=5.0 | corte=10000 ==
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1519837   81.2    3010530  160.8   1815144   97.0
+Vcells 736370654 5618.1 1075037382 8201.9 836408017 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526209    81.6    3010530   160.8    3010530   160.8
+Vcells 2857112745 21798.1 4633068420 35347.6 2857113354 21798.1
+features para entrenar: 762 
+jugadores: 28 meses (201901 201902 201903 201904 201905 201906 201907 201908 201909 201910 201911 201912 202001 202002 202003 202004 202005 202006 202007 202008 202009 202010 202011 202012 202101 202102 202103 202104)
+sincronizando cache desde el bucket...
+cache cargado: 10 entrenamientos ya hechos
+
+ganancia TOTAL (todos los jugadores) = 495.0 M | vacio/background = 0.0 M | a repartir = 495.0 M
+[2026-11-09 00:07:53] LANZADOR: arranco  | NTHREAD=8 | crudo=/home/nicolas_matayoshi/competencia_02_crudo.csv | bucket=gs://nicolas_matayoshi_buckito2026 | NSEEDS=2 NPERM=28 TRUNC_TOL=0 MES_MIN=0 TARGET=202106 H=2
+[2026-11-09 00:07:53] LANZADOR: intento 1 de 3
+== comp02 SHAPLEY MESES == target=202106 (h=2) | nseeds=2 | nperm=28 | trunc_tol=0.0 | corte=10000 ==
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1519837   81.2    3010530  160.8   1815144   97.0
+Vcells 736370654 5618.1 1075037382 8201.9 836408017 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526209    81.6    3010530   160.8    3010530   160.8
+Vcells 2857112745 21798.1 4633068420 35347.6 2857113354 21798.1
+features para entrenar: 762 
+jugadores: 28 meses (201901 201902 201903 201904 201905 201906 201907 201908 201909 201910 201911 201912 202001 202002 202003 202004 202005 202006 202007 202008 202009 202010 202011 202012 202101 202102 202103 202104)
+sincronizando cache desde el bucket...
+cache cargado: 10 entrenamientos ya hechos
+
+ganancia TOTAL (todos los jugadores) = 495.0 M | vacio/background = 0.0 M | a repartir = 495.0 M
+   fit #1 | 2 meses | gan@10000=415.8 | gan_max=433.7 | 2.8 min
+   fit #2 | 3 meses | gan@10000=422.4 | gan_max=424.8 | 3.5 min
+   fit #3 | 4 meses | gan@10000=426.8 | gan_max=434.1 | 3.9 min
+   fit #4 | 5 meses | gan@10000=431.2 | gan_max=437.5 | 4.2 min
+   fit #5 | 6 meses | gan@10000=462.0 | gan_max=476.3 | 4.8 min
+   fit #6 | 7 meses | gan@10000=474.1 | gan_max=476.2 | 5.1 min
+   fit #7 | 8 meses | gan@10000=467.5 | gan_max=470.5 | 5.4 min
+   fit #8 | 9 meses | gan@10000=467.5 | gan_max=474.8 | 5.8 min
+   fit #9 | 10 meses | gan@10000=469.7 | gan_max=477.0 | 6.1 min
+   fit #10 | 11 meses | gan@10000=480.7 | gan_max=482.3 | 6.4 min
+   fit #11 | 12 meses | gan@10000=482.9 | gan_max=484.2 | 7.0 min
+   fit #12 | 13 meses | gan@10000=477.4 | gan_max=481.3 | 7.0 min
+   fit #13 | 14 meses | gan@10000=476.3 | gan_max=489.8 | 7.7 min
+   fit #14 | 15 meses | gan@10000=480.7 | gan_max=490.7 | 7.9 min
+   fit #15 | 16 meses | gan@10000=469.7 | gan_max=485.5 | 8.0 min
+   fit #16 | 17 meses | gan@10000=477.4 | gan_max=487.0 | 8.4 min
+   fit #17 | 18 meses | gan@10000=480.7 | gan_max=496.8 | 8.4 min
+   fit #18 | 19 meses | gan@10000=488.4 | gan_max=505.3 | 8.9 min
+   fit #19 | 20 meses | gan@10000=477.4 | gan_max=510.0 | 9.3 min
+   fit #20 | 21 meses | gan@10000=482.9 | gan_max=505.8 | 9.7 min
+   fit #21 | 22 meses | gan@10000=497.2 | gan_max=508.3 | 9.9 min
+   fit #22 | 23 meses | gan@10000=485.1 | gan_max=502.6 | 10.5 min
+   fit #23 | 24 meses | gan@10000=485.1 | gan_max=502.4 | 10.6 min
+   fit #24 | 25 meses | gan@10000=491.7 | gan_max=497.2 | 11.2 min
+   fit #25 | 26 meses | gan@10000=497.2 | gan_max=503.6 | 11.2 min
+   fit #26 | 27 meses | gan@10000=491.7 | gan_max=503.9 | 11.6 min
+== permutacion 1/28 | fits nuevos=26 | leidos del cache=3 | en cache=36 ==
+   fit #27 | 1 meses | gan@10000=414.7 | gan_max=419.2 | 2.4 min
+   fit #28 | 2 meses | gan@10000=424.6 | gan_max=439.5 | 2.9 min
+   fit #29 | 3 meses | gan@10000=441.1 | gan_max=454.6 | 3.4 min
+   fit #30 | 4 meses | gan@10000=437.8 | gan_max=449.6 | 3.8 min
+   fit #31 | 5 meses | gan@10000=443.3 | gan_max=451.5 | 4.3 min
+   fit #32 | 6 meses | gan@10000=491.7 | gan_max=495.6 | 4.6 min
+   fit #33 | 7 meses | gan@10000=489.5 | gan_max=505.5 | 5.0 min
+   fit #34 | 8 meses | gan@10000=500.5 | gan_max=507.6 | 5.4 min
+   fit #35 | 9 meses | gan@10000=500.5 | gan_max=506.6 | 5.8 min
+   fit #36 | 10 meses | gan@10000=487.3 | gan_max=492.2 | 6.2 min
+   fit #37 | 11 meses | gan@10000=482.9 | gan_max=500.2 | 6.6 min
+   fit #38 | 12 meses | gan@10000=495.0 | gan_max=498.9 | 6.8 min
+   fit #39 | 13 meses | gan@10000=488.4 | gan_max=508.1 | 7.1 min
+   fit #40 | 14 meses | gan@10000=488.4 | gan_max=501.0 | 7.6 min
+   fit #41 | 15 meses | gan@10000=489.5 | gan_max=507.8 | 7.6 min
+   fit #42 | 16 meses | gan@10000=486.2 | gan_max=504.1 | 8.2 min
+   fit #43 | 17 meses | gan@10000=492.8 | gan_max=494.6 | 8.4 min
+   fit #44 | 18 meses | gan@10000=502.7 | gan_max=510.6 | 8.6 min
+   fit #45 | 19 meses | gan@10000=500.5 | gan_max=504.9 | 8.9 min
+   fit #46 | 20 meses | gan@10000=484.0 | gan_max=494.7 | 9.3 min
+   fit #47 | 21 meses | gan@10000=493.9 | gan_max=501.6 | 9.5 min
+   fit #48 | 22 meses | gan@10000=484.0 | gan_max=501.1 | 9.8 min
+   fit #49 | 23 meses | gan@10000=493.9 | gan_max=505.4 | 10.3 min
+   fit #50 | 24 meses | gan@10000=490.6 | gan_max=497.2 | 10.6 min
+   fit #51 | 25 meses | gan@10000=496.1 | gan_max=502.2 | 10.9 min
+   fit #52 | 26 meses | gan@10000=485.1 | gan_max=500.1 | 11.2 min
+   fit #53 | 27 meses | gan@10000=492.8 | gan_max=499.5 | 11.8 min
+== permutacion 2/28 | fits nuevos=53 | leidos del cache=4 | en cache=63 ==
+   fit #54 | 1 meses | gan@10000=400.4 | gan_max=427.6 | 2.5 min
+   fit #55 | 2 meses | gan@10000=445.5 | gan_max=446.6 | 3.0 min
+   fit #56 | 3 meses | gan@10000=454.3 | gan_max=460.2 | 3.6 min
+   fit #57 | 4 meses | gan@10000=468.6 | gan_max=478.1 | 3.9 min
+   fit #58 | 5 meses | gan@10000=465.3 | gan_max=472.4 | 4.4 min
+   fit #59 | 6 meses | gan@10000=454.3 | gan_max=457.8 | 4.7 min
+   fit #60 | 7 meses | gan@10000=452.1 | gan_max=462.9 | 5.2 min
+   fit #61 | 8 meses | gan@10000=471.9 | gan_max=474.5 | 5.5 min
+   fit #62 | 9 meses | gan@10000=463.1 | gan_max=467.7 | 6.1 min
+   fit #63 | 10 meses | gan@10000=473.0 | gan_max=476.6 | 6.2 min
+   fit #64 | 11 meses | gan@10000=470.8 | gan_max=476.2 | 6.4 min
+   fit #65 | 12 meses | gan@10000=474.1 | gan_max=478.4 | 6.9 min
+   fit #66 | 13 meses | gan@10000=471.9 | gan_max=478.7 | 7.0 min
+   fit #67 | 14 meses | gan@10000=470.8 | gan_max=482.2 | 7.5 min
+   fit #68 | 15 meses | gan@10000=478.5 | gan_max=483.6 | 7.9 min
+   fit #69 | 16 meses | gan@10000=465.3 | gan_max=474.5 | 8.2 min
+   fit #70 | 17 meses | gan@10000=475.2 | gan_max=486.4 | 8.6 min
+   fit #71 | 18 meses | gan@10000=477.4 | gan_max=498.6 | 9.1 min
+   fit #72 | 19 meses | gan@10000=482.9 | gan_max=494.5 | 9.6 min
+   fit #73 | 20 meses | gan@10000=477.4 | gan_max=497.4 | 9.6 min
+   fit #74 | 21 meses | gan@10000=484.0 | gan_max=496.0 | 10.0 min
+   fit #75 | 22 meses | gan@10000=481.8 | gan_max=502.7 | 10.5 min
+   fit #76 | 23 meses | gan@10000=480.7 | gan_max=500.0 | 10.9 min
+   fit #77 | 24 meses | gan@10000=482.9 | gan_max=499.6 | 11.1 min
+   fit #78 | 25 meses | gan@10000=491.7 | gan_max=504.3 | 11.5 min
+   fit #79 | 26 meses | gan@10000=491.7 | gan_max=505.1 | 11.5 min
+   fit #80 | 27 meses | gan@10000=493.9 | gan_max=503.0 | 12.1 min
+== permutacion 3/28 | fits nuevos=80 | leidos del cache=5 | en cache=90 ==
+   fit #81 | 1 meses | gan@10000=407.0 | gan_max=415.9 | 2.4 min
+   fit #82 | 2 meses | gan@10000=437.8 | gan_max=439.1 | 3.2 min
+   fit #83 | 3 meses | gan@10000=448.8 | gan_max=449.8 | 3.6 min
+   fit #84 | 4 meses | gan@10000=464.2 | gan_max=471.7 | 3.8 min
+   fit #85 | 5 meses | gan@10000=469.7 | gan_max=471.9 | 4.5 min
+   fit #86 | 6 meses | gan@10000=454.3 | gan_max=461.4 | 4.7 min
+   fit #87 | 7 meses | gan@10000=449.9 | gan_max=456.6 | 5.1 min
+   fit #88 | 8 meses | gan@10000=455.4 | gan_max=460.6 | 5.3 min
+   fit #89 | 9 meses | gan@10000=465.3 | gan_max=468.7 | 5.6 min
+   fit #90 | 10 meses | gan@10000=454.3 | gan_max=460.0 | 6.0 min
+   fit #91 | 11 meses | gan@10000=458.7 | gan_max=463.6 | 6.4 min
+   fit #92 | 12 meses | gan@10000=471.9 | gan_max=490.5 | 6.7 min
+   fit #93 | 13 meses | gan@10000=484.0 | gan_max=495.1 | 7.0 min
+   fit #94 | 14 meses | gan@10000=486.2 | gan_max=498.2 | 7.6 min
+   fit #95 | 15 meses | gan@10000=489.5 | gan_max=495.7 | 7.8 min
+   fit #96 | 16 meses | gan@10000=481.8 | gan_max=500.0 | 8.1 min
+   fit #97 | 17 meses | gan@10000=474.1 | gan_max=489.4 | 8.5 min
+   fit #98 | 18 meses | gan@10000=484.0 | gan_max=501.8 | 9.0 min
+   fit #99 | 19 meses | gan@10000=489.5 | gan_max=499.4 | 9.2 min
+   fit #100 | 20 meses | gan@10000=484.0 | gan_max=500.8 | 9.5 min
+   fit #101 | 21 meses | gan@10000=488.4 | gan_max=500.7 | 9.6 min
+   fit #102 | 22 meses | gan@10000=478.5 | gan_max=496.6 | 10.2 min
+   fit #103 | 23 meses | gan@10000=481.8 | gan_max=489.1 | 10.4 min
+   fit #104 | 24 meses | gan@10000=492.8 | gan_max=505.1 | 10.5 min
+   fit #105 | 25 meses | gan@10000=491.7 | gan_max=500.4 | 10.9 min
+   fit #106 | 26 meses | gan@10000=488.4 | gan_max=503.7 | 11.4 min
+   fit #107 | 27 meses | gan@10000=496.1 | gan_max=501.2 | 11.7 min
+== permutacion 4/28 | fits nuevos=107 | leidos del cache=6 | en cache=117 ==
+   fit #108 | 1 meses | gan@10000=388.3 | gan_max=396.6 | 1.8 min
+   fit #109 | 2 meses | gan@10000=418.0 | gan_max=427.6 | 2.8 min
+   fit #110 | 3 meses | gan@10000=446.6 | gan_max=450.9 | 3.6 min
+   fit #111 | 4 meses | gan@10000=462.0 | gan_max=465.0 | 3.9 min
+   fit #112 | 5 meses | gan@10000=458.7 | gan_max=461.5 | 4.5 min
+   fit #113 | 6 meses | gan@10000=441.1 | gan_max=457.5 | 5.0 min
+   fit #114 | 7 meses | gan@10000=469.7 | gan_max=476.6 | 5.2 min
+   fit #115 | 8 meses | gan@10000=485.1 | gan_max=493.0 | 5.5 min
+   fit #116 | 9 meses | gan@10000=484.0 | gan_max=498.4 | 6.0 min
+   fit #117 | 10 meses | gan@10000=480.7 | gan_max=494.0 | 6.5 min
+   fit #118 | 11 meses | gan@10000=479.6 | gan_max=492.5 | 6.5 min
+   fit #119 | 12 meses | gan@10000=485.1 | gan_max=501.0 | 6.9 min
+   fit #120 | 13 meses | gan@10000=475.2 | gan_max=485.5 | 7.1 min
+   fit #121 | 14 meses | gan@10000=477.4 | gan_max=492.6 | 7.6 min
+   fit #122 | 15 meses | gan@10000=476.3 | gan_max=496.1 | 8.0 min
+   fit #123 | 16 meses | gan@10000=480.7 | gan_max=493.1 | 8.5 min
+   fit #124 | 17 meses | gan@10000=478.5 | gan_max=489.0 | 8.7 min
+   fit #125 | 18 meses | gan@10000=487.3 | gan_max=495.7 | 9.1 min
+   fit #126 | 19 meses | gan@10000=469.7 | gan_max=484.1 | 9.4 min
+   fit #127 | 20 meses | gan@10000=492.8 | gan_max=498.2 | 9.7 min
+   fit #128 | 21 meses | gan@10000=477.4 | gan_max=497.1 | 9.9 min
+   fit #129 | 22 meses | gan@10000=482.9 | gan_max=499.7 | 10.2 min
+   fit #130 | 23 meses | gan@10000=489.5 | gan_max=495.9 | 10.6 min
+   fit #131 | 24 meses | gan@10000=489.5 | gan_max=495.5 | 10.8 min
+   fit #132 | 25 meses | gan@10000=481.8 | gan_max=499.9 | 11.2 min
+   fit #133 | 26 meses | gan@10000=488.4 | gan_max=502.3 | 11.6 min
+   fit #134 | 27 meses | gan@10000=481.8 | gan_max=497.6 | 11.8 min
+== permutacion 5/28 | fits nuevos=134 | leidos del cache=7 | en cache=144 ==
+   fit #135 | 1 meses | gan@10000=432.3 | gan_max=434.4 | 2.6 min
+   fit #136 | 2 meses | gan@10000=454.3 | gan_max=455.5 | 3.1 min
+   fit #137 | 3 meses | gan@10000=473.0 | gan_max=478.6 | 3.4 min
+   fit #138 | 4 meses | gan@10000=476.3 | gan_max=485.2 | 3.9 min
+   fit #139 | 5 meses | gan@10000=479.6 | gan_max=480.9 | 4.4 min
+   fit #140 | 6 meses | gan@10000=485.1 | gan_max=487.6 | 4.8 min
+   fit #141 | 7 meses | gan@10000=487.3 | gan_max=488.5 | 5.0 min
+   fit #142 | 8 meses | gan@10000=485.1 | gan_max=489.0 | 5.2 min
+   fit #143 | 9 meses | gan@10000=479.6 | gan_max=484.6 | 5.8 min
+   fit #144 | 10 meses | gan@10000=471.9 | gan_max=488.6 | 6.0 min
+   fit #145 | 11 meses | gan@10000=487.3 | gan_max=490.9 | 6.6 min
+   fit #146 | 12 meses | gan@10000=481.8 | gan_max=503.6 | 6.9 min
+   fit #147 | 13 meses | gan@10000=488.4 | gan_max=505.1 | 7.1 min
+   fit #148 | 14 meses | gan@10000=492.8 | gan_max=498.8 | 7.6 min
+   fit #149 | 15 meses | gan@10000=493.9 | gan_max=502.8 | 8.2 min
+   fit #150 | 16 meses | gan@10000=487.3 | gan_max=498.9 | 8.3 min
+   fit #151 | 17 meses | gan@10000=493.9 | gan_max=501.5 | 8.8 min
+   fit #152 | 18 meses | gan@10000=486.2 | gan_max=502.3 | 9.1 min
+   fit #153 | 19 meses | gan@10000=489.5 | gan_max=497.8 | 9.5 min
+   fit #154 | 20 meses | gan@10000=484.0 | gan_max=498.2 | 9.6 min
+   fit #155 | 21 meses | gan@10000=497.2 | gan_max=501.4 | 9.9 min
+   fit #156 | 22 meses | gan@10000=491.7 | gan_max=501.6 | 10.4 min
+   fit #157 | 23 meses | gan@10000=485.1 | gan_max=496.9 | 10.6 min
+   fit #158 | 24 meses | gan@10000=490.6 | gan_max=499.4 | 10.9 min
+   fit #159 | 25 meses | gan@10000=492.8 | gan_max=502.1 | 11.1 min
+   fit #160 | 26 meses | gan@10000=486.2 | gan_max=498.5 | 11.8 min
+   fit #161 | 27 meses | gan@10000=490.6 | gan_max=500.7 | 12.0 min
+== permutacion 6/28 | fits nuevos=161 | leidos del cache=8 | en cache=171 ==
+   fit #162 | 1 meses | gan@10000=429.0 | gan_max=434.5 | 2.6 min
+   fit #163 | 2 meses | gan@10000=426.8 | gan_max=429.2 | 3.0 min
+   fit #164 | 3 meses | gan@10000=449.9 | gan_max=453.0 | 3.4 min
+   fit #165 | 4 meses | gan@10000=434.5 | gan_max=440.7 | 3.9 min
+   fit #166 | 5 meses | gan@10000=434.5 | gan_max=439.1 | 4.1 min
+   fit #167 | 6 meses | gan@10000=447.7 | gan_max=451.7 | 4.6 min
+   fit #168 | 7 meses | gan@10000=484.0 | gan_max=493.6 | 5.1 min
+   fit #169 | 8 meses | gan@10000=491.7 | gan_max=500.7 | 5.4 min
+   fit #170 | 9 meses | gan@10000=496.1 | gan_max=501.2 | 5.7 min
+   fit #171 | 10 meses | gan@10000=489.5 | gan_max=490.1 | 6.0 min
+   fit #172 | 11 meses | gan@10000=481.8 | gan_max=490.5 | 6.4 min
+   fit #173 | 12 meses | gan@10000=489.5 | gan_max=492.7 | 6.7 min
+   fit #174 | 13 meses | gan@10000=499.4 | gan_max=500.1 | 7.1 min
+   fit #175 | 14 meses | gan@10000=493.9 | gan_max=502.5 | 7.5 min
+   fit #176 | 15 meses | gan@10000=496.1 | gan_max=501.8 | 7.8 min
+   fit #177 | 16 meses | gan@10000=481.8 | gan_max=497.7 | 7.9 min
+   fit #178 | 17 meses | gan@10000=488.4 | gan_max=507.0 | 8.3 min
+   fit #179 | 18 meses | gan@10000=485.1 | gan_max=499.3 | 8.8 min
+   fit #180 | 19 meses | gan@10000=485.1 | gan_max=502.2 | 9.3 min
+   fit #181 | 20 meses | gan@10000=487.3 | gan_max=498.7 | 9.5 min
+   fit #182 | 21 meses | gan@10000=495.0 | gan_max=504.9 | 9.8 min
+   fit #183 | 22 meses | gan@10000=487.3 | gan_max=497.9 | 10.2 min
+   fit #184 | 23 meses | gan@10000=486.2 | gan_max=506.6 | 10.4 min
+   fit #185 | 24 meses | gan@10000=489.5 | gan_max=501.9 | 10.9 min
+   fit #186 | 25 meses | gan@10000=484.0 | gan_max=503.0 | 11.2 min
+   fit #187 | 26 meses | gan@10000=492.8 | gan_max=504.0 | 11.4 min
+   fit #188 | 27 meses | gan@10000=486.2 | gan_max=497.2 | 11.7 min
+== permutacion 7/28 | fits nuevos=188 | leidos del cache=9 | en cache=198 ==
+   fit #189 | 1 meses | gan@10000=381.7 | gan_max=392.0 | 1.5 min
+   fit #190 | 2 meses | gan@10000=410.3 | gan_max=414.5 | 2.8 min
+   fit #191 | 3 meses | gan@10000=405.9 | gan_max=413.6 | 3.4 min
+   fit #192 | 4 meses | gan@10000=448.8 | gan_max=470.4 | 4.0 min
+   fit #193 | 5 meses | gan@10000=459.8 | gan_max=473.0 | 4.2 min
+   fit #194 | 6 meses | gan@10000=468.6 | gan_max=476.6 | 4.7 min
+   fit #195 | 7 meses | gan@10000=466.4 | gan_max=480.4 | 5.3 min
+   fit #196 | 8 meses | gan@10000=477.4 | gan_max=481.4 | 5.3 min
+   fit #197 | 9 meses | gan@10000=484.0 | gan_max=489.8 | 5.9 min
+   fit #198 | 10 meses | gan@10000=492.8 | gan_max=497.6 | 6.0 min
+   fit #199 | 11 meses | gan@10000=500.5 | gan_max=502.0 | 6.4 min
+   fit #200 | 12 meses | gan@10000=487.3 | gan_max=494.1 | 6.8 min
+   fit #201 | 13 meses | gan@10000=480.7 | gan_max=493.6 | 7.3 min
+   fit #202 | 14 meses | gan@10000=492.8 | gan_max=498.0 | 7.4 min
+   fit #203 | 15 meses | gan@10000=488.4 | gan_max=491.9 | 7.8 min
+   fit #204 | 16 meses | gan@10000=481.8 | gan_max=494.5 | 8.2 min
+   fit #205 | 17 meses | gan@10000=491.7 | gan_max=496.1 | 8.4 min
+   fit #206 | 18 meses | gan@10000=485.1 | gan_max=494.5 | 8.9 min
+   fit #207 | 19 meses | gan@10000=473.0 | gan_max=492.7 | 9.1 min
+   fit #208 | 20 meses | gan@10000=495.0 | gan_max=495.9 | 9.3 min
+   fit #209 | 21 meses | gan@10000=480.7 | gan_max=492.8 | 9.6 min
+   fit #210 | 22 meses | gan@10000=480.7 | gan_max=501.6 | 10.0 min
+   fit #211 | 23 meses | gan@10000=488.4 | gan_max=497.8 | 10.4 min
+   fit #212 | 24 meses | gan@10000=489.5 | gan_max=502.2 | 10.8 min
+   fit #213 | 25 meses | gan@10000=492.8 | gan_max=498.4 | 11.1 min
+   fit #214 | 26 meses | gan@10000=491.7 | gan_max=500.3 | 11.5 min
+== permutacion 8/28 | fits nuevos=214 | leidos del cache=11 | en cache=224 ==
+   fit #215 | 1 meses | gan@10000=419.1 | gan_max=430.8 | 2.4 min
+   fit #216 | 2 meses | gan@10000=426.8 | gan_max=429.3 | 2.9 min
+   fit #217 | 3 meses | gan@10000=430.1 | gan_max=442.2 | 3.4 min
+   fit #218 | 4 meses | gan@10000=437.8 | gan_max=444.0 | 4.0 min
+   fit #219 | 5 meses | gan@10000=430.1 | gan_max=447.5 | 4.2 min
+   fit #220 | 6 meses | gan@10000=436.7 | gan_max=452.9 | 4.6 min
+   fit #221 | 7 meses | gan@10000=485.1 | gan_max=489.1 | 5.0 min
+   fit #222 | 8 meses | gan@10000=489.5 | gan_max=495.4 | 5.4 min
+   fit #223 | 9 meses | gan@10000=484.0 | gan_max=486.7 | 5.8 min
+   fit #224 | 10 meses | gan@10000=480.7 | gan_max=485.8 | 6.2 min
+   fit #225 | 11 meses | gan@10000=480.7 | gan_max=491.9 | 6.4 min
+   fit #226 | 12 meses | gan@10000=481.8 | gan_max=492.3 | 6.9 min
+   fit #227 | 13 meses | gan@10000=490.6 | gan_max=502.3 | 7.0 min
+   fit #228 | 14 meses | gan@10000=484.0 | gan_max=493.4 | 7.5 min
+   fit #229 | 15 meses | gan@10000=492.8 | gan_max=495.7 | 8.0 min
+   fit #230 | 16 meses | gan@10000=484.0 | gan_max=494.7 | 8.1 min
+   fit #231 | 17 meses | gan@10000=476.3 | gan_max=498.6 | 8.5 min
+   fit #232 | 18 meses | gan@10000=487.3 | gan_max=498.4 | 8.8 min
+   fit #233 | 19 meses | gan@10000=491.7 | gan_max=502.5 | 9.2 min
+   fit #234 | 20 meses | gan@10000=486.2 | gan_max=496.5 | 9.3 min
+   fit #235 | 21 meses | gan@10000=484.0 | gan_max=494.8 | 9.7 min
+   fit #236 | 22 meses | gan@10000=492.8 | gan_max=500.7 | 10.0 min
+   fit #237 | 23 meses | gan@10000=489.5 | gan_max=500.6 | 10.5 min
+   fit #238 | 24 meses | gan@10000=490.6 | gan_max=503.2 | 11.1 min
+   fit #239 | 25 meses | gan@10000=489.5 | gan_max=502.1 | 10.9 min
+   fit #240 | 26 meses | gan@10000=484.0 | gan_max=497.3 | 11.4 min
+   fit #241 | 27 meses | gan@10000=488.4 | gan_max=494.8 | 11.9 min
+== permutacion 9/28 | fits nuevos=241 | leidos del cache=12 | en cache=251 ==
+   fit #242 | 1 meses | gan@10000=396.0 | gan_max=400.6 | 2.6 min
+   fit #243 | 2 meses | gan@10000=470.8 | gan_max=472.9 | 3.0 min
+   fit #244 | 3 meses | gan@10000=480.7 | gan_max=489.7 | 3.5 min
+   fit #245 | 4 meses | gan@10000=495.0 | gan_max=496.9 | 4.0 min
+   fit #246 | 5 meses | gan@10000=492.8 | gan_max=498.3 | 4.4 min
+   fit #247 | 6 meses | gan@10000=489.5 | gan_max=492.5 | 4.6 min
+   fit #248 | 7 meses | gan@10000=477.4 | gan_max=486.5 | 5.4 min
+   fit #249 | 8 meses | gan@10000=484.0 | gan_max=491.2 | 5.4 min
+   fit #250 | 9 meses | gan@10000=476.3 | gan_max=488.5 | 5.8 min
+   fit #251 | 10 meses | gan@10000=485.1 | gan_max=493.0 | 6.2 min
+   fit #252 | 11 meses | gan@10000=486.2 | gan_max=496.1 | 6.5 min
+   fit #253 | 12 meses | gan@10000=488.4 | gan_max=494.9 | 6.7 min
+   fit #254 | 13 meses | gan@10000=486.2 | gan_max=491.7 | 7.2 min
+   fit #255 | 14 meses | gan@10000=490.6 | gan_max=494.2 | 7.7 min
+   fit #256 | 15 meses | gan@10000=485.1 | gan_max=500.4 | 8.1 min
+   fit #257 | 16 meses | gan@10000=489.5 | gan_max=496.4 | 8.3 min
+   fit #258 | 17 meses | gan@10000=479.6 | gan_max=487.2 | 8.4 min
+   fit #259 | 18 meses | gan@10000=489.5 | gan_max=496.5 | 8.8 min
+   fit #260 | 19 meses | gan@10000=482.9 | gan_max=504.4 | 9.1 min
+   fit #261 | 20 meses | gan@10000=485.1 | gan_max=501.4 | 9.7 min
+   fit #262 | 21 meses | gan@10000=492.8 | gan_max=498.7 | 10.1 min
+   fit #263 | 22 meses | gan@10000=492.8 | gan_max=497.5 | 10.7 min
+   fit #264 | 23 meses | gan@10000=489.5 | gan_max=498.4 | 10.9 min
+   fit #265 | 24 meses | gan@10000=495.0 | gan_max=500.3 | 11.2 min
+   fit #266 | 25 meses | gan@10000=495.0 | gan_max=507.5 | 11.6 min
+   fit #267 | 26 meses | gan@10000=489.5 | gan_max=503.8 | 11.3 min
+   fit #268 | 27 meses | gan@10000=484.0 | gan_max=495.7 | 11.7 min
+== permutacion 10/28 | fits nuevos=268 | leidos del cache=13 | en cache=278 ==
+   fit #269 | 1 meses | gan@10000=399.3 | gan_max=406.6 | 2.1 min
+   fit #270 | 2 meses | gan@10000=426.8 | gan_max=435.0 | 3.1 min
+   fit #271 | 3 meses | gan@10000=443.3 | gan_max=446.2 | 3.4 min
+   fit #272 | 4 meses | gan@10000=468.6 | gan_max=486.2 | 4.0 min
+   fit #273 | 5 meses | gan@10000=467.5 | gan_max=487.5 | 4.4 min
+   fit #274 | 6 meses | gan@10000=500.5 | gan_max=502.1 | 4.8 min
+   fit #275 | 7 meses | gan@10000=478.5 | gan_max=491.2 | 5.2 min
+   fit #276 | 8 meses | gan@10000=492.8 | gan_max=501.1 | 5.3 min
+   fit #277 | 9 meses | gan@10000=486.2 | gan_max=487.3 | 5.8 min
+   fit #278 | 10 meses | gan@10000=482.9 | gan_max=497.4 | 6.1 min
+   fit #279 | 11 meses | gan@10000=495.0 | gan_max=496.0 | 6.7 min
+   fit #280 | 12 meses | gan@10000=479.6 | gan_max=494.2 | 6.9 min
+   fit #281 | 13 meses | gan@10000=489.5 | gan_max=501.6 | 7.3 min
+   fit #282 | 14 meses | gan@10000=493.9 | gan_max=496.9 | 7.7 min
+   fit #283 | 15 meses | gan@10000=490.6 | gan_max=494.1 | 7.8 min
+   fit #284 | 16 meses | gan@10000=482.9 | gan_max=494.7 | 8.3 min
+   fit #285 | 17 meses | gan@10000=486.2 | gan_max=494.1 | 8.7 min
+   fit #286 | 18 meses | gan@10000=489.5 | gan_max=497.3 | 9.1 min
+   fit #287 | 19 meses | gan@10000=474.1 | gan_max=495.7 | 9.3 min
+   fit #288 | 20 meses | gan@10000=488.4 | gan_max=493.0 | 9.6 min
+   fit #289 | 21 meses | gan@10000=485.1 | gan_max=503.4 | 9.8 min
+   fit #290 | 22 meses | gan@10000=497.2 | gan_max=497.7 | 10.1 min
+   fit #291 | 23 meses | gan@10000=486.2 | gan_max=501.4 | 10.4 min
+   fit #292 | 24 meses | gan@10000=484.0 | gan_max=502.9 | 10.8 min
+   fit #293 | 25 meses | gan@10000=500.5 | gan_max=503.9 | 10.9 min
+   fit #294 | 26 meses | gan@10000=497.2 | gan_max=503.3 | 11.7 min
+== permutacion 11/28 | fits nuevos=294 | leidos del cache=15 | en cache=304 ==
+   fit #295 | 1 meses | gan@10000=418.0 | gan_max=425.4 | 2.4 min
+   fit #296 | 2 meses | gan@10000=421.3 | gan_max=422.9 | 3.0 min
+   fit #297 | 3 meses | gan@10000=427.9 | gan_max=435.0 | 3.4 min
+   fit #298 | 4 meses | gan@10000=433.4 | gan_max=441.7 | 3.8 min
+   fit #299 | 5 meses | gan@10000=465.3 | gan_max=471.5 | 4.4 min
+   fit #300 | 6 meses | gan@10000=470.8 | gan_max=471.9 | 4.5 min
+   fit #301 | 7 meses | gan@10000=473.0 | gan_max=475.3 | 5.1 min
+   fit #302 | 8 meses | gan@10000=480.7 | gan_max=482.7 | 5.4 min
+   fit #303 | 9 meses | gan@10000=467.5 | gan_max=471.5 | 5.8 min
+   fit #304 | 10 meses | gan@10000=469.7 | gan_max=474.9 | 6.2 min
+   fit #305 | 11 meses | gan@10000=475.2 | gan_max=476.6 | 6.5 min
+   fit #306 | 12 meses | gan@10000=464.2 | gan_max=477.9 | 6.9 min
+   fit #307 | 13 meses | gan@10000=462.0 | gan_max=473.8 | 7.3 min
+   fit #308 | 14 meses | gan@10000=470.8 | gan_max=477.3 | 7.6 min
+   fit #309 | 15 meses | gan@10000=466.4 | gan_max=486.3 | 7.9 min
+   fit #310 | 16 meses | gan@10000=482.9 | gan_max=487.7 | 8.5 min
+   fit #311 | 17 meses | gan@10000=484.0 | gan_max=498.7 | 8.7 min
+   fit #312 | 18 meses | gan@10000=478.5 | gan_max=500.0 | 9.2 min
+   fit #313 | 19 meses | gan@10000=492.8 | gan_max=501.9 | 9.3 min
+   fit #314 | 20 meses | gan@10000=487.3 | gan_max=500.4 | 9.6 min
+   fit #315 | 21 meses | gan@10000=495.0 | gan_max=507.5 | 9.9 min
+   fit #316 | 22 meses | gan@10000=496.1 | gan_max=499.4 | 10.3 min
+   fit #317 | 23 meses | gan@10000=486.2 | gan_max=500.0 | 10.7 min
+   fit #318 | 24 meses | gan@10000=495.0 | gan_max=502.8 | 10.9 min
+   fit #319 | 25 meses | gan@10000=495.0 | gan_max=504.9 | 11.6 min
+   fit #320 | 26 meses | gan@10000=493.9 | gan_max=498.7 | 11.7 min
+   fit #321 | 27 meses | gan@10000=474.1 | gan_max=500.7 | 12.8 min
+== permutacion 12/28 | fits nuevos=321 | leidos del cache=16 | en cache=331 ==
+   fit #322 | 1 meses | gan@10000=403.7 | gan_max=413.5 | 2.7 min
+   fit #323 | 2 meses | gan@10000=446.6 | gan_max=448.6 | 3.2 min
+   fit #324 | 3 meses | gan@10000=453.2 | gan_max=455.1 | 3.6 min
+   fit #325 | 4 meses | gan@10000=453.2 | gan_max=473.2 | 4.0 min
+   fit #326 | 5 meses | gan@10000=478.5 | gan_max=479.5 | 4.4 min
+   fit #327 | 6 meses | gan@10000=460.9 | gan_max=475.1 | 4.8 min
+   fit #328 | 7 meses | gan@10000=464.2 | gan_max=472.6 | 5.2 min
+   fit #329 | 8 meses | gan@10000=469.7 | gan_max=489.2 | 5.6 min
+   fit #330 | 9 meses | gan@10000=475.2 | gan_max=492.7 | 5.8 min
+   fit #331 | 10 meses | gan@10000=471.9 | gan_max=486.6 | 6.2 min
+   fit #332 | 11 meses | gan@10000=482.9 | gan_max=487.6 | 6.7 min
+   fit #333 | 12 meses | gan@10000=481.8 | gan_max=489.3 | 6.9 min
+   fit #334 | 13 meses | gan@10000=487.3 | gan_max=498.4 | 7.6 min
+   fit #335 | 14 meses | gan@10000=475.2 | gan_max=500.2 | 7.8 min
+   fit #336 | 15 meses | gan@10000=493.9 | gan_max=506.2 | 8.3 min
+   fit #337 | 16 meses | gan@10000=479.6 | gan_max=498.6 | 8.6 min
+   fit #338 | 17 meses | gan@10000=482.9 | gan_max=491.5 | 8.8 min
+   fit #339 | 18 meses | gan@10000=493.9 | gan_max=496.3 | 9.1 min
+   fit #340 | 19 meses | gan@10000=486.2 | gan_max=498.8 | 9.4 min
+   fit #341 | 20 meses | gan@10000=479.6 | gan_max=491.0 | 9.6 min
+   fit #342 | 21 meses | gan@10000=479.6 | gan_max=493.5 | 10.2 min
+   fit #343 | 22 meses | gan@10000=479.6 | gan_max=496.1 | 10.6 min
+   fit #344 | 23 meses | gan@10000=473.0 | gan_max=503.7 | 11.1 min
+   fit #345 | 24 meses | gan@10000=493.9 | gan_max=498.1 | 11.4 min
+   fit #346 | 25 meses | gan@10000=485.1 | gan_max=496.0 | 11.9 min
+   fit #347 | 26 meses | gan@10000=481.8 | gan_max=498.2 | 12.1 min
+== permutacion 13/28 | fits nuevos=347 | leidos del cache=18 | en cache=357 ==
+   fit #348 | 1 meses | gan@10000=360.8 | gan_max=410.8 | 2.6 min
+   fit #349 | 2 meses | gan@10000=410.3 | gan_max=432.9 | 3.2 min
+   fit #350 | 3 meses | gan@10000=427.9 | gan_max=454.5 | 4.0 min
+   fit #351 | 4 meses | gan@10000=438.9 | gan_max=464.3 | 4.1 min
+   fit #352 | 5 meses | gan@10000=452.1 | gan_max=455.6 | 4.9 min
+   fit #353 | 6 meses | gan@10000=469.7 | gan_max=483.4 | 5.0 min
+   fit #354 | 7 meses | gan@10000=486.2 | gan_max=492.0 | 5.7 min
+   fit #355 | 8 meses | gan@10000=469.7 | gan_max=493.3 | 6.1 min
+   fit #356 | 9 meses | gan@10000=492.8 | gan_max=496.2 | 6.4 min
+   fit #357 | 10 meses | gan@10000=488.4 | gan_max=497.1 | 6.6 min
+   fit #358 | 11 meses | gan@10000=490.6 | gan_max=499.4 | 6.8 min
+   fit #359 | 12 meses | gan@10000=488.4 | gan_max=497.4 | 7.3 min
+   fit #360 | 13 meses | gan@10000=495.0 | gan_max=509.4 | 7.6 min
+   fit #361 | 14 meses | gan@10000=485.1 | gan_max=496.3 | 8.4 min
+   fit #362 | 15 meses | gan@10000=486.2 | gan_max=503.1 | 9.0 min
+   fit #363 | 16 meses | gan@10000=482.9 | gan_max=496.0 | 9.4 min
+   fit #364 | 17 meses | gan@10000=486.2 | gan_max=497.4 | 9.2 min
+   fit #365 | 18 meses | gan@10000=489.5 | gan_max=504.5 | 10.2 min
+   fit #366 | 19 meses | gan@10000=487.3 | gan_max=494.4 | 10.5 min
+   fit #367 | 20 meses | gan@10000=477.4 | gan_max=494.7 | 10.8 min
+   fit #368 | 21 meses | gan@10000=486.2 | gan_max=500.0 | 11.1 min
+   fit #369 | 22 meses | gan@10000=490.6 | gan_max=501.1 | 11.5 min
+   fit #370 | 23 meses | gan@10000=485.1 | gan_max=506.2 | 11.9 min
+   fit #371 | 24 meses | gan@10000=482.9 | gan_max=496.2 | 12.2 min
+   fit #372 | 25 meses | gan@10000=481.8 | gan_max=499.3 | 12.5 min
+   fit #373 | 26 meses | gan@10000=490.6 | gan_max=495.2 | 13.1 min
+== permutacion 14/28 | fits nuevos=373 | leidos del cache=20 | en cache=383 ==
+   fit #374 | 1 meses | gan@10000=393.8 | gan_max=398.8 | 2.6 min
+   fit #375 | 2 meses | gan@10000=415.8 | gan_max=424.1 | 3.1 min
+   fit #376 | 3 meses | gan@10000=424.6 | gan_max=427.2 | 3.4 min
+   fit #377 | 4 meses | gan@10000=429.0 | gan_max=436.4 | 4.0 min
+   fit #378 | 5 meses | gan@10000=466.4 | gan_max=468.2 | 4.5 min
+   fit #379 | 6 meses | gan@10000=449.9 | gan_max=455.8 | 4.9 min
+   fit #380 | 7 meses | gan@10000=464.2 | gan_max=468.1 | 5.0 min
+   fit #381 | 8 meses | gan@10000=462.0 | gan_max=463.2 | 5.5 min
+   fit #382 | 9 meses | gan@10000=459.8 | gan_max=463.8 | 5.6 min
+   fit #383 | 10 meses | gan@10000=452.1 | gan_max=463.3 | 6.0 min
+   fit #384 | 11 meses | gan@10000=473.0 | gan_max=488.1 | 6.4 min
+   fit #385 | 12 meses | gan@10000=485.1 | gan_max=498.4 | 7.0 min
+   fit #386 | 13 meses | gan@10000=492.8 | gan_max=502.1 | 7.3 min
+   fit #387 | 14 meses | gan@10000=492.8 | gan_max=502.6 | 7.5 min
+   fit #388 | 15 meses | gan@10000=491.7 | gan_max=495.2 | 8.0 min
+   fit #389 | 16 meses | gan@10000=478.5 | gan_max=496.8 | 8.4 min
+   fit #390 | 17 meses | gan@10000=480.7 | gan_max=493.0 | 8.7 min
+   fit #391 | 18 meses | gan@10000=489.5 | gan_max=498.5 | 8.9 min
+   fit #392 | 19 meses | gan@10000=488.4 | gan_max=504.4 | 9.2 min
+   fit #393 | 20 meses | gan@10000=492.8 | gan_max=495.1 | 9.6 min
+   fit #394 | 21 meses | gan@10000=496.1 | gan_max=504.7 | 9.8 min
+   fit #395 | 22 meses | gan@10000=485.1 | gan_max=498.1 | 10.3 min
+   fit #396 | 23 meses | gan@10000=484.0 | gan_max=498.9 | 10.8 min
+   fit #397 | 24 meses | gan@10000=492.8 | gan_max=500.2 | 11.3 min
+   fit #398 | 25 meses | gan@10000=489.5 | gan_max=498.7 | 11.8 min
+   fit #399 | 26 meses | gan@10000=486.2 | gan_max=498.7 | 12.1 min
+   fit #400 | 27 meses | gan@10000=487.3 | gan_max=501.5 | 12.0 min
+== permutacion 15/28 | fits nuevos=400 | leidos del cache=21 | en cache=410 ==
+   fit #401 | 1 meses | gan@10000=401.5 | gan_max=411.3 | 2.5 min
+   fit #402 | 2 meses | gan@10000=410.3 | gan_max=424.7 | 3.3 min
+   fit #403 | 3 meses | gan@10000=438.9 | gan_max=448.3 | 3.7 min
+   fit #404 | 4 meses | gan@10000=453.2 | gan_max=457.6 | 4.2 min
+   fit #405 | 5 meses | gan@10000=448.8 | gan_max=453.5 | 4.7 min
+   fit #406 | 6 meses | gan@10000=467.5 | gan_max=478.9 | 5.4 min
+   fit #407 | 7 meses | gan@10000=469.7 | gan_max=490.6 | 5.4 min
+   fit #408 | 8 meses | gan@10000=490.6 | gan_max=496.2 | 5.7 min
+   fit #409 | 9 meses | gan@10000=485.1 | gan_max=490.1 | 6.2 min
+   fit #410 | 10 meses | gan@10000=489.5 | gan_max=500.2 | 6.2 min
+   fit #411 | 11 meses | gan@10000=486.2 | gan_max=494.8 | 6.8 min
+   fit #412 | 12 meses | gan@10000=485.1 | gan_max=491.0 | 7.1 min
+   fit #413 | 13 meses | gan@10000=485.1 | gan_max=494.7 | 7.6 min
+   fit #414 | 14 meses | gan@10000=481.8 | gan_max=494.4 | 7.8 min
+   fit #415 | 15 meses | gan@10000=486.2 | gan_max=496.4 | 8.1 min
+   fit #416 | 16 meses | gan@10000=482.9 | gan_max=494.3 | 8.4 min
+   fit #417 | 17 meses | gan@10000=493.9 | gan_max=504.2 | 8.7 min
+   fit #418 | 18 meses | gan@10000=487.3 | gan_max=501.9 | 9.2 min
+   fit #419 | 19 meses | gan@10000=491.7 | gan_max=500.9 | 9.3 min
+   fit #420 | 20 meses | gan@10000=485.1 | gan_max=501.7 | 9.7 min
+   fit #421 | 21 meses | gan@10000=488.4 | gan_max=501.5 | 9.7 min
+   fit #422 | 22 meses | gan@10000=492.8 | gan_max=497.9 | 9.9 min
+   fit #423 | 23 meses | gan@10000=480.7 | gan_max=498.1 | 10.3 min
+   fit #424 | 24 meses | gan@10000=485.1 | gan_max=507.7 | 10.5 min
+   fit #425 | 25 meses | gan@10000=487.3 | gan_max=508.8 | 10.8 min
+   fit #426 | 26 meses | gan@10000=487.3 | gan_max=492.7 | 11.3 min
+== permutacion 16/28 | fits nuevos=426 | leidos del cache=23 | en cache=436 ==
+   fit #427 | 1 meses | gan@10000=397.1 | gan_max=425.6 | 2.6 min
+   fit #428 | 2 meses | gan@10000=445.5 | gan_max=460.5 | 3.0 min
+   fit #429 | 3 meses | gan@10000=462.0 | gan_max=472.0 | 3.4 min
+   fit #430 | 4 meses | gan@10000=462.0 | gan_max=473.4 | 3.9 min
+   fit #431 | 5 meses | gan@10000=456.5 | gan_max=466.1 | 4.2 min
+   fit #432 | 6 meses | gan@10000=457.6 | gan_max=466.9 | 4.6 min
+   fit #433 | 7 meses | gan@10000=488.4 | gan_max=493.3 | 5.1 min
+   fit #434 | 8 meses | gan@10000=492.8 | gan_max=500.7 | 5.5 min
+   fit #435 | 9 meses | gan@10000=470.8 | gan_max=488.9 | 5.5 min
+   fit #436 | 10 meses | gan@10000=473.0 | gan_max=484.9 | 6.8 min
+   fit #437 | 11 meses | gan@10000=476.3 | gan_max=484.7 | 6.5 min
+   fit #438 | 12 meses | gan@10000=479.6 | gan_max=486.5 | 7.1 min
+   fit #439 | 13 meses | gan@10000=462.0 | gan_max=487.8 | 7.3 min
+   fit #440 | 14 meses | gan@10000=467.5 | gan_max=493.6 | 7.6 min
+   fit #441 | 15 meses | gan@10000=495.0 | gan_max=496.7 | 7.9 min
+   fit #442 | 16 meses | gan@10000=484.0 | gan_max=490.0 | 8.2 min
+   fit #443 | 17 meses | gan@10000=475.2 | gan_max=492.2 | 11.2 min
+   fit #444 | 18 meses | gan@10000=476.3 | gan_max=491.4 | 8.9 min
+   fit #445 | 19 meses | gan@10000=484.0 | gan_max=493.4 | 9.1 min
+   fit #446 | 20 meses | gan@10000=488.4 | gan_max=498.4 | 9.5 min
+   fit #447 | 21 meses | gan@10000=484.0 | gan_max=495.9 | 9.6 min
+   fit #448 | 22 meses | gan@10000=489.5 | gan_max=498.2 | 9.9 min
+   fit #449 | 23 meses | gan@10000=484.0 | gan_max=494.3 | 10.4 min
+   fit #450 | 24 meses | gan@10000=487.3 | gan_max=501.7 | 10.8 min
+   fit #451 | 25 meses | gan@10000=486.2 | gan_max=502.3 | 11.0 min
+   fit #452 | 26 meses | gan@10000=496.1 | gan_max=502.1 | 11.5 min
+== permutacion 17/28 | fits nuevos=452 | leidos del cache=25 | en cache=462 ==
+   fit #453 | 1 meses | gan@10000=402.6 | gan_max=409.8 | 2.4 min
+   fit #454 | 2 meses | gan@10000=401.5 | gan_max=416.8 | 3.1 min
+   fit #455 | 3 meses | gan@10000=463.1 | gan_max=465.4 | 3.6 min
+   fit #456 | 4 meses | gan@10000=431.2 | gan_max=451.4 | 4.3 min
+   fit #457 | 5 meses | gan@10000=441.1 | gan_max=466.4 | 4.7 min
+   fit #458 | 6 meses | gan@10000=448.8 | gan_max=469.4 | 5.1 min
+   fit #459 | 7 meses | gan@10000=464.2 | gan_max=477.9 | 5.5 min
+   fit #460 | 8 meses | gan@10000=463.1 | gan_max=479.1 | 441.1 min
+[2026-11-11 22:31:00] LANZADOR: arranco  | NTHREAD=8 | crudo=/home/nicolas_matayoshi/competencia_02_crudo.csv | bucket=gs://nicolas_matayoshi_buckito2026 | NSEEDS=2 NPERM=28 TRUNC_TOL=0 MES_MIN=0 TARGET=202106 H=2
+[2026-11-11 22:31:00] LANZADOR: intento 1 de 3
+== comp02 SHAPLEY MESES == target=202106 (h=2) | nseeds=2 | nperm=28 | trunc_tol=0.0 | corte=10000 ==
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1519837   81.2    3010530  160.8   1815144   97.0
+Vcells 736370654 5618.1 1075037382 8201.9 836408017 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526209    81.6    3010530   160.8    3010530   160.8
+Vcells 2857112745 21798.1 4633068420 35347.6 2857113354 21798.1
+features para entrenar: 762 
+jugadores: 28 meses (201901 201902 201903 201904 201905 201906 201907 201908 201909 201910 201911 201912 202001 202002 202003 202004 202005 202006 202007 202008 202009 202010 202011 202012 202101 202102 202103 202104)
+sincronizando cache desde el bucket...
+cache cargado: 470 entrenamientos ya hechos
+
+ganancia TOTAL (todos los jugadores) = 495.0 M | vacio/background = 0.0 M | a repartir = 495.0 M
+== permutacion 1/28 | fits nuevos=0 | leidos del cache=29 | en cache=470 ==
+== permutacion 2/28 | fits nuevos=0 | leidos del cache=57 | en cache=470 ==
+== permutacion 3/28 | fits nuevos=0 | leidos del cache=85 | en cache=470 ==
+== permutacion 4/28 | fits nuevos=0 | leidos del cache=113 | en cache=470 ==
+== permutacion 5/28 | fits nuevos=0 | leidos del cache=141 | en cache=470 ==
+== permutacion 6/28 | fits nuevos=0 | leidos del cache=169 | en cache=470 ==
+== permutacion 7/28 | fits nuevos=0 | leidos del cache=197 | en cache=470 ==
+== permutacion 8/28 | fits nuevos=0 | leidos del cache=225 | en cache=470 ==
+== permutacion 9/28 | fits nuevos=0 | leidos del cache=253 | en cache=470 ==
+== permutacion 10/28 | fits nuevos=0 | leidos del cache=281 | en cache=470 ==
+== permutacion 11/28 | fits nuevos=0 | leidos del cache=309 | en cache=470 ==
+== permutacion 12/28 | fits nuevos=0 | leidos del cache=337 | en cache=470 ==
+== permutacion 13/28 | fits nuevos=0 | leidos del cache=365 | en cache=470 ==
+== permutacion 14/28 | fits nuevos=0 | leidos del cache=393 | en cache=470 ==
+== permutacion 15/28 | fits nuevos=0 | leidos del cache=421 | en cache=470 ==
+== permutacion 16/28 | fits nuevos=0 | leidos del cache=449 | en cache=470 ==
+== permutacion 17/28 | fits nuevos=0 | leidos del cache=477 | en cache=470 ==
+   fit #1 | 9 meses | gan@10000=473.0 | gan_max=483.1 | 509.9 min
+   fit #2 | 10 meses | gan@10000=468.6 | gan_max=484.7 | 503.6 min
+   fit #3 | 11 meses | gan@10000=487.3 | gan_max=488.6 | 507.5 min
+   fit #4 | 12 meses | gan@10000=478.5 | gan_max=491.7 | 514.4 min
+   fit #5 | 13 meses | gan@10000=491.7 | gan_max=499.4 | 503.5 min
+   fit #6 | 14 meses | gan@10000=479.6 | gan_max=488.6 | 63.3 min
+   fit #7 | 15 meses | gan@10000=482.9 | gan_max=493.1 | 8.0 min
+   fit #8 | 16 meses | gan@10000=474.1 | gan_max=487.6 | 8.0 min
+   fit #9 | 17 meses | gan@10000=469.7 | gan_max=495.5 | 8.3 min
+   fit #10 | 18 meses | gan@10000=478.5 | gan_max=487.4 | 8.5 min
+   fit #11 | 19 meses | gan@10000=480.7 | gan_max=494.3 | 9.0 min
+   fit #12 | 20 meses | gan@10000=482.9 | gan_max=500.7 | 9.2 min
+   fit #13 | 21 meses | gan@10000=486.2 | gan_max=500.4 | 9.4 min
+   fit #14 | 22 meses | gan@10000=476.3 | gan_max=490.2 | 9.7 min
+   fit #15 | 23 meses | gan@10000=490.6 | gan_max=500.7 | 10.3 min
+   fit #16 | 24 meses | gan@10000=480.7 | gan_max=495.6 | 10.5 min
+   fit #17 | 25 meses | gan@10000=489.5 | gan_max=495.4 | 10.8 min
+   fit #18 | 26 meses | gan@10000=486.2 | gan_max=489.4 | 11.1 min
+== permutacion 18/28 | fits nuevos=18 | leidos del cache=487 | en cache=488 ==
+   fit #19 | 1 meses | gan@10000=433.4 | gan_max=436.5 | 2.3 min
+   fit #20 | 2 meses | gan@10000=421.3 | gan_max=433.6 | 2.9 min
+   fit #21 | 3 meses | gan@10000=436.7 | gan_max=445.0 | 3.3 min
+   fit #22 | 4 meses | gan@10000=445.5 | gan_max=451.2 | 3.7 min
+   fit #23 | 5 meses | gan@10000=444.4 | gan_max=447.3 | 4.1 min
+   fit #24 | 6 meses | gan@10000=445.5 | gan_max=456.7 | 4.4 min
+   fit #25 | 7 meses | gan@10000=452.1 | gan_max=458.2 | 4.9 min
+   fit #26 | 8 meses | gan@10000=447.7 | gan_max=455.8 | 5.3 min
+   fit #27 | 9 meses | gan@10000=449.9 | gan_max=456.1 | 5.5 min
+   fit #28 | 10 meses | gan@10000=451.0 | gan_max=452.9 | 6.0 min
+   fit #29 | 11 meses | gan@10000=457.6 | gan_max=464.6 | 6.3 min
+   fit #30 | 12 meses | gan@10000=470.8 | gan_max=486.9 | 6.7 min
+   fit #31 | 13 meses | gan@10000=473.0 | gan_max=485.0 | 6.9 min
+   fit #32 | 14 meses | gan@10000=473.0 | gan_max=482.9 | 7.2 min
+   fit #33 | 15 meses | gan@10000=480.7 | gan_max=494.1 | 7.6 min
+   fit #34 | 16 meses | gan@10000=486.2 | gan_max=495.3 | 7.9 min
+   fit #35 | 17 meses | gan@10000=481.8 | gan_max=486.3 | 8.2 min
+   fit #36 | 18 meses | gan@10000=481.8 | gan_max=491.6 | 8.5 min
+   fit #37 | 19 meses | gan@10000=479.6 | gan_max=495.3 | 9.0 min
+   fit #38 | 20 meses | gan@10000=482.9 | gan_max=502.6 | 9.2 min
+   fit #39 | 21 meses | gan@10000=480.7 | gan_max=499.6 | 9.6 min
+   fit #40 | 22 meses | gan@10000=481.8 | gan_max=499.2 | 9.8 min
+   fit #41 | 23 meses | gan@10000=475.2 | gan_max=499.0 | 10.2 min
+   fit #42 | 24 meses | gan@10000=489.5 | gan_max=499.8 | 10.3 min
+   fit #43 | 25 meses | gan@10000=487.3 | gan_max=504.7 | 10.5 min
+   fit #44 | 26 meses | gan@10000=488.4 | gan_max=501.2 | 11.1 min
+   fit #45 | 27 meses | gan@10000=495.0 | gan_max=502.4 | 11.4 min
+== permutacion 19/28 | fits nuevos=45 | leidos del cache=488 | en cache=515 ==
+   fit #46 | 1 meses | gan@10000=399.3 | gan_max=411.1 | 2.0 min
+   fit #47 | 2 meses | gan@10000=430.1 | gan_max=432.8 | 2.7 min
+   fit #48 | 3 meses | gan@10000=446.6 | gan_max=452.7 | 3.3 min
+   fit #49 | 4 meses | gan@10000=451.0 | gan_max=463.5 | 3.7 min
+   fit #50 | 5 meses | gan@10000=468.6 | gan_max=481.1 | 4.1 min
+   fit #51 | 6 meses | gan@10000=473.0 | gan_max=488.7 | 4.5 min
+   fit #52 | 7 meses | gan@10000=488.4 | gan_max=503.0 | 4.7 min
+   fit #53 | 8 meses | gan@10000=481.8 | gan_max=492.7 | 5.2 min
+   fit #54 | 9 meses | gan@10000=485.1 | gan_max=496.6 | 5.6 min
+   fit #55 | 10 meses | gan@10000=487.3 | gan_max=501.2 | 5.9 min
+   fit #56 | 11 meses | gan@10000=470.8 | gan_max=489.1 | 6.2 min
+   fit #57 | 12 meses | gan@10000=478.5 | gan_max=486.9 | 6.6 min
+   fit #58 | 13 meses | gan@10000=476.3 | gan_max=484.1 | 6.8 min
+   fit #59 | 14 meses | gan@10000=468.6 | gan_max=488.6 | 7.2 min
+   fit #60 | 15 meses | gan@10000=464.2 | gan_max=485.8 | 7.5 min
+   fit #61 | 16 meses | gan@10000=475.2 | gan_max=490.9 | 8.2 min
+   fit #62 | 17 meses | gan@10000=469.7 | gan_max=491.4 | 8.1 min
+   fit #63 | 18 meses | gan@10000=485.1 | gan_max=498.2 | 8.5 min
+   fit #64 | 19 meses | gan@10000=486.2 | gan_max=498.6 | 8.8 min
+   fit #65 | 20 meses | gan@10000=487.3 | gan_max=492.6 | 9.2 min
+   fit #66 | 21 meses | gan@10000=487.3 | gan_max=501.2 | 9.6 min
+   fit #67 | 22 meses | gan@10000=487.3 | gan_max=490.0 | 9.8 min
+   fit #68 | 23 meses | gan@10000=479.6 | gan_max=501.6 | 10.2 min
+   fit #69 | 24 meses | gan@10000=496.1 | gan_max=499.6 | 10.6 min
+   fit #70 | 25 meses | gan@10000=492.8 | gan_max=498.4 | 10.8 min
+   fit #71 | 26 meses | gan@10000=488.4 | gan_max=501.6 | 11.0 min
+== permutacion 20/28 | fits nuevos=71 | leidos del cache=490 | en cache=541 ==
+   fit #72 | 1 meses | gan@10000=332.2 | gan_max=335.9 | 2.3 min
+   fit #73 | 2 meses | gan@10000=430.1 | gan_max=440.7 | 2.9 min
+   fit #74 | 3 meses | gan@10000=425.7 | gan_max=445.0 | 3.3 min
+   fit #75 | 4 meses | gan@10000=465.3 | gan_max=478.7 | 3.8 min
+   fit #76 | 5 meses | gan@10000=449.9 | gan_max=467.3 | 4.2 min
+   fit #77 | 6 meses | gan@10000=467.5 | gan_max=481.4 | 4.5 min
+   fit #78 | 7 meses | gan@10000=467.5 | gan_max=485.8 | 5.0 min
+   fit #79 | 8 meses | gan@10000=480.7 | gan_max=487.7 | 5.3 min
+   fit #80 | 9 meses | gan@10000=455.4 | gan_max=476.2 | 5.6 min
+   fit #81 | 10 meses | gan@10000=485.1 | gan_max=489.2 | 5.9 min
+   fit #82 | 11 meses | gan@10000=484.0 | gan_max=492.6 | 6.3 min
+   fit #83 | 12 meses | gan@10000=484.0 | gan_max=498.5 | 6.5 min
+   fit #84 | 13 meses | gan@10000=491.7 | gan_max=501.2 | 6.8 min
+   fit #85 | 14 meses | gan@10000=484.0 | gan_max=497.9 | 7.1 min
+   fit #86 | 15 meses | gan@10000=486.2 | gan_max=490.7 | 7.3 min
+   fit #87 | 16 meses | gan@10000=485.1 | gan_max=502.6 | 7.7 min
+   fit #88 | 17 meses | gan@10000=471.9 | gan_max=493.7 | 8.1 min
+   fit #89 | 18 meses | gan@10000=491.7 | gan_max=501.0 | 8.3 min
+   fit #90 | 19 meses | gan@10000=488.4 | gan_max=498.7 | 8.8 min
+   fit #91 | 20 meses | gan@10000=484.0 | gan_max=499.2 | 8.9 min
+   fit #92 | 21 meses | gan@10000=490.6 | gan_max=500.2 | 9.6 min
+   fit #93 | 22 meses | gan@10000=493.9 | gan_max=497.1 | 9.7 min
+   fit #94 | 23 meses | gan@10000=482.9 | gan_max=505.1 | 10.1 min
+   fit #95 | 24 meses | gan@10000=497.2 | gan_max=504.7 | 10.5 min
+   fit #96 | 25 meses | gan@10000=489.5 | gan_max=496.2 | 10.8 min
+   fit #97 | 26 meses | gan@10000=491.7 | gan_max=502.9 | 11.0 min
+== permutacion 21/28 | fits nuevos=97 | leidos del cache=492 | en cache=567 ==
+   fit #98 | 1 meses | gan@10000=385.0 | gan_max=405.4 | 2.4 min
+   fit #99 | 2 meses | gan@10000=438.9 | gan_max=461.7 | 2.9 min
+   fit #100 | 3 meses | gan@10000=447.7 | gan_max=464.2 | 3.3 min
+   fit #101 | 4 meses | gan@10000=476.3 | gan_max=490.5 | 3.7 min
+   fit #102 | 5 meses | gan@10000=462.0 | gan_max=483.0 | 3.9 min
+   fit #103 | 6 meses | gan@10000=487.3 | gan_max=492.4 | 4.4 min
+   fit #104 | 7 meses | gan@10000=488.4 | gan_max=490.9 | 4.8 min
+   fit #105 | 8 meses | gan@10000=478.5 | gan_max=487.2 | 5.2 min
+   fit #106 | 9 meses | gan@10000=500.5 | gan_max=507.1 | 5.5 min
+   fit #107 | 10 meses | gan@10000=486.2 | gan_max=497.8 | 5.8 min
+   fit #108 | 11 meses | gan@10000=488.4 | gan_max=497.3 | 6.3 min
+   fit #109 | 12 meses | gan@10000=487.3 | gan_max=495.3 | 6.7 min
+   fit #110 | 13 meses | gan@10000=493.9 | gan_max=496.7 | 6.9 min
+   fit #111 | 14 meses | gan@10000=485.1 | gan_max=493.7 | 7.3 min
+   fit #112 | 15 meses | gan@10000=490.6 | gan_max=497.8 | 7.6 min
+   fit #113 | 16 meses | gan@10000=481.8 | gan_max=504.7 | 8.1 min
+   fit #114 | 17 meses | gan@10000=484.0 | gan_max=496.6 | 8.3 min
+   fit #115 | 18 meses | gan@10000=492.8 | gan_max=497.3 | 8.7 min
+   fit #116 | 19 meses | gan@10000=490.6 | gan_max=501.1 | 8.9 min
+   fit #117 | 20 meses | gan@10000=485.1 | gan_max=499.5 | 9.1 min
+   fit #118 | 21 meses | gan@10000=493.9 | gan_max=502.9 | 9.5 min
+   fit #119 | 22 meses | gan@10000=491.7 | gan_max=503.4 | 9.9 min
+   fit #120 | 23 meses | gan@10000=497.2 | gan_max=503.7 | 10.2 min
+   fit #121 | 24 meses | gan@10000=488.4 | gan_max=499.0 | 10.6 min
+   fit #122 | 25 meses | gan@10000=489.5 | gan_max=500.5 | 10.9 min
+   fit #123 | 27 meses | gan@10000=493.9 | gan_max=500.9 | 11.4 min
+== permutacion 22/28 | fits nuevos=123 | leidos del cache=494 | en cache=593 ==
+   fit #124 | 1 meses | gan@10000=430.1 | gan_max=439.1 | 2.2 min
+   fit #125 | 2 meses | gan@10000=443.3 | gan_max=448.4 | 2.8 min
+   fit #126 | 3 meses | gan@10000=432.3 | gan_max=447.4 | 3.3 min
+   fit #127 | 4 meses | gan@10000=432.3 | gan_max=441.5 | 3.7 min
+   fit #128 | 5 meses | gan@10000=458.7 | gan_max=465.9 | 4.1 min
+   fit #129 | 6 meses | gan@10000=456.5 | gan_max=472.9 | 4.5 min
+   fit #130 | 7 meses | gan@10000=467.5 | gan_max=483.7 | 4.9 min
+   fit #131 | 8 meses | gan@10000=477.4 | gan_max=486.1 | 5.2 min
+   fit #132 | 9 meses | gan@10000=467.5 | gan_max=480.5 | 5.6 min
+   fit #133 | 10 meses | gan@10000=489.5 | gan_max=491.0 | 5.9 min
+   fit #134 | 11 meses | gan@10000=481.8 | gan_max=490.0 | 6.2 min
+   fit #135 | 12 meses | gan@10000=476.3 | gan_max=481.7 | 6.7 min
+   fit #136 | 13 meses | gan@10000=493.9 | gan_max=496.9 | 7.0 min
+   fit #137 | 14 meses | gan@10000=484.0 | gan_max=499.9 | 7.3 min
+   fit #138 | 15 meses | gan@10000=485.1 | gan_max=496.8 | 7.5 min
+   fit #139 | 16 meses | gan@10000=490.6 | gan_max=495.6 | 8.0 min
+   fit #140 | 17 meses | gan@10000=484.0 | gan_max=493.9 | 8.2 min
+   fit #141 | 18 meses | gan@10000=489.5 | gan_max=497.6 | 8.5 min
+   fit #142 | 19 meses | gan@10000=493.9 | gan_max=502.3 | 8.9 min
+   fit #143 | 20 meses | gan@10000=475.2 | gan_max=497.5 | 9.2 min
+   fit #144 | 21 meses | gan@10000=488.4 | gan_max=503.9 | 9.6 min
+   fit #145 | 22 meses | gan@10000=479.6 | gan_max=498.0 | 10.0 min
+   fit #146 | 23 meses | gan@10000=484.0 | gan_max=502.4 | 10.3 min
+   fit #147 | 24 meses | gan@10000=486.2 | gan_max=493.4 | 10.6 min
+   fit #148 | 25 meses | gan@10000=481.8 | gan_max=495.0 | 10.7 min
+   fit #149 | 26 meses | gan@10000=495.0 | gan_max=503.3 | 11.0 min
+== permutacion 23/28 | fits nuevos=149 | leidos del cache=496 | en cache=619 ==
+   fit #150 | 1 meses | gan@10000=399.3 | gan_max=413.1 | 2.5 min
+   fit #151 | 2 meses | gan@10000=454.3 | gan_max=462.5 | 2.9 min
+   fit #152 | 3 meses | gan@10000=465.3 | gan_max=479.8 | 3.4 min
+   fit #153 | 4 meses | gan@10000=474.1 | gan_max=482.0 | 3.8 min
+   fit #154 | 5 meses | gan@10000=469.7 | gan_max=481.9 | 4.1 min
+   fit #155 | 6 meses | gan@10000=484.0 | gan_max=491.0 | 4.5 min
+   fit #156 | 7 meses | gan@10000=480.7 | gan_max=489.6 | 4.9 min
+   fit #157 | 8 meses | gan@10000=480.7 | gan_max=496.0 | 5.2 min
+   fit #158 | 9 meses | gan@10000=491.7 | gan_max=495.1 | 5.6 min
+   fit #159 | 10 meses | gan@10000=468.6 | gan_max=483.4 | 5.9 min
+   fit #160 | 11 meses | gan@10000=492.8 | gan_max=498.1 | 6.4 min
+   fit #161 | 12 meses | gan@10000=476.3 | gan_max=482.4 | 6.7 min
+   fit #162 | 13 meses | gan@10000=470.8 | gan_max=490.4 | 7.2 min
+   fit #163 | 14 meses | gan@10000=492.8 | gan_max=497.6 | 7.4 min
+   fit #164 | 15 meses | gan@10000=486.2 | gan_max=501.1 | 7.7 min
+   fit #165 | 16 meses | gan@10000=484.0 | gan_max=498.4 | 8.2 min
+   fit #166 | 17 meses | gan@10000=491.7 | gan_max=505.4 | 8.5 min
+   fit #167 | 18 meses | gan@10000=480.7 | gan_max=496.4 | 8.9 min
+   fit #168 | 19 meses | gan@10000=487.3 | gan_max=498.9 | 9.1 min
+   fit #169 | 20 meses | gan@10000=487.3 | gan_max=494.4 | 9.3 min
+   fit #170 | 21 meses | gan@10000=486.2 | gan_max=500.1 | 9.6 min
+   fit #171 | 22 meses | gan@10000=480.7 | gan_max=500.1 | 10.1 min
+   fit #172 | 23 meses | gan@10000=484.0 | gan_max=495.6 | 10.3 min
+   fit #173 | 24 meses | gan@10000=488.4 | gan_max=496.9 | 10.5 min
+   fit #174 | 25 meses | gan@10000=488.4 | gan_max=501.3 | 10.8 min
+   fit #175 | 26 meses | gan@10000=495.0 | gan_max=499.2 | 11.0 min
+== permutacion 24/28 | fits nuevos=175 | leidos del cache=498 | en cache=645 ==
+   fit #176 | 1 meses | gan@10000=418.0 | gan_max=430.5 | 2.3 min
+   fit #177 | 2 meses | gan@10000=468.6 | gan_max=480.5 | 2.8 min
+   fit #178 | 3 meses | gan@10000=453.2 | gan_max=461.2 | 3.3 min
+   fit #179 | 4 meses | gan@10000=464.2 | gan_max=465.5 | 3.7 min
+   fit #180 | 5 meses | gan@10000=452.1 | gan_max=454.7 | 4.0 min
+   fit #181 | 6 meses | gan@10000=454.3 | gan_max=468.5 | 4.3 min
+   fit #182 | 7 meses | gan@10000=477.4 | gan_max=481.6 | 4.5 min
+   fit #183 | 8 meses | gan@10000=473.0 | gan_max=475.1 | 4.9 min
+   fit #184 | 9 meses | gan@10000=474.1 | gan_max=496.4 | 5.2 min
+   fit #185 | 10 meses | gan@10000=480.7 | gan_max=491.9 | 5.6 min
+   fit #186 | 11 meses | gan@10000=478.5 | gan_max=487.4 | 6.0 min
+   fit #187 | 12 meses | gan@10000=475.2 | gan_max=488.7 | 6.4 min
+   fit #188 | 13 meses | gan@10000=470.8 | gan_max=496.4 | 6.8 min
+   fit #189 | 14 meses | gan@10000=484.0 | gan_max=490.7 | 7.1 min
+   fit #190 | 15 meses | gan@10000=485.1 | gan_max=490.1 | 7.5 min
+   fit #191 | 16 meses | gan@10000=485.1 | gan_max=498.6 | 7.8 min
+   fit #192 | 17 meses | gan@10000=489.5 | gan_max=497.6 | 8.1 min
+   fit #193 | 18 meses | gan@10000=478.5 | gan_max=489.5 | 8.4 min
+   fit #194 | 19 meses | gan@10000=488.4 | gan_max=495.9 | 8.6 min
+   fit #195 | 20 meses | gan@10000=481.8 | gan_max=499.9 | 9.0 min
+   fit #196 | 21 meses | gan@10000=488.4 | gan_max=500.8 | 9.3 min
+   fit #197 | 22 meses | gan@10000=491.7 | gan_max=504.1 | 9.7 min
+   fit #198 | 23 meses | gan@10000=487.3 | gan_max=502.6 | 9.9 min
+   fit #199 | 24 meses | gan@10000=484.0 | gan_max=503.6 | 10.2 min
+   fit #200 | 25 meses | gan@10000=492.8 | gan_max=494.7 | 10.6 min
+   fit #201 | 26 meses | gan@10000=490.6 | gan_max=498.9 | 11.0 min
+== permutacion 25/28 | fits nuevos=201 | leidos del cache=500 | en cache=671 ==
+   fit #202 | 1 meses | gan@10000=416.9 | gan_max=420.5 | 2.3 min
+   fit #203 | 2 meses | gan@10000=442.2 | gan_max=445.0 | 2.9 min
+   fit #204 | 3 meses | gan@10000=451.0 | gan_max=452.8 | 3.3 min
+   fit #205 | 4 meses | gan@10000=481.8 | gan_max=486.8 | 3.7 min
+   fit #206 | 5 meses | gan@10000=478.5 | gan_max=488.8 | 4.1 min
+   fit #207 | 6 meses | gan@10000=475.2 | gan_max=476.7 | 4.5 min
+   fit #208 | 7 meses | gan@10000=479.6 | gan_max=489.1 | 4.9 min
+   fit #209 | 8 meses | gan@10000=487.3 | gan_max=492.9 | 5.3 min
+   fit #210 | 9 meses | gan@10000=487.3 | gan_max=492.1 | 5.6 min
+   fit #211 | 10 meses | gan@10000=487.3 | gan_max=489.2 | 5.9 min
+   fit #212 | 11 meses | gan@10000=484.0 | gan_max=490.5 | 6.3 min
+   fit #213 | 12 meses | gan@10000=489.5 | gan_max=490.0 | 6.7 min
+   fit #214 | 13 meses | gan@10000=497.2 | gan_max=508.5 | 6.9 min
+   fit #215 | 14 meses | gan@10000=489.5 | gan_max=501.1 | 7.3 min
+   fit #216 | 15 meses | gan@10000=495.0 | gan_max=499.0 | 7.6 min
+   fit #217 | 16 meses | gan@10000=485.1 | gan_max=502.6 | 7.9 min
+   fit #218 | 17 meses | gan@10000=486.2 | gan_max=498.8 | 8.4 min
+   fit #219 | 18 meses | gan@10000=499.4 | gan_max=501.8 | 8.7 min
+   fit #220 | 19 meses | gan@10000=485.1 | gan_max=503.0 | 9.0 min
+   fit #221 | 20 meses | gan@10000=490.6 | gan_max=501.2 | 9.2 min
+   fit #222 | 21 meses | gan@10000=496.1 | gan_max=503.6 | 9.5 min
+   fit #223 | 22 meses | gan@10000=499.4 | gan_max=503.4 | 9.8 min
+   fit #224 | 23 meses | gan@10000=493.9 | gan_max=503.6 | 10.2 min
+   fit #225 | 24 meses | gan@10000=496.1 | gan_max=501.4 | 10.4 min
+   fit #226 | 25 meses | gan@10000=497.2 | gan_max=510.5 | 10.8 min
+   fit #227 | 26 meses | gan@10000=490.6 | gan_max=501.8 | 11.1 min
+   fit #228 | 27 meses | gan@10000=492.8 | gan_max=498.3 | 11.4 min
+== permutacion 26/28 | fits nuevos=228 | leidos del cache=501 | en cache=698 ==
+   fit #229 | 1 meses | gan@10000=379.5 | gan_max=385.9 | 2.1 min
+   fit #230 | 2 meses | gan@10000=401.5 | gan_max=406.6 | 2.7 min
+   fit #231 | 3 meses | gan@10000=412.5 | gan_max=414.5 | 3.2 min
+   fit #232 | 4 meses | gan@10000=407.0 | gan_max=416.8 | 3.6 min
+   fit #233 | 5 meses | gan@10000=437.8 | gan_max=446.6 | 4.1 min
+   fit #234 | 6 meses | gan@10000=454.3 | gan_max=471.4 | 4.5 min
+   fit #235 | 7 meses | gan@10000=466.4 | gan_max=483.0 | 4.9 min
+   fit #236 | 8 meses | gan@10000=471.9 | gan_max=492.2 | 5.2 min
+   fit #237 | 9 meses | gan@10000=470.8 | gan_max=489.1 | 5.6 min
+   fit #238 | 10 meses | gan@10000=476.3 | gan_max=490.8 | 6.0 min
+   fit #239 | 11 meses | gan@10000=473.0 | gan_max=482.4 | 6.3 min
+   fit #240 | 12 meses | gan@10000=480.7 | gan_max=491.8 | 6.7 min
+   fit #241 | 13 meses | gan@10000=482.9 | gan_max=496.0 | 6.9 min
+   fit #242 | 14 meses | gan@10000=476.3 | gan_max=489.6 | 7.3 min
+   fit #243 | 15 meses | gan@10000=473.0 | gan_max=492.6 | 7.6 min
+   fit #244 | 16 meses | gan@10000=480.7 | gan_max=499.7 | 8.0 min
+   fit #245 | 17 meses | gan@10000=478.5 | gan_max=498.4 | 8.3 min
+   fit #246 | 18 meses | gan@10000=474.1 | gan_max=489.8 | 8.6 min
+   fit #247 | 19 meses | gan@10000=479.6 | gan_max=494.1 | 8.9 min
+   fit #248 | 20 meses | gan@10000=481.8 | gan_max=491.6 | 9.4 min
+   fit #249 | 21 meses | gan@10000=476.3 | gan_max=494.2 | 9.5 min
+   fit #250 | 22 meses | gan@10000=473.0 | gan_max=489.9 | 9.8 min
+   fit #251 | 23 meses | gan@10000=493.9 | gan_max=495.2 | 10.1 min
+   fit #252 | 24 meses | gan@10000=482.9 | gan_max=490.2 | 10.5 min
+   fit #253 | 25 meses | gan@10000=486.2 | gan_max=499.3 | 10.7 min
+   fit #254 | 26 meses | gan@10000=486.2 | gan_max=497.2 | 11.0 min
+== permutacion 27/28 | fits nuevos=254 | leidos del cache=503 | en cache=724 ==
+   fit #255 | 1 meses | gan@10000=400.4 | gan_max=410.7 | 2.2 min
+   fit #256 | 2 meses | gan@10000=407.0 | gan_max=430.8 | 2.9 min
+   fit #257 | 3 meses | gan@10000=425.7 | gan_max=441.2 | 3.3 min
+   fit #258 | 4 meses | gan@10000=445.5 | gan_max=457.0 | 3.8 min
+   fit #259 | 5 meses | gan@10000=458.7 | gan_max=474.0 | 4.1 min
+   fit #260 | 6 meses | gan@10000=446.6 | gan_max=465.4 | 4.5 min
+   fit #261 | 7 meses | gan@10000=442.2 | gan_max=469.9 | 4.8 min
+   fit #262 | 8 meses | gan@10000=471.9 | gan_max=484.1 | 5.2 min
+   fit #263 | 9 meses | gan@10000=463.1 | gan_max=472.7 | 5.6 min
+   fit #264 | 10 meses | gan@10000=463.1 | gan_max=478.4 | 6.0 min
+   fit #265 | 11 meses | gan@10000=477.4 | gan_max=484.5 | 6.4 min
+   fit #266 | 12 meses | gan@10000=481.8 | gan_max=492.2 | 6.6 min
+   fit #267 | 13 meses | gan@10000=474.1 | gan_max=491.5 | 7.0 min
+   fit #268 | 14 meses | gan@10000=484.0 | gan_max=494.4 | 7.2 min
+   fit #269 | 15 meses | gan@10000=493.9 | gan_max=497.1 | 7.7 min
+   fit #270 | 16 meses | gan@10000=484.0 | gan_max=491.7 | 7.8 min
+   fit #271 | 17 meses | gan@10000=490.6 | gan_max=494.9 | 8.3 min
+   fit #272 | 18 meses | gan@10000=495.0 | gan_max=504.1 | 8.6 min
+   fit #273 | 19 meses | gan@10000=498.3 | gan_max=499.9 | 8.7 min
+   fit #274 | 20 meses | gan@10000=489.5 | gan_max=499.2 | 9.3 min
+   fit #275 | 21 meses | gan@10000=499.4 | gan_max=503.9 | 9.5 min
+   fit #276 | 22 meses | gan@10000=498.3 | gan_max=504.7 | 9.8 min
+   fit #277 | 23 meses | gan@10000=489.5 | gan_max=500.8 | 10.0 min
+   fit #278 | 24 meses | gan@10000=488.4 | gan_max=508.8 | 10.3 min
+   fit #279 | 25 meses | gan@10000=487.3 | gan_max=507.7 | 10.7 min
+   fit #280 | 26 meses | gan@10000=490.6 | gan_max=506.1 | 10.9 min
+== permutacion 28/28 | fits nuevos=280 | leidos del cache=505 | en cache=750 ==
+
+=== SHAPLEY POR MES (ordenado de mas TOXICO a mas valioso, en ganancia a corte fijo) ===
+       mes phi_fijo_M evals_reales
+     <int>      <num>        <int>
+ 1: 202011      10.06           28
+ 2: 202008      12.30           28
+ 3: 201901      12.38           28
+ 4: 202003      14.10           28
+ 5: 202005      14.38           28
+ 6: 202010      15.16           28
+ 7: 202002      15.52           28
+ 8: 202004      15.79           28
+ 9: 201902      15.83           28
+10: 201910      15.83           28
+11: 202006      15.91           28
+12: 201905      16.97           28
+13: 201912      17.09           28
+14: 202009      17.21           28
+15: 201903      17.60           28
+16: 202001      17.88           28
+17: 201908      18.19           28
+18: 201907      18.97           28
+19: 202101      18.97           28
+20: 202102      19.33           28
+21: 202103      19.84           28
+22: 201906      20.08           28
+23: 201911      21.69           28
+24: 202007      21.69           28
+25: 201904      22.43           28
+26: 201909      22.71           28
+27: 202012      22.98           28
+28: 202104      24.12           28
+       mes phi_fijo_M evals_reales
+     <int>      <num>        <int>
+
+chequeo eficiencia: suma(phi_fijo)=495.0  vs  total-vacio=495.0  (deberian ser parecidos)
+entrenamientos distintos: 750 (nuevos en esta corrida: 280) | nperm=28 | nseeds=2
+DONE_COMP02_SHAPLEY_MESES
+[2026-11-15 02:25:07] LANZADOR: TERMINO OK

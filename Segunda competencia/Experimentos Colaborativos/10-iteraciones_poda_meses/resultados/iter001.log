@@ -1,0 +1,45 @@
+Aviso:
+package 'lightgbm' was built under R version 4.5.3 
+== comp02 PODA MESES | iter 001 | estrategia drop_202105 | drop {202105} | vigente drop {} | nseeds 3 | nthread 12 ==
+CONFIG: hojas 256 | hess 0.04692781 | arboles 1500
+R: R version 4.5.2 (2025-10-31 ucrt) | lightgbm 4.7.0 | inicio 2026-11-15 13:17:49 
+semillas: 467473 754373 564671 
+Aviso:
+In readLines(file.path(PRM$data, "campos.txt")) :
+  incomplete final line found on 'C:/Users/agust/Downloads/comp02_fe762/campos.txt'
+pool: 473200 filas | 39576 BAJA | meses 201901 .. 202106 
+lgb.Dataset listo: 473200 x 762 en 0.0 min
+
+########## vigente (saca {}) ##########
+-- vigente | fold test=202106 (gap0) | 29 meses | saca efectivamente {} --
+   [202106_gap0_h256_i1500_sin_ninguno_n3] semilla 1/3 (467473) | 13.5 min
+   [202106_gap0_h256_i1500_sin_ninguno_n3] semilla 2/3 (754373) | 13.5 min
+   [202106_gap0_h256_i1500_sin_ninguno_n3] semilla 3/3 (564671) | 13.4 min
+   202106_gap0_h256_i1500_sin_ninguno_n3 | train 455083 | 42.0 min
+   B2 1098 -> AUC 0.91391 | gan_meseta 469.4 M (k=15531) | gan_max 474.1 M (k=15560) | gan@10000 451.0 | gan_vent 453.8 | sd_sem_meseta 1.55
+
+########## drop_202105 (saca {202105}) ##########
+-- drop_202105 | fold test=202106 (gap0) | 28 meses | saca efectivamente {202105} --
+   [202106_gap0_h256_i1500_sin_202105_n3] semilla 1/3 (467473) | 13.2 min
+   [202106_gap0_h256_i1500_sin_202105_n3] semilla 2/3 (754373) | 13.3 min
+   [202106_gap0_h256_i1500_sin_202105_n3] semilla 3/3 (564671) | 13.6 min
+   202106_gap0_h256_i1500_sin_202105_n3 | train 436978 | 41.5 min
+   B2 1098 -> AUC 0.91547 | gan_meseta 495.3 M (k=12839) | gan_max 498.8 M (k=13302) | gan@10000 487.3 | gan_vent 490.4 | sd_sem_meseta 1.89
+
+=== RESULTADO POR FOLD (diferencias contra el vigente en el mismo fold, millones) ===
+    estrategia   test   tipo meses_train     auc gan_meseta_M envios_meseta gan_max_M gan_fijo_M dif_meseta_M dif_max_M dif_fijo_M dif_par_M t_par sd_semilla_meseta_M
+        <char>  <int> <char>       <int>   <num>        <num>         <int>     <num>      <num>        <num>     <num>      <num>     <num> <num>               <num>
+1: drop_202105 202106   gap0          28 0.91547        495.3         12839     498.8      487.3         25.9      24.7       36.3     28.27 14.71                1.89
+2:     vigente 202106   gap0          29 0.91391        469.4         15531     474.1      451.0          0.0       0.0        0.0      0.00    NA                1.55
+
+=== RESUMEN por tipo de fold ===
+    estrategia   tipo folds folds_gana dif_meseta_media_M dif_max_media_M gan_meseta_media_M auc_media
+        <char> <char> <int>      <int>              <num>           <num>              <num>     <num>
+1: drop_202105   gap0     1          1               25.9            24.7              495.3   0.91547
+
+########## FUTURO 202108 | train 201901..202106 (29 meses) menos {202105} ##########
+   [202108_future_h256_i1500_sin_202105_n3] semilla 1/3 (467473) | 13.2 min
+   [202108_future_h256_i1500_sin_202105_n3] semilla 2/3 (754373) | 13.0 min
+   [202108_future_h256_i1500_sin_202105_n3] semilla 3/3 (564671) | 13.5 min
+   futuro listo en 40.9 min
+DONE_COMP02_PODA_MESES 2026-11-15 15:22:16 

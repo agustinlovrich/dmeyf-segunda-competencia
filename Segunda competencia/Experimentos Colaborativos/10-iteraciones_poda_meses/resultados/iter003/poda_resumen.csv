@@ -1,0 +1,3 @@
+estrategia,tipo,folds,folds_gana,dif_meseta_media_M,dif_max_media_M,gan_meseta_media_M,auc_media
+drop_202105_202103,gap0,1,0,-0.4,0.8,494.9,0.91531
+drop_202105_202103,gap1,3,0,-3.6,-4.5,442.3,0.91242

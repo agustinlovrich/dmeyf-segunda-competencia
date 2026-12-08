@@ -1,0 +1,269 @@
+== comp02 MESES SIGNIF RUN == 24 estrategias | nthread=8 | nseeds=8 | corte_fijo=10000 ==
+estrategias: expansiva v6 v12 v18 v24 desde_202003 desde_201906 desde_202010 desde_202101 sincovid sin2020 drop_etiqueta_aspo drop_202006 drop_202006_lags drop_202103 drop_202105 drop_202103_202105 sin_etiquetas_atipicas drop_meses_zombi sin_meses_fantasma desde_202003_limpio desde_202003_estricto estacional mismo_trim 
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500
+semillas: 467473 754373 564671 248189 373721 437243 905161 391619 
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1520217   81.2    3010367  160.8   1816686   97.1
+Vcells 736370775 5618.1 1075037548 8201.9 836408168 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526588    81.6    3010367   160.8    3010367   160.8
+Vcells 2857112860 21798.1 4633068938 35347.6 2857113469 21798.1
+features para entrenar: 762 
+
+########## ESTRATEGIA: expansiva (ventanas) ##########
+-- expansiva | fold test=202106 (gap1) | 28 meses --
+   train 437316 (35591 pos) | B2 1098 -> AUC 0.91591 | gan_max 502.0 M | gan@10000 493.9 M | 47.5 min
+-- expansiva | fold test=202105 (gap1) | 27 meses --
+   train 418962 (33488 pos) | B2 870 -> AUC 0.90316 | gan_max 293.4 M | gan@10000 278.3 M | 45.0 min
+-- expansiva | fold test=202104 (gap1) | 26 meses --
+   train 401003 (31509 pos) | B2 1139 -> AUC 0.92109 | gan_max 562.7 M | gan@10000 561.0 M | 43.6 min
+-- expansiva | fold test=202106 (gap0) | 29 meses --
+   train 455468 (37604 pos) | B2 1098 -> AUC 0.91444 | gan_max 488.2 M | gan@10000 464.2 M | 47.8 min
+
+########## ESTRATEGIA: v6 (ventanas) ##########
+-- v6 | fold test=202106 (gap1) | 6 meses --
+   train 106378 (10005 pos) | B2 1098 -> AUC 0.90806 | gan_max 442.1 M | gan@10000 409.2 M | 18.3 min
+-- v6 | fold test=202105 (gap1) | 6 meses --
+   train 105028 (8953 pos) | B2 870 -> AUC 0.90398 | gan_max 291.9 M | gan@10000 286.0 M | 18.4 min
+-- v6 | fold test=202104 (gap1) | 6 meses --
+   train 103541 (7940 pos) | B2 1139 -> AUC 0.92106 | gan_max 569.7 M | gan@10000 564.3 M | 18.7 min
+-- v6 | fold test=202106 (gap0) | 6 meses --
+   train 107525 (10822 pos) | B2 1098 -> AUC 0.90931 | gan_max 439.4 M | gan@10000 425.7 M | 18.5 min
+
+########## ESTRATEGIA: v12 (ventanas) ##########
+-- v12 | fold test=202106 (gap1) | 12 meses --
+   train 204972 (16445 pos) | B2 1098 -> AUC 0.91228 | gan_max 469.8 M | gan@10000 449.9 M | 27.6 min
+-- v12 | fold test=202105 (gap1) | 12 meses --
+   train 202476 (15265 pos) | B2 870 -> AUC 0.90320 | gan_max 293.1 M | gan@10000 289.3 M | 27.3 min
+-- v12 | fold test=202104 (gap1) | 12 meses --
+   train 199871 (13897 pos) | B2 1139 -> AUC 0.92204 | gan_max 566.9 M | gan@10000 563.2 M | 27.5 min
+-- v12 | fold test=202106 (gap0) | 12 meses --
+   train 207055 (17365 pos) | B2 1098 -> AUC 0.91071 | gan_max 444.9 M | gan@10000 421.3 M | 27.6 min
+
+########## ESTRATEGIA: v18 (ventanas) ##########
+-- v18 | fold test=202106 (gap1) | 18 meses --
+   train 296873 (22669 pos) | B2 1098 -> AUC 0.91517 | gan_max 496.0 M | gan@10000 480.7 M | 35.1 min
+-- v18 | fold test=202105 (gap1) | 18 meses --
+   train 293188 (21819 pos) | B2 870 -> AUC 0.90407 | gan_max 295.3 M | gan@10000 284.9 M | 34.5 min
+-- v18 | fold test=202104 (gap1) | 18 meses --
+   train 289589 (21003 pos) | B2 1139 -> AUC 0.92197 | gan_max 565.6 M | gan@10000 559.9 M | 34.2 min
+-- v18 | fold test=202106 (gap0) | 18 meses --
+   train 300068 (23257 pos) | B2 1098 -> AUC 0.91358 | gan_max 471.8 M | gan@10000 459.8 M | 34.9 min
+
+########## ESTRATEGIA: v24 (ventanas) ##########
+-- v24 | fold test=202106 (gap1) | 24 meses --
+   train 382332 (30026 pos) | B2 1098 -> AUC 0.91575 | gan_max 498.9 M | gan@10000 489.5 M | 41.3 min
+-- v24 | fold test=202105 (gap1) | 24 meses --
+   train 378059 (29274 pos) | B2 870 -> AUC 0.90335 | gan_max 286.9 M | gan@10000 282.7 M | 41.6 min
+-- v24 | fold test=202104 (gap1) | 24 meses --
+   train 373757 (28769 pos) | B2 1139 -> AUC 0.92089 | gan_max 568.3 M | gan@10000 559.9 M | 41.4 min
+-- v24 | fold test=202106 (gap0) | 24 meses --
+   train 386663 (30805 pos) | B2 1098 -> AUC 0.91444 | gan_max 483.7 M | gan@10000 452.1 M | 42.1 min
+
+########## ESTRATEGIA: desde_202003 (desde) ##########
+-- desde_202003 | fold test=202106 (gap1) | 14 meses --
+   train 236172 (17979 pos) | B2 1098 -> AUC 0.91119 | gan_max 464.3 M | gan@10000 445.5 M | 30.0 min
+-- desde_202003 | fold test=202105 (gap1) | 13 meses --
+   train 217997 (15876 pos) | B2 870 -> AUC 0.90414 | gan_max 303.8 M | gan@10000 290.4 M | 28.8 min
+-- desde_202003 | fold test=202104 (gap1) | 12 meses --
+   (mismos meses: reuso)
+   train 199871 (13897 pos) | B2 1139 -> AUC 0.92204 | gan_max 566.9 M | gan@10000 563.2 M | 0.0 min
+-- desde_202003 | fold test=202106 (gap0) | 15 meses --
+   train 254338 (19992 pos) | B2 1098 -> AUC 0.91144 | gan_max 456.4 M | gan@10000 435.6 M | 31.0 min
+
+########## ESTRATEGIA: desde_201906 (desde) ##########
+-- desde_201906 | fold test=202106 (gap1) | 23 meses --
+   train 368683 (28792 pos) | B2 1098 -> AUC 0.91542 | gan_max 496.8 M | gan@10000 484.0 M | 41.1 min
+-- desde_201906 | fold test=202105 (gap1) | 22 meses --
+   train 350390 (26689 pos) | B2 870 -> AUC 0.90345 | gan_max 286.9 M | gan@10000 279.4 M | 39.9 min
+-- desde_201906 | fold test=202104 (gap1) | 21 meses --
+   train 332359 (24710 pos) | B2 1139 -> AUC 0.92160 | gan_max 568.2 M | gan@10000 567.6 M | 37.7 min
+-- desde_201906 | fold test=202106 (gap0) | 24 meses --
+   (mismos meses: reuso)
+   train 386663 (30805 pos) | B2 1098 -> AUC 0.91444 | gan_max 483.7 M | gan@10000 452.1 M | 0.0 min
+
+########## ESTRATEGIA: desde_202010 (desde) ##########
+-- desde_202010 | fold test=202106 (gap1) | 7 meses --
+   train 123093 (11056 pos) | B2 1098 -> AUC 0.90884 | gan_max 443.2 M | gan@10000 426.8 M | 20.3 min
+-- desde_202010 | fold test=202105 (gap1) | 6 meses --
+   (mismos meses: reuso)
+   train 105028 (8953 pos) | B2 870 -> AUC 0.90398 | gan_max 291.9 M | gan@10000 286.0 M | 0.0 min
+-- desde_202010 | fold test=202104 (gap1) | 5 meses --
+   train 86991 (6974 pos) | B2 1139 -> AUC 0.92092 | gan_max 553.2 M | gan@10000 547.8 M | 17.3 min
+-- desde_202010 | fold test=202106 (gap0) | 8 meses --
+   train 141396 (13069 pos) | B2 1098 -> AUC 0.90930 | gan_max 433.0 M | gan@10000 421.3 M | 21.9 min
+
+########## ESTRATEGIA: desde_202101 (desde) ##########
+-- desde_202101 | fold test=202106 (gap1) | 4 meses --
+   train 71879 (7468 pos) | B2 1098 -> AUC 0.90903 | gan_max 446.7 M | gan@10000 424.6 M | 15.6 min
+-- desde_202101 | fold test=202105 (gap1) | 3 meses --
+   train 53692 (5365 pos) | B2 870 -> AUC 0.90389 | gan_max 293.4 M | gan@10000 287.1 M | 13.9 min
+-- desde_202101 | fold test=202104 (gap1) | 2 meses --
+   train 35475 (3386 pos) | B2 1139 -> AUC 0.92102 | gan_max 560.7 M | gan@10000 552.2 M | 11.9 min
+-- desde_202101 | fold test=202106 (gap0) | 5 meses --
+   train 90264 (9481 pos) | B2 1098 -> AUC 0.90967 | gan_max 445.0 M | gan@10000 431.2 M | 17.3 min
+
+########## ESTRATEGIA: sincovid (aspo) ##########
+-- sincovid | fold test=202106 (gap1) | 24 meses --
+   train 374055 (31770 pos) | B2 1098 -> AUC 0.91560 | gan_max 496.4 M | gan@10000 480.7 M | 42.2 min
+-- sincovid | fold test=202105 (gap1) | 23 meses --
+   train 355818 (29667 pos) | B2 870 -> AUC 0.90234 | gan_max 287.0 M | gan@10000 277.2 M | 40.9 min
+-- sincovid | fold test=202104 (gap1) | 22 meses --
+   train 337689 (27688 pos) | B2 1139 -> AUC 0.92026 | gan_max 554.9 M | gan@10000 554.4 M | 38.8 min
+-- sincovid | fold test=202106 (gap0) | 25 meses --
+   train 392188 (33783 pos) | B2 1098 -> AUC 0.91438 | gan_max 486.9 M | gan@10000 452.1 M | 45.1 min
+
+########## ESTRATEGIA: sin2020 (aspo) ##########
+-- sin2020 | fold test=202106 (gap1) | 16 meses --
+   train 242342 (23214 pos) | B2 1098 -> AUC 0.91591 | gan_max 504.8 M | gan@10000 493.9 M | 31.8 min
+-- sin2020 | fold test=202105 (gap1) | 15 meses --
+   train 224245 (21111 pos) | B2 870 -> AUC 0.90070 | gan_max 290.3 M | gan@10000 280.5 M | 30.0 min
+-- sin2020 | fold test=202104 (gap1) | 14 meses --
+   train 205958 (19132 pos) | B2 1139 -> AUC 0.91896 | gan_max 540.6 M | gan@10000 532.4 M | 28.2 min
+-- sin2020 | fold test=202106 (gap0) | 17 meses --
+   train 260591 (25227 pos) | B2 1098 -> AUC 0.91498 | gan_max 485.0 M | gan@10000 457.6 M | 32.6 min
+
+########## ESTRATEGIA: drop_etiqueta_aspo (aspo) ##########
+-- drop_etiqueta_aspo | fold test=202106 (gap1) | 26 meses --
+   train 406749 (33725 pos) | B2 1098 -> AUC 0.91583 | gan_max 496.6 M | gan@10000 484.0 M | 44.7 min
+-- drop_etiqueta_aspo | fold test=202105 (gap1) | 25 meses --
+   train 388580 (31622 pos) | B2 870 -> AUC 0.90281 | gan_max 293.0 M | gan@10000 284.9 M | 43.7 min
+-- drop_etiqueta_aspo | fold test=202104 (gap1) | 24 meses --
+   train 370686 (29643 pos) | B2 1139 -> AUC 0.92101 | gan_max 562.1 M | gan@10000 555.5 M | 42.1 min
+-- drop_etiqueta_aspo | fold test=202106 (gap0) | 27 meses --
+   train 424928 (35738 pos) | B2 1098 -> AUC 0.91374 | gan_max 470.3 M | gan@10000 449.9 M | 46.2 min
+
+########## ESTRATEGIA: drop_202006 (roturas) ##########
+-- drop_202006 | fold test=202106 (gap1) | 27 meses --
+   train 420956 (34397 pos) | B2 1098 -> AUC 0.91569 | gan_max 506.6 M | gan@10000 486.2 M | 46.8 min
+-- drop_202006 | fold test=202105 (gap1) | 26 meses --
+   train 402733 (32294 pos) | B2 870 -> AUC 0.90302 | gan_max 287.7 M | gan@10000 280.5 M | 44.4 min
+-- drop_202006 | fold test=202104 (gap1) | 25 meses --
+   train 384760 (30315 pos) | B2 1139 -> AUC 0.92115 | gan_max 561.6 M | gan@10000 556.6 M | 43.7 min
+-- drop_202006 | fold test=202106 (gap0) | 28 meses --
+   train 439078 (36410 pos) | B2 1098 -> AUC 0.91480 | gan_max 485.3 M | gan@10000 473.0 M | 48.7 min
+
+########## ESTRATEGIA: drop_202006_lags (roturas) ##########
+-- drop_202006_lags | fold test=202106 (gap1) | 25 meses --
+   train 388131 (32261 pos) | B2 1098 -> AUC 0.91593 | gan_max 500.8 M | gan@10000 496.1 M | 43.7 min
+-- drop_202006_lags | fold test=202105 (gap1) | 24 meses --
+   train 369899 (30158 pos) | B2 870 -> AUC 0.90240 | gan_max 287.3 M | gan@10000 275.0 M | 41.3 min
+-- drop_202006_lags | fold test=202104 (gap1) | 23 meses --
+   train 351760 (28179 pos) | B2 1139 -> AUC 0.92081 | gan_max 557.0 M | gan@10000 554.4 M | 39.7 min
+-- drop_202006_lags | fold test=202106 (gap0) | 26 meses --
+   train 406093 (34274 pos) | B2 1098 -> AUC 0.91326 | gan_max 471.7 M | gan@10000 453.2 M | 44.4 min
+
+########## ESTRATEGIA: drop_202103 (campana) ##########
+-- drop_202103 | fold test=202106 (gap1) | 27 meses --
+   train 419209 (33612 pos) | B2 1098 -> AUC 0.91558 | gan_max 499.4 M | gan@10000 490.6 M | 46.2 min
+-- drop_202103 | fold test=202105 (gap1) | 26 meses --
+   train 401003 (31509 pos) | B2 870 -> AUC 0.90105 | gan_max 278.5 M | gan@10000 269.5 M | 44.3 min
+-- drop_202103 | fold test=202104 (gap1) | 26 meses --
+   (mismos meses: reuso)
+   train 401003 (31509 pos) | B2 1139 -> AUC 0.92109 | gan_max 562.7 M | gan@10000 561.0 M | 0.0 min
+-- drop_202103 | fold test=202106 (gap0) | 28 meses --
+   train 437352 (35625 pos) | B2 1098 -> AUC 0.91381 | gan_max 474.0 M | gan@10000 449.9 M | 47.7 min
+
+########## ESTRATEGIA: drop_202105 (campana) ##########
+-- drop_202105 | fold test=202106 (gap1) | 28 meses --
+   (mismos meses: reuso)
+   train 437316 (35591 pos) | B2 1098 -> AUC 0.91591 | gan_max 502.0 M | gan@10000 493.9 M | 0.0 min
+-- drop_202105 | fold test=202105 (gap1) | 27 meses --
+   (mismos meses: reuso)
+   train 418962 (33488 pos) | B2 870 -> AUC 0.90316 | gan_max 293.4 M | gan@10000 278.3 M | 0.0 min
+-- drop_202105 | fold test=202104 (gap1) | 26 meses --
+   (mismos meses: reuso)
+   train 401003 (31509 pos) | B2 1139 -> AUC 0.92109 | gan_max 562.7 M | gan@10000 561.0 M | 0.0 min
+-- drop_202105 | fold test=202106 (gap0) | 28 meses --
+   train 437316 (35591 pos) | B2 1098 -> AUC 0.91591 | gan_max 502.0 M | gan@10000 493.9 M | 47.3 min
+
+########## ESTRATEGIA: drop_202103_202105 (campana) ##########
+-- drop_202103_202105 | fold test=202106 (gap1) | 27 meses --
+   (mismos meses: reuso)
+   train 419209 (33612 pos) | B2 1098 -> AUC 0.91558 | gan_max 499.4 M | gan@10000 490.6 M | 0.0 min
+-- drop_202103_202105 | fold test=202105 (gap1) | 26 meses --
+   (mismos meses: reuso)
+   train 401003 (31509 pos) | B2 870 -> AUC 0.90105 | gan_max 278.5 M | gan@10000 269.5 M | 0.0 min
+-- drop_202103_202105 | fold test=202104 (gap1) | 26 meses --
+   (mismos meses: reuso)
+   train 401003 (31509 pos) | B2 1139 -> AUC 0.92109 | gan_max 562.7 M | gan@10000 561.0 M | 0.0 min
+-- drop_202103_202105 | fold test=202106 (gap0) | 27 meses --
+   train 419209 (33612 pos) | B2 1098 -> AUC 0.91558 | gan_max 499.4 M | gan@10000 490.6 M | 47.6 min
+
+########## ESTRATEGIA: sin_etiquetas_atipicas (campana) ##########
+-- sin_etiquetas_atipicas | fold test=202106 (gap1) | 23 meses --
+   train 356530 (29459 pos) | B2 1098 -> AUC 0.91538 | gan_max 500.6 M | gan@10000 489.5 M | 41.7 min
+-- sin_etiquetas_atipicas | fold test=202105 (gap1) | 22 meses --
+   train 338297 (27356 pos) | B2 870 -> AUC 0.90033 | gan_max 277.4 M | gan@10000 271.7 M | 40.0 min
+-- sin_etiquetas_atipicas | fold test=202104 (gap1) | 22 meses --
+   train 338297 (27356 pos) | B2 1139 -> AUC 0.92094 | gan_max 559.2 M | gan@10000 551.1 M | 40.3 min
+-- sin_etiquetas_atipicas | fold test=202106 (gap0) | 23 meses --
+   train 356530 (29459 pos) | B2 1098 -> AUC 0.91538 | gan_max 500.6 M | gan@10000 489.5 M | 42.2 min
+
+########## ESTRATEGIA: drop_meses_zombi (zombis) ##########
+-- drop_meses_zombi | fold test=202106 (gap1) | 24 meses --
+   train 367808 (29668 pos) | B2 1098 -> AUC 0.91517 | gan_max 495.5 M | gan@10000 495.0 M | 43.0 min
+-- drop_meses_zombi | fold test=202105 (gap1) | 23 meses --
+   train 349441 (27565 pos) | B2 870 -> AUC 0.89835 | gan_max 286.9 M | gan@10000 272.8 M | 41.1 min
+-- drop_meses_zombi | fold test=202104 (gap1) | 22 meses --
+   train 331542 (25586 pos) | B2 1139 -> AUC 0.91315 | gan_max 540.5 M | gan@10000 540.1 M | 39.8 min
+-- drop_meses_zombi | fold test=202106 (gap0) | 25 meses --
+   train 385861 (31681 pos) | B2 1098 -> AUC 0.91435 | gan_max 490.7 M | gan@10000 474.1 M | 43.4 min
+
+########## ESTRATEGIA: sin_meses_fantasma (zombis) ##########
+-- sin_meses_fantasma | fold test=202106 (gap1) | 25 meses --
+   train 386690 (31860 pos) | B2 1098 -> AUC 0.91593 | gan_max 501.1 M | gan@10000 492.8 M | 44.9 min
+-- sin_meses_fantasma | fold test=202105 (gap1) | 24 meses --
+   train 368624 (29757 pos) | B2 870 -> AUC 0.90210 | gan_max 284.2 M | gan@10000 279.4 M | 42.2 min
+-- sin_meses_fantasma | fold test=202104 (gap1) | 23 meses --
+   train 350572 (27778 pos) | B2 1139 -> AUC 0.92038 | gan_max 562.3 M | gan@10000 555.5 M | 41.4 min
+-- sin_meses_fantasma | fold test=202106 (gap0) | 26 meses --
+   train 404754 (33873 pos) | B2 1098 -> AUC 0.91419 | gan_max 479.6 M | gan@10000 455.4 M | 45.3 min
+
+########## ESTRATEGIA: desde_202003_limpio (combinadas) ##########
+-- desde_202003_limpio | fold test=202106 (gap1) | 11 meses --
+   train 185737 (13713 pos) | B2 1098 -> AUC 0.90936 | gan_max 455.4 M | gan@10000 434.5 M | 26.3 min
+-- desde_202003_limpio | fold test=202105 (gap1) | 10 meses --
+   train 167630 (11610 pos) | B2 870 -> AUC 0.90209 | gan_max 293.3 M | gan@10000 278.3 M | 24.6 min
+-- desde_202003_limpio | fold test=202104 (gap1) | 10 meses --
+   train 167630 (11610 pos) | B2 1139 -> AUC 0.92141 | gan_max 563.5 M | gan@10000 558.8 M | 25.1 min
+-- desde_202003_limpio | fold test=202106 (gap0) | 11 meses --
+   train 185737 (13713 pos) | B2 1098 -> AUC 0.90936 | gan_max 455.4 M | gan@10000 434.5 M | 26.7 min
+
+########## ESTRATEGIA: desde_202003_estricto (combinadas) ##########
+-- desde_202003_estricto | fold test=202106 (gap1) | 5 meses --
+   train 83185 (5654 pos) | B2 1098 -> AUC 0.90903 | gan_max 450.3 M | gan@10000 434.5 M | 18.2 min
+-- desde_202003_estricto | fold test=202105 (gap1) | 4 meses --
+   train 64809 (3551 pos) | B2 870 -> AUC 0.88869 | gan_max 268.7 M | gan@10000 265.1 M | 15.9 min
+-- desde_202003_estricto | fold test=202104 (gap1) | 4 meses --
+   train 64809 (3551 pos) | B2 1139 -> AUC 0.91137 | gan_max 541.1 M | gan@10000 525.8 M | 15.4 min
+-- desde_202003_estricto | fold test=202106 (gap0) | 5 meses --
+   train 83185 (5654 pos) | B2 1098 -> AUC 0.90903 | gan_max 450.3 M | gan@10000 434.5 M | 17.6 min
+
+########## ESTRATEGIA: estacional (controles) ##########
+-- estacional | fold test=202106 (gap1) | 2 meses --
+   train 30409 (2448 pos) | B2 1098 -> AUC 0.89292 | gan_max 439.2 M | gan@10000 434.5 M | 12.5 min
+-- estacional | fold test=202105 (gap1) | 2 meses --
+   train 29976 (2327 pos) | B2 870 -> AUC 0.88301 | gan_max 240.2 M | gan@10000 238.7 M | 12.1 min
+-- estacional | fold test=202104 (gap1) | 2 meses --
+   train 29684 (2274 pos) | B2 1139 -> AUC 0.90457 | gan_max 510.9 M | gan@10000 507.1 M | 11.6 min
+-- estacional | fold test=202106 (gap0) | 2 meses --
+   train 30409 (2448 pos) | B2 1098 -> AUC 0.89292 | gan_max 439.2 M | gan@10000 434.5 M | 11.7 min
+
+########## ESTRATEGIA: mismo_trim (controles) ##########
+-- mismo_trim | fold test=202106 (gap1) | 7 meses --
+   train 108194 (9152 pos) | B2 1098 -> AUC 0.91260 | gan_max 479.1 M | gan@10000 475.2 M | 19.9 min
+-- mismo_trim | fold test=202105 (gap1) | 6 meses --
+   train 90109 (7049 pos) | B2 870 -> AUC 0.88527 | gan_max 244.9 M | gan@10000 236.5 M | 18.0 min
+-- mismo_trim | fold test=202104 (gap1) | 6 meses --
+   train 90109 (7049 pos) | B2 1139 -> AUC 0.90965 | gan_max 516.2 M | gan@10000 510.4 M | 17.8 min
+-- mismo_trim | fold test=202106 (gap0) | 8 meses --
+   train 126405 (11165 pos) | B2 1098 -> AUC 0.91121 | gan_max 464.1 M | gan@10000 423.5 M | 21.3 min
+
+guardado signif_semillas.csv: 768 filas
+guardado probs_202106_gap1.csv: 164114 clientes x 24 estrategias
+guardado probs_202105_gap1.csv: 163768 clientes x 24 estrategias
+guardado probs_202104_gap1.csv: 163284 clientes x 24 estrategias
+guardado probs_202106_gap0.csv: 164114 clientes x 24 estrategias
+DONE_COMP02_MESES_SIGNIF_RUN

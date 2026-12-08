@@ -1,0 +1,18 @@
+parametro,valor
+crudo,/home/agustin_lovrich/competencia_02_crudo.csv
+nthread,8
+nseeds,5
+semillas,
+us,0.1
+folds,202106 202105 202104
+folds_gap0,202106
+envios_min,9000
+envios_max,14000
+num_leaves,256
+min_sum_hessian,0.04692781
+num_iterations,1500
+learning_rate,0.005
+estrategias,expansiva placebo2a placebo2b placebo2c placebo6a placebo6b placebo6c drop_cuarentena drop_cuarentena3 sincovid drop_saldo0 drop_saldo0_lags drop_202006 drop_202006_lags drop_202012 drop_sin_historia desde_201908 desde_202004 drop_2019 drop_202103 drop_salida_mayo drop_202105 drop_zombi limpieza_total
+R,R version 4.6.1 (2026-06-24)
+lightgbm,4.7.0
+inicio,2026-11-03 15:29:44

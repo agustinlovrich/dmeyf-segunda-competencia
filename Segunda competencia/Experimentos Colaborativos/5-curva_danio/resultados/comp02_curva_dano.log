@@ -1,0 +1,157 @@
+== comp02 CURVA DANO == K=10 | nthread=8 | nseeds=10 | corte_fijo=10000 ==
+orden de dano (peor->mejor): 202006 201910 201905 202002 202009 202010 202102 201904 202105 202103 
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500
+semillas: 467473 754373 564671 248189 373721 437243 905161 391619 289841 961159 
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1519832   81.2    3010367  160.8   1815419   97.0
+Vcells 736370570 5618.1 1075037253 8201.9 836407963 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526203    81.6    3010367   160.8    3010367   160.8
+Vcells 2857112655 21798.1 4633068056 35347.6 2857113264 21798.1
+features para entrenar: 762 
+
+########## k=0 | saca: (ninguno) ##########
+-- k=0 | fold test=202106 (gap1) | 28 meses --
+   train 437316 (35591 pos) | B2 1098 -> AUC 0.91590 | gan_max 502.5 M | gan@10000 491.7 M | 59.3 min
+-- k=0 | fold test=202105 (gap1) | 27 meses --
+   train 418962 (33488 pos) | B2 870 -> AUC 0.90319 | gan_max 292.0 M | gan@10000 280.5 M | 57.8 min
+-- k=0 | fold test=202104 (gap1) | 26 meses --
+   train 401003 (31509 pos) | B2 1139 -> AUC 0.92105 | gan_max 563.2 M | gan@10000 558.8 M | 56.2 min
+-- k=0 | fold test=202106 (gap0) | 29 meses --
+   train 455468 (37604 pos) | B2 1098 -> AUC 0.91441 | gan_max 486.7 M | gan@10000 466.4 M | 60.8 min
+
+########## k=1 | saca: 202006 ##########
+-- k=1 | fold test=202106 (gap1) | 27 meses --
+   train 420956 (34397 pos) | B2 1098 -> AUC 0.91571 | gan_max 506.0 M | gan@10000 487.3 M | 58.9 min
+-- k=1 | fold test=202105 (gap1) | 26 meses --
+   train 402733 (32294 pos) | B2 870 -> AUC 0.90302 | gan_max 287.0 M | gan@10000 281.6 M | 55.8 min
+-- k=1 | fold test=202104 (gap1) | 25 meses --
+   train 384760 (30315 pos) | B2 1139 -> AUC 0.92115 | gan_max 561.6 M | gan@10000 556.6 M | 54.4 min
+-- k=1 | fold test=202106 (gap0) | 28 meses --
+   train 439078 (36410 pos) | B2 1098 -> AUC 0.91474 | gan_max 484.4 M | gan@10000 474.1 M | 60.8 min
+
+########## k=2 | saca: 202006 201910 ##########
+-- k=2 | fold test=202106 (gap1) | 26 meses --
+   train 406195 (33144 pos) | B2 1098 -> AUC 0.91617 | gan_max 498.1 M | gan@10000 489.5 M | 56.1 min
+-- k=2 | fold test=202105 (gap1) | 25 meses --
+   train 388115 (31041 pos) | B2 870 -> AUC 0.90295 | gan_max 294.8 M | gan@10000 283.8 M | 56.2 min
+-- k=2 | fold test=202104 (gap1) | 24 meses --
+   train 370113 (29062 pos) | B2 1139 -> AUC 0.92054 | gan_max 558.8 M | gan@10000 553.3 M | 53.4 min
+-- k=2 | fold test=202106 (gap0) | 27 meses --
+   train 424448 (35157 pos) | B2 1098 -> AUC 0.91375 | gan_max 473.1 M | gan@10000 452.1 M | 58.8 min
+
+########## k=3 | saca: 202006 201910 201905 ##########
+-- k=3 | fold test=202106 (gap1) | 25 meses --
+   train 392703 (31910 pos) | B2 1098 -> AUC 0.91571 | gan_max 498.5 M | gan@10000 492.8 M | 57.3 min
+-- k=3 | fold test=202105 (gap1) | 24 meses --
+   train 374418 (29807 pos) | B2 870 -> AUC 0.90334 | gan_max 293.3 M | gan@10000 284.9 M | 54.1 min
+-- k=3 | fold test=202104 (gap1) | 23 meses --
+   train 356312 (27828 pos) | B2 1139 -> AUC 0.92110 | gan_max 564.2 M | gan@10000 557.7 M | 51.6 min
+-- k=3 | fold test=202106 (gap0) | 26 meses --
+   train 410786 (33923 pos) | B2 1098 -> AUC 0.91438 | gan_max 485.7 M | gan@10000 460.9 M | 57.5 min
+
+########## k=4 | saca: 202006 201910 201905 202002 ##########
+-- k=4 | fold test=202106 (gap1) | 24 meses --
+   train 377305 (31173 pos) | B2 1098 -> AUC 0.91571 | gan_max 497.9 M | gan@10000 487.3 M | 55.3 min
+-- k=4 | fold test=202105 (gap1) | 23 meses --
+   train 359161 (29070 pos) | B2 870 -> AUC 0.90324 | gan_max 292.1 M | gan@10000 282.7 M | 52.5 min
+-- k=4 | fold test=202104 (gap1) | 22 meses --
+   train 340952 (27091 pos) | B2 1139 -> AUC 0.92120 | gan_max 563.0 M | gan@10000 555.5 M | 50.6 min
+-- k=4 | fold test=202106 (gap0) | 25 meses --
+   train 395565 (33186 pos) | B2 1098 -> AUC 0.91440 | gan_max 487.4 M | gan@10000 446.6 M | 56.1 min
+
+########## k=5 | saca: 202006 201910 201905 202002 202009 ##########
+-- k=5 | fold test=202106 (gap1) | 23 meses --
+   train 360785 (30207 pos) | B2 1098 -> AUC 0.91587 | gan_max 499.9 M | gan@10000 481.8 M | 52.7 min
+-- k=5 | fold test=202105 (gap1) | 22 meses --
+   train 342553 (28104 pos) | B2 870 -> AUC 0.90304 | gan_max 289.4 M | gan@10000 280.5 M | 50.2 min
+-- k=5 | fold test=202104 (gap1) | 21 meses --
+   train 324392 (26125 pos) | B2 1139 -> AUC 0.92112 | gan_max 561.8 M | gan@10000 552.2 M | 48.3 min
+-- k=5 | fold test=202106 (gap0) | 24 meses --
+   train 378892 (32220 pos) | B2 1098 -> AUC 0.91505 | gan_max 491.5 M | gan@10000 474.1 M | 53.8 min
+
+########## k=6 | saca: 202006 201910 201905 202002 202009 202010 ##########
+-- k=6 | fold test=202106 (gap1) | 22 meses --
+   train 343938 (29156 pos) | B2 1098 -> AUC 0.91612 | gan_max 503.7 M | gan@10000 493.9 M | 51.3 min
+-- k=6 | fold test=202105 (gap1) | 21 meses --
+   train 325494 (27053 pos) | B2 870 -> AUC 0.90331 | gan_max 289.2 M | gan@10000 283.8 M | 48.8 min
+-- k=6 | fold test=202104 (gap1) | 20 meses --
+   train 307407 (25074 pos) | B2 1139 -> AUC 0.92101 | gan_max 566.3 M | gan@10000 558.8 M | 46.4 min
+-- k=6 | fold test=202106 (gap0) | 23 meses --
+   train 362139 (31169 pos) | B2 1098 -> AUC 0.91401 | gan_max 478.9 M | gan@10000 455.4 M | 51.6 min
+
+########## k=7 | saca: 202006 201910 201905 202002 202009 202010 202102 ##########
+-- k=7 | fold test=202106 (gap1) | 21 meses --
+   train 325845 (27284 pos) | B2 1098 -> AUC 0.91487 | gan_max 500.3 M | gan@10000 481.8 M | 48.1 min
+-- k=7 | fold test=202105 (gap1) | 20 meses --
+   train 307501 (25181 pos) | B2 870 -> AUC 0.90175 | gan_max 289.0 M | gan@10000 282.7 M | 46.0 min
+-- k=7 | fold test=202104 (gap1) | 19 meses --
+   train 289278 (23202 pos) | B2 1139 -> AUC 0.91894 | gan_max 557.3 M | gan@10000 548.9 M | 44.3 min
+-- k=7 | fold test=202106 (gap0) | 22 meses --
+   train 344285 (29297 pos) | B2 1098 -> AUC 0.91350 | gan_max 474.1 M | gan@10000 447.7 M | 50.2 min
+
+########## k=8 | saca: 202006 201910 201905 202002 202009 202010 202102 201904 ##########
+-- k=8 | fold test=202106 (gap1) | 20 meses --
+   train 311943 (25933 pos) | B2 1098 -> AUC 0.91536 | gan_max 498.1 M | gan@10000 487.3 M | 46.5 min
+-- k=8 | fold test=202105 (gap1) | 19 meses --
+   train 293580 (23830 pos) | B2 870 -> AUC 0.90233 | gan_max 289.5 M | gan@10000 278.3 M | 45.0 min
+-- k=8 | fold test=202104 (gap1) | 18 meses --
+   train 275645 (21851 pos) | B2 1139 -> AUC 0.91890 | gan_max 558.8 M | gan@10000 552.2 M | 43.1 min
+-- k=8 | fold test=202106 (gap0) | 21 meses --
+   train 330275 (27946 pos) | B2 1098 -> AUC 0.91430 | gan_max 496.5 M | gan@10000 458.7 M | 48.2 min
+
+########## k=9 | saca: 202006 201910 201905 202002 202009 202010 202102 201904 202105 ##########
+-- k=9 | fold test=202106 (gap1) | 20 meses --
+   (mismos meses: reuso)
+   train 311943 (25933 pos) | B2 1098 -> AUC 0.91536 | gan_max 498.1 M | gan@10000 487.3 M | 0.0 min
+-- k=9 | fold test=202105 (gap1) | 19 meses --
+   (mismos meses: reuso)
+   train 293580 (23830 pos) | B2 870 -> AUC 0.90233 | gan_max 289.5 M | gan@10000 278.3 M | 0.0 min
+-- k=9 | fold test=202104 (gap1) | 18 meses --
+   (mismos meses: reuso)
+   train 275645 (21851 pos) | B2 1139 -> AUC 0.91890 | gan_max 558.8 M | gan@10000 552.2 M | 0.0 min
+-- k=9 | fold test=202106 (gap0) | 20 meses --
+   train 311943 (25933 pos) | B2 1098 -> AUC 0.91536 | gan_max 498.1 M | gan@10000 487.3 M | 47.3 min
+
+########## k=10 | saca: 202006 201910 201905 202002 202009 202010 202102 201904 202105 202103 ##########
+-- k=10 | fold test=202106 (gap1) | 19 meses --
+   train 293764 (23954 pos) | B2 1098 -> AUC 0.91473 | gan_max 498.9 M | gan@10000 487.3 M | 45.6 min
+-- k=10 | fold test=202105 (gap1) | 18 meses --
+   train 275645 (21851 pos) | B2 870 -> AUC 0.89875 | gan_max 277.7 M | gan@10000 272.8 M | 44.0 min
+-- k=10 | fold test=202104 (gap1) | 18 meses --
+   (mismos meses: reuso)
+   train 275645 (21851 pos) | B2 1139 -> AUC 0.91890 | gan_max 558.8 M | gan@10000 552.2 M | 0.0 min
+-- k=10 | fold test=202106 (gap0) | 19 meses --
+   train 293764 (23954 pos) | B2 1098 -> AUC 0.91473 | gan_max 498.9 M | gan@10000 487.3 M | 45.7 min
+
+=== CURVA gap1 (sin 202105) ===
+        k mes_sacado n_sacados gan_fijo_media_M gan_max_media_M auc_media sd_semilla_media_M
+    <int>     <char>     <int>            <num>           <num>     <num>              <num>
+ 1:     0  (ninguno)         0            525.2           532.9   0.91848               4.34
+ 2:     1     202006         1            522.0           533.8   0.91843               3.79
+ 3:     2     201910         2            521.4           528.5   0.91836               2.37
+ 4:     3     201905         3            525.2           531.4   0.91841               3.79
+ 5:     4     202002         4            521.4           530.5   0.91846               3.33
+ 6:     5     202009         5            517.0           530.8   0.91850               4.48
+ 7:     6     202010         6            526.3           535.0   0.91857               3.56
+ 8:     7     202102         7            515.4           528.8   0.91690               3.46
+ 9:     8     201904         8            519.8           528.5   0.91713               3.37
+10:     9     202105         9            519.8           528.5   0.91713               3.37
+11:    10     202103        10            519.8           528.8   0.91682               2.66
+
+=== CURVA gap0 (submit) ===
+        k mes_sacado n_sacados gan_fijo_media_M gan_max_media_M auc_media sd_semilla_media_M
+    <int>     <char>     <int>            <num>           <num>     <num>              <num>
+ 1:     0  (ninguno)         0            466.4           486.7   0.91441               4.65
+ 2:     1     202006         1            474.1           484.4   0.91474               5.16
+ 3:     2     201910         2            452.1           473.1   0.91375               4.08
+ 4:     3     201905         3            460.9           485.7   0.91438               5.09
+ 5:     4     202002         4            446.6           487.4   0.91440               5.08
+ 6:     5     202009         5            474.1           491.5   0.91505               2.43
+ 7:     6     202010         6            455.4           478.9   0.91401               2.86
+ 8:     7     202102         7            447.7           474.1   0.91350               6.58
+ 9:     8     201904         8            458.7           496.5   0.91430               5.71
+10:     9     202105         9            487.3           498.1   0.91536               3.57
+11:    10     202103        10            487.3           498.9   0.91473               2.17
+DONE_COMP02_CURVA_DANO

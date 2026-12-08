@@ -1,0 +1,6 @@
+                     comparacion n_seeds dif_fijo_media_M p_wilcox_fijo dif_meseta_media_M p_wilcox_meseta dif_meseta_ensemble_M ci95_boot_meseta
+                          <char>   <int>            <num>         <num>              <num>           <num>                 <num>           <char>
+1:      B_sin2021 vs A_sin202105      10            -6.05        0.0414              -7.54          0.0020                 -7.12     [-24.2, 8.8]
+2: C_sin202103_05 vs A_sin202105      10            -1.65        0.6094               5.07          0.0059                  8.10     [-5.6, 19.8]
+3:   B_sin2021 vs C_sin202103_05      10            -4.40        0.0106             -12.60          0.0020                -15.23    [-26.3, -1.4]
+DONE_WILCOXON_PARES

@@ -1,0 +1,16 @@
+parametro,valor
+iter,005b
+estrategia,confirmacion_drop_202103_202105
+drop,202103 202105
+drop_vigente,""
+nseeds,10
+semillas,467473 754373 564671 248189 373721 437243 905161 391619 289841 961159
+num_leaves,16
+num_iterations,15
+hess,50
+folds,202106 202105 202104
+folds_gap0,202106
+meseta_n,2001
+R,R version 4.5.2 (2025-10-31 ucrt)
+lightgbm,4.7.0
+fin,2026-11-16 02:34:19

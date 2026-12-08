@@ -1,0 +1,960 @@
+[2026-11-05 21:02:20] LANZADOR: arranco  | NTHREAD=8 | crudo=/home/nicolas_matayoshi/competencia_02_crudo.csv | bucket=gs://nicolas_matayoshi_buckito2026
+[2026-11-05 21:02:20] LANZADOR: intento 1 de 3
+== comp02 MESES SIGNIF RUN == 24 estrategias | nthread=8 | nseeds=8 | corte_fijo=10000 ==
+estrategias: expansiva v6 v12 v18 v24 desde_202003 desde_201906 desde_202010 desde_202101 sincovid sin2020 drop_etiqueta_aspo drop_202006 drop_202006_lags drop_202103 drop_202105 drop_202103_202105 sin_etiquetas_atipicas drop_meses_zombi sin_meses_fantasma desde_202003_limpio desde_202003_estricto estacional mismo_trim 
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500
+semillas: 125269 175853 691651 593507 593083 371321 582767 915197 
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1520303   81.2    3010530  160.8   1816672   97.1
+Vcells 736370880 5618.1 1075037699 8201.9 836408272 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526674    81.6    3010530   160.8    3010530   160.8
+Vcells 2857112965 21798.1 4633069391 35347.6 2857113574 21798.1
+features para entrenar: 762 
+
+########## ESTRATEGIA: expansiva (ventanas) ##########
+-- expansiva | fold test=202106 (gap1) | 28 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 437179 (35591 pos) | B2 1098 -> AUC 0.91564 | gan_max 498.1 M | gan@10000 490.6 M | 45.9 min
+-- expansiva | fold test=202105 (gap1) | 27 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 418895 (33488 pos) | B2 870 -> AUC 0.90284 | gan_max 290.4 M | gan@10000 278.3 M | 44.5 min
+-- expansiva | fold test=202104 (gap1) | 26 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 400851 (31509 pos) | B2 1139 -> AUC 0.92126 | gan_max 564.4 M | gan@10000 558.8 M | 43.3 min
+-- expansiva | fold test=202106 (gap0) | 29 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 455272 (37604 pos) | B2 1098 -> AUC 0.91372 | gan_max 485.4 M | gan@10000 448.8 M | 47.4 min
+
+########## ESTRATEGIA: v6 (ventanas) ##########
+-- v6 | fold test=202106 (gap1) | 6 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 105898 (10005 pos) | B2 1098 -> AUC 0.90835 | gan_max 447.4 M | gan@10000 429.0 M | 18.3 min
+-- v6 | fold test=202105 (gap1) | 6 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 104612 (8953 pos) | B2 870 -> AUC 0.90403 | gan_max 294.9 M | gan@10000 287.1 M | 17.8 min
+-- v6 | fold test=202104 (gap1) | 6 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 103162 (7940 pos) | B2 1139 -> AUC 0.92149 | gan_max 560.8 M | gan@10000 557.7 M | 18.0 min
+-- v6 | fold test=202106 (gap0) | 6 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 107031 (10822 pos) | B2 1098 -> AUC 0.90827 | gan_max 438.2 M | gan@10000 429.0 M | 18.3 min
+
+########## ESTRATEGIA: v12 (ventanas) ##########
+-- v12 | fold test=202106 (gap1) | 12 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 204878 (16445 pos) | B2 1098 -> AUC 0.91109 | gan_max 459.8 M | gan@10000 447.7 M | 28.6 min
+-- v12 | fold test=202105 (gap1) | 12 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 202445 (15265 pos) | B2 870 -> AUC 0.90393 | gan_max 299.3 M | gan@10000 287.1 M | 27.5 min
+-- v12 | fold test=202104 (gap1) | 12 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 199729 (13897 pos) | B2 1139 -> AUC 0.92172 | gan_max 561.7 M | gan@10000 559.9 M | 26.3 min
+-- v12 | fold test=202106 (gap0) | 12 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 207084 (17365 pos) | B2 1098 -> AUC 0.91041 | gan_max 450.6 M | gan@10000 418.0 M | 27.0 min
+
+########## ESTRATEGIA: v18 (ventanas) ##########
+-- v18 | fold test=202106 (gap1) | 18 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 297058 (22669 pos) | B2 1098 -> AUC 0.91461 | gan_max 488.0 M | gan@10000 477.4 M | 34.6 min
+-- v18 | fold test=202105 (gap1) | 18 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 293491 (21819 pos) | B2 870 -> AUC 0.90410 | gan_max 298.6 M | gan@10000 284.9 M | 34.3 min
+-- v18 | fold test=202104 (gap1) | 18 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 289733 (21003 pos) | B2 1139 -> AUC 0.92223 | gan_max 562.2 M | gan@10000 554.4 M | 33.8 min
+-- v18 | fold test=202106 (gap0) | 18 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 300309 (23257 pos) | B2 1098 -> AUC 0.91225 | gan_max 462.4 M | gan@10000 440.0 M | 34.4 min
+
+########## ESTRATEGIA: v24 (ventanas) ##########
+-- v24 | fold test=202106 (gap1) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 382051 (30026 pos) | B2 1098 -> AUC 0.91565 | gan_max 498.6 M | gan@10000 481.8 M | 41.3 min
+-- v24 | fold test=202105 (gap1) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 377591 (29274 pos) | B2 870 -> AUC 0.90333 | gan_max 288.4 M | gan@10000 279.4 M | 40.9 min
+-- v24 | fold test=202104 (gap1) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 373535 (28769 pos) | B2 1139 -> AUC 0.92093 | gan_max 570.6 M | gan@10000 567.6 M | 42.0 min
+-- v24 | fold test=202106 (gap0) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 386505 (30805 pos) | B2 1098 -> AUC 0.91445 | gan_max 486.0 M | gan@10000 454.3 M | 43.6 min
+
+########## ESTRATEGIA: desde_202003 (desde) ##########
+-- desde_202003 | fold test=202106 (gap1) | 14 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 235953 (17979 pos) | B2 1098 -> AUC 0.91159 | gan_max 471.6 M | gan@10000 448.8 M | 30.6 min
+-- desde_202003 | fold test=202105 (gap1) | 13 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 217628 (15876 pos) | B2 870 -> AUC 0.90342 | gan_max 302.1 M | gan@10000 290.4 M | 28.9 min
+-- desde_202003 | fold test=202104 (gap1) | 12 meses --
+   (mismos meses: reuso)
+   train 199729 (13897 pos) | B2 1139 -> AUC 0.92172 | gan_max 561.7 M | gan@10000 559.9 M | 0.0 min
+-- desde_202003 | fold test=202106 (gap0) | 15 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 254261 (19992 pos) | B2 1098 -> AUC 0.91144 | gan_max 459.0 M | gan@10000 429.0 M | 30.8 min
+
+########## ESTRATEGIA: desde_201906 (desde) ##########
+-- desde_201906 | fold test=202106 (gap1) | 23 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 368438 (28792 pos) | B2 1098 -> AUC 0.91564 | gan_max 495.6 M | gan@10000 485.1 M | 39.7 min
+-- desde_201906 | fold test=202105 (gap1) | 22 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 350288 (26689 pos) | B2 870 -> AUC 0.90371 | gan_max 295.3 M | gan@10000 279.4 M | 38.6 min
+-- desde_201906 | fold test=202104 (gap1) | 21 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 332164 (24710 pos) | B2 1139 -> AUC 0.92146 | gan_max 561.0 M | gan@10000 554.4 M | 37.1 min
+-- desde_201906 | fold test=202106 (gap0) | 24 meses --
+   (mismos meses: reuso)
+   train 386505 (30805 pos) | B2 1098 -> AUC 0.91445 | gan_max 486.0 M | gan@10000 454.3 M | 0.0 min
+
+########## ESTRATEGIA: desde_202010 (desde) ##########
+-- desde_202010 | fold test=202106 (gap1) | 7 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 122764 (11056 pos) | B2 1098 -> AUC 0.90944 | gan_max 446.7 M | gan@10000 435.6 M | 20.2 min
+-- desde_202010 | fold test=202105 (gap1) | 6 meses --
+   (mismos meses: reuso)
+   train 104612 (8953 pos) | B2 870 -> AUC 0.90403 | gan_max 294.9 M | gan@10000 287.1 M | 0.0 min
+-- desde_202010 | fold test=202104 (gap1) | 5 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 86572 (6974 pos) | B2 1139 -> AUC 0.92162 | gan_max 561.0 M | gan@10000 555.5 M | 17.0 min
+-- desde_202010 | fold test=202106 (gap0) | 8 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 140818 (13069 pos) | B2 1098 -> AUC 0.90931 | gan_max 443.2 M | gan@10000 416.9 M | 21.3 min
+
+########## ESTRATEGIA: desde_202101 (desde) ##########
+-- desde_202101 | fold test=202106 (gap1) | 4 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 71657 (7468 pos) | B2 1098 -> AUC 0.90865 | gan_max 440.4 M | gan@10000 432.3 M | 15.2 min
+-- desde_202101 | fold test=202105 (gap1) | 3 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 53239 (5365 pos) | B2 870 -> AUC 0.90247 | gan_max 297.4 M | gan@10000 284.9 M | 13.6 min
+-- desde_202101 | fold test=202104 (gap1) | 2 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 35433 (3386 pos) | B2 1139 -> AUC 0.92037 | gan_max 548.0 M | gan@10000 542.3 M | 12.2 min
+-- desde_202101 | fold test=202106 (gap0) | 5 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 89811 (9481 pos) | B2 1098 -> AUC 0.90858 | gan_max 439.7 M | gan@10000 426.8 M | 17.0 min
+
+########## ESTRATEGIA: sincovid (aspo) ##########
+-- sincovid | fold test=202106 (gap1) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 373851 (31770 pos) | B2 1098 -> AUC 0.91588 | gan_max 492.6 M | gan@10000 487.3 M | 43.0 min
+-- sincovid | fold test=202105 (gap1) | 23 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 355712 (29667 pos) | B2 870 -> AUC 0.90246 | gan_max 292.4 M | gan@10000 283.8 M | 41.4 min
+-- sincovid | fold test=202104 (gap1) | 22 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 337691 (27688 pos) | B2 1139 -> AUC 0.92056 | gan_max 560.2 M | gan@10000 555.5 M | 38.8 min
+-- sincovid | fold test=202106 (gap0) | 25 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 391931 (33783 pos) | B2 1098 -> AUC 0.91491 | gan_max 485.9 M | gan@10000 462.0 M | 43.7 min
+
+########## ESTRATEGIA: sin2020 (aspo) ##########
+-- sin2020 | fold test=202106 (gap1) | 16 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 242118 (23214 pos) | B2 1098 -> AUC 0.91564 | gan_max 503.2 M | gan@10000 491.7 M | 31.4 min
+-- sin2020 | fold test=202105 (gap1) | 15 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 223916 (21111 pos) | B2 870 -> AUC 0.90114 | gan_max 289.4 M | gan@10000 271.7 M | 29.9 min
+-- sin2020 | fold test=202104 (gap1) | 14 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 205966 (19132 pos) | B2 1139 -> AUC 0.91904 | gan_max 541.9 M | gan@10000 535.7 M | 28.1 min
+-- sin2020 | fold test=202106 (gap0) | 17 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 260400 (25227 pos) | B2 1098 -> AUC 0.91408 | gan_max 477.5 M | gan@10000 463.1 M | 32.6 min
+
+########## ESTRATEGIA: drop_etiqueta_aspo (aspo) ##########
+-- drop_etiqueta_aspo | fold test=202106 (gap1) | 26 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 406660 (33725 pos) | B2 1098 -> AUC 0.91444 | gan_max 484.6 M | gan@10000 475.2 M | 45.3 min
+-- drop_etiqueta_aspo | fold test=202105 (gap1) | 25 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 388449 (31622 pos) | B2 870 -> AUC 0.90268 | gan_max 290.9 M | gan@10000 283.8 M | 43.5 min
+-- drop_etiqueta_aspo | fold test=202104 (gap1) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 370376 (29643 pos) | B2 1139 -> AUC 0.92107 | gan_max 559.6 M | gan@10000 553.3 M | 41.6 min
+-- drop_etiqueta_aspo | fold test=202106 (gap0) | 27 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 424665 (35738 pos) | B2 1098 -> AUC 0.91457 | gan_max 483.7 M | gan@10000 452.1 M | 46.0 min
+
+########## ESTRATEGIA: drop_202006 (roturas) ##########
+-- drop_202006 | fold test=202106 (gap1) | 27 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 420711 (34397 pos) | B2 1098 -> AUC 0.91571 | gan_max 506.1 M | gan@10000 491.7 M | 45.9 min
+-- drop_202006 | fold test=202105 (gap1) | 26 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 402625 (32294 pos) | B2 870 -> AUC 0.90370 | gan_max 295.3 M | gan@10000 283.8 M | 44.3 min
+-- drop_202006 | fold test=202104 (gap1) | 25 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 384507 (30315 pos) | B2 1139 -> AUC 0.92099 | gan_max 563.4 M | gan@10000 562.1 M | 43.5 min
+-- drop_202006 | fold test=202106 (gap0) | 28 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 438948 (36410 pos) | B2 1098 -> AUC 0.91445 | gan_max 485.4 M | gan@10000 458.7 M | 46.9 min
+
+########## ESTRATEGIA: drop_202006_lags (roturas) ##########
+-- drop_202006_lags | fold test=202106 (gap1) | 25 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 387858 (32261 pos) | B2 1098 -> AUC 0.91526 | gan_max 498.9 M | gan@10000 493.9 M | 43.6 min
+-- drop_202006_lags | fold test=202105 (gap1) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 369673 (30158 pos) | B2 870 -> AUC 0.90341 | gan_max 287.6 M | gan@10000 284.9 M | 41.3 min
+-- drop_202006_lags | fold test=202104 (gap1) | 23 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 351700 (28179 pos) | B2 1139 -> AUC 0.92091 | gan_max 554.9 M | gan@10000 551.1 M | 39.6 min
+-- drop_202006_lags | fold test=202106 (gap0) | 26 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 405996 (34274 pos) | B2 1098 -> AUC 0.91429 | gan_max 486.9 M | gan@10000 455.4 M | 43.9 min
+
+########## ESTRATEGIA: drop_202103 (campana) ##########
+-- drop_202103 | fold test=202106 (gap1) | 27 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 418998 (33612 pos) | B2 1098 -> AUC 0.91583 | gan_max 503.0 M | gan@10000 496.1 M | 47.7 min
+-- drop_202103 | fold test=202105 (gap1) | 26 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 400851 (31509 pos) | B2 870 -> AUC 0.90154 | gan_max 283.2 M | gan@10000 277.2 M | 47.4 min
+-- drop_202103 | fold test=202104 (gap1) | 26 meses --
+   (mismos meses: reuso)
+   train 400851 (31509 pos) | B2 1139 -> AUC 0.92126 | gan_max 564.4 M | gan@10000 558.8 M | 0.0 min
+-- drop_202103 | fold test=202106 (gap0) | 28 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 437338 (35625 pos) | B2 1098 -> AUC 0.91384 | gan_max 482.2 M | gan@10000 449.9 M | 51.1 min
+
+########## ESTRATEGIA: drop_202105 (campana) ##########
+-- drop_202105 | fold test=202106 (gap1) | 28 meses --
+   (mismos meses: reuso)
+   train 437179 (35591 pos) | B2 1098 -> AUC 0.91564 | gan_max 498.1 M | gan@10000 490.6 M | 0.0 min
+-- drop_202105 | fold test=202105 (gap1) | 27 meses --
+   (mismos meses: reuso)
+   train 418895 (33488 pos) | B2 870 -> AUC 0.90284 | gan_max 290.4 M | gan@10000 278.3 M | 0.0 min
+-- drop_202105 | fold test=202104 (gap1) | 26 meses --
+   (mismos meses: reuso)
+   train 400851 (31509 pos) | B2 1139 -> AUC 0.92126 | gan_max 564.4 M | gan@10000 558.8 M | 0.0 min
+-- drop_202105 | fold test=202106 (gap0) | 28 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 437179 (35591 pos) | B2 1098 -> AUC 0.91564 | gan_max 498.1 M | gan@10000 490.6 M | 48.8 min
+
+########## ESTRATEGIA: drop_202103_202105 (campana) ##########
+-- drop_202103_202105 | fold test=202106 (gap1) | 27 meses --
+   (mismos meses: reuso)
+   train 418998 (33612 pos) | B2 1098 -> AUC 0.91583 | gan_max 503.0 M | gan@10000 496.1 M | 0.0 min
+-- drop_202103_202105 | fold test=202105 (gap1) | 26 meses --
+   (mismos meses: reuso)
+   train 400851 (31509 pos) | B2 870 -> AUC 0.90154 | gan_max 283.2 M | gan@10000 277.2 M | 0.0 min
+-- drop_202103_202105 | fold test=202104 (gap1) | 26 meses --
+   (mismos meses: reuso)
+   train 400851 (31509 pos) | B2 1139 -> AUC 0.92126 | gan_max 564.4 M | gan@10000 558.8 M | 0.0 min
+-- drop_202103_202105 | fold test=202106 (gap0) | 27 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 418998 (33612 pos) | B2 1098 -> AUC 0.91583 | gan_max 503.0 M | gan@10000 496.1 M | 48.0 min
+
+########## ESTRATEGIA: sin_etiquetas_atipicas (campana) ##########
+-- sin_etiquetas_atipicas | fold test=202106 (gap1) | 23 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 356389 (29459 pos) | B2 1098 -> AUC 0.91519 | gan_max 500.8 M | gan@10000 486.2 M | 43.0 min
+-- sin_etiquetas_atipicas | fold test=202105 (gap1) | 22 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 338144 (27356 pos) | B2 870 -> AUC 0.90094 | gan_max 279.3 M | gan@10000 271.7 M | 41.5 min
+-- sin_etiquetas_atipicas | fold test=202104 (gap1) | 22 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 338144 (27356 pos) | B2 1139 -> AUC 0.92072 | gan_max 563.0 M | gan@10000 554.4 M | 41.0 min
+-- sin_etiquetas_atipicas | fold test=202106 (gap0) | 23 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 356389 (29459 pos) | B2 1098 -> AUC 0.91519 | gan_max 500.8 M | gan@10000 486.2 M | 42.8 min
+
+########## ESTRATEGIA: drop_meses_zombi (zombis) ##########
+-- drop_meses_zombi | fold test=202106 (gap1) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 367583 (29668 pos) | B2 1098 -> AUC 0.91468 | gan_max 497.6 M | gan@10000 489.5 M | 45.2 min
+-- drop_meses_zombi | fold test=202105 (gap1) | 23 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 349390 (27565 pos) | B2 870 -> AUC 0.89760 | gan_max 280.5 M | gan@10000 271.7 M | 43.0 min
+-- drop_meses_zombi | fold test=202104 (gap1) | 22 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 331418 (25586 pos) | B2 1139 -> AUC 0.91265 | gan_max 539.9 M | gan@10000 537.9 M | 39.1 min
+-- drop_meses_zombi | fold test=202106 (gap0) | 25 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 385671 (31681 pos) | B2 1098 -> AUC 0.91409 | gan_max 481.6 M | gan@10000 454.3 M | 43.4 min
+
+########## ESTRATEGIA: sin_meses_fantasma (zombis) ##########
+-- sin_meses_fantasma | fold test=202106 (gap1) | 25 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 386492 (31860 pos) | B2 1098 -> AUC 0.91593 | gan_max 500.4 M | gan@10000 495.0 M | 44.0 min
+-- sin_meses_fantasma | fold test=202105 (gap1) | 24 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 368419 (29757 pos) | B2 870 -> AUC 0.90152 | gan_max 288.5 M | gan@10000 278.3 M | 41.9 min
+-- sin_meses_fantasma | fold test=202104 (gap1) | 23 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 350264 (27778 pos) | B2 1139 -> AUC 0.92012 | gan_max 565.1 M | gan@10000 557.7 M | 41.0 min
+-- sin_meses_fantasma | fold test=202106 (gap0) | 26 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 404523 (33873 pos) | B2 1098 -> AUC 0.91337 | gan_max 468.1 M | gan@10000 444.4 M | 45.5 min
+
+########## ESTRATEGIA: desde_202003_limpio (combinadas) ##########
+-- desde_202003_limpio | fold test=202106 (gap1) | 11 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 185775 (13713 pos) | B2 1098 -> AUC 0.91038 | gan_max 462.5 M | gan@10000 442.2 M | 25.7 min
+-- desde_202003_limpio | fold test=202105 (gap1) | 10 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 167315 (11610 pos) | B2 870 -> AUC 0.90182 | gan_max 296.8 M | gan@10000 281.6 M | 24.5 min
+-- desde_202003_limpio | fold test=202104 (gap1) | 10 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 167315 (11610 pos) | B2 1139 -> AUC 0.92150 | gan_max 568.1 M | gan@10000 562.1 M | 24.5 min
+-- desde_202003_limpio | fold test=202106 (gap0) | 11 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 185775 (13713 pos) | B2 1098 -> AUC 0.91038 | gan_max 462.5 M | gan@10000 442.2 M | 26.1 min
+
+########## ESTRATEGIA: desde_202003_estricto (combinadas) ##########
+-- desde_202003_estricto | fold test=202106 (gap1) | 5 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 82726 (5654 pos) | B2 1098 -> AUC 0.90940 | gan_max 456.3 M | gan@10000 438.9 M | 16.8 min
+-- desde_202003_estricto | fold test=202105 (gap1) | 4 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 64506 (3551 pos) | B2 870 -> AUC 0.88746 | gan_max 266.5 M | gan@10000 249.7 M | 15.2 min
+-- desde_202003_estricto | fold test=202104 (gap1) | 4 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 64506 (3551 pos) | B2 1139 -> AUC 0.91161 | gan_max 534.5 M | gan@10000 529.1 M | 15.1 min
+-- desde_202003_estricto | fold test=202106 (gap0) | 5 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 82726 (5654 pos) | B2 1098 -> AUC 0.90940 | gan_max 456.3 M | gan@10000 438.9 M | 16.6 min
+
+########## ESTRATEGIA: estacional (controles) ##########
+-- estacional | fold test=202106 (gap1) | 2 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 30394 (2448 pos) | B2 1098 -> AUC 0.89352 | gan_max 441.2 M | gan@10000 434.5 M | 11.7 min
+-- estacional | fold test=202105 (gap1) | 2 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 29910 (2327 pos) | B2 870 -> AUC 0.88250 | gan_max 236.5 M | gan@10000 227.7 M | 11.7 min
+-- estacional | fold test=202104 (gap1) | 2 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 29621 (2274 pos) | B2 1139 -> AUC 0.90548 | gan_max 513.1 M | gan@10000 509.3 M | 11.4 min
+-- estacional | fold test=202106 (gap0) | 2 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 30394 (2448 pos) | B2 1098 -> AUC 0.89352 | gan_max 441.2 M | gan@10000 434.5 M | 11.9 min
+
+########## ESTRATEGIA: mismo_trim (controles) ##########
+-- mismo_trim | fold test=202106 (gap1) | 7 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 107788 (9152 pos) | B2 1098 -> AUC 0.91322 | gan_max 485.0 M | gan@10000 474.1 M | 19.2 min
+-- mismo_trim | fold test=202105 (gap1) | 6 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 89608 (7049 pos) | B2 870 -> AUC 0.88600 | gan_max 243.5 M | gan@10000 233.2 M | 17.7 min
+-- mismo_trim | fold test=202104 (gap1) | 6 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 89608 (7049 pos) | B2 1139 -> AUC 0.90996 | gan_max 517.9 M | gan@10000 514.8 M | 17.6 min
+-- mismo_trim | fold test=202106 (gap0) | 8 meses --
+   semilla 125269 (1/8) lista y guardada
+   semilla 175853 (2/8) lista y guardada
+   semilla 691651 (3/8) lista y guardada
+   semilla 593507 (4/8) lista y guardada
+   semilla 593083 (5/8) lista y guardada
+   semilla 371321 (6/8) lista y guardada
+   semilla 582767 (7/8) lista y guardada
+   semilla 915197 (8/8) lista y guardada
+   train 125927 (11165 pos) | B2 1098 -> AUC 0.91231 | gan_max 478.3 M | gan@10000 442.2 M | 21.0 min
+
+guardado signif_semillas.csv: 768 filas
+guardado probs_202106_gap1.csv: 164114 clientes x 24 estrategias
+guardado probs_202105_gap1.csv: 163768 clientes x 24 estrategias
+guardado probs_202104_gap1.csv: 163284 clientes x 24 estrategias
+guardado probs_202106_gap0.csv: 164114 clientes x 24 estrategias
+DONE_COMP02_MESES_SIGNIF_RUN
+[2026-11-07 20:29:51] LANZADOR: TERMINO OK

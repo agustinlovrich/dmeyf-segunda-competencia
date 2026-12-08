@@ -1,0 +1,28 @@
+[12:23:18 +  0.8 min] crudo cargado: (4707495, 32)
+[12:23:20 +  0.8 min] clase_ternaria: [('BAJA+1', 19621), ('BAJA+2', 19955), ('CONTINUA', 4338924), (None, 328995)]
+[12:23:24 +  0.9 min] variables todo-0-sin-NA por mes: [(201904, 2), (201905, 7), (201910, 14), (202002, 6), (202006, 47), (202009, 6), (202010, 6), (202102, 6), (202105, 1)]
+[12:24:09 +  1.6 min] bloque 0: 38 vars -> C:/Users/agust/Downloads/comp02_fe762\fe_block_0.parquet (0.76 GB)
+[12:25:36 +  3.1 min] bloque 1: 38 vars -> C:/Users/agust/Downloads/comp02_fe762\fe_block_1.parquet (0.63 GB)
+[12:27:33 +  5.0 min] bloque 2: 38 vars -> C:/Users/agust/Downloads/comp02_fe762\fe_block_2.parquet (0.77 GB)
+[12:29:45 +  7.3 min] bloque 3: 38 vars -> C:/Users/agust/Downloads/comp02_fe762\fe_block_3.parquet (0.63 GB)
+[12:29:48 +  7.3 min] pool: (473200, 39576) | por clase: [('BAJA+1', 19621), ('BAJA+2', 19955), ('CONTINUA', 433624)]
+Traceback (most recent call last):
+  File "C:\Users\agust\Downloads\expcolabs ft denicky\10-iteraciones_poda_meses\run_comp02_materializar_fe.py", line 125, in <module>
+    extraer("pool_train", "en_pool", True)
+  File "C:\Users\agust\Downloads\expcolabs ft denicky\10-iteraciones_poda_meses\run_comp02_materializar_fe.py", line 119, in extraer
+    con.execute("COPY (%s) TO '%s' (FORMAT csv, HEADER true)" % (qq, fcsv))
+_duckdb.OutOfMemoryException: Out of Memory Error: could not allocate block of size 4.0 KiB (2.6 GiB/2.6 GiB used)
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads
+[12:42:55 +  0.1 min] pool: (473200, 39576) | por clase: [('BAJA+1', 19621), ('BAJA+2', 19955), ('CONTINUA', 433624)]
+[12:45:40 +  2.8 min] pool_train: 473200 filas -> C:/Users/agust/Downloads/comp02_fe762\pool_train.csv (1.68 GB)
+[12:47:20 +  4.5 min] test_202104: 163284 filas -> C:/Users/agust/Downloads/comp02_fe762\test_202104.csv (0.62 GB)
+[12:49:04 +  6.3 min] test_202105: 163768 filas -> C:/Users/agust/Downloads/comp02_fe762\test_202105.csv (0.63 GB)
+[12:50:45 +  7.9 min] test_202106: 164114 filas -> C:/Users/agust/Downloads/comp02_fe762\test_202106.csv (0.63 GB)
+[12:52:29 +  9.7 min] test_202108: 164647 filas -> C:/Users/agust/Downloads/comp02_fe762\test_202108.csv (0.64 GB)
+[12:52:29 +  9.7 min] DONE_MATERIALIZAR_FE

@@ -1,0 +1,34 @@
+Aviso:
+package 'lightgbm' was built under R version 4.5.3 
+== comp02 PODA MESES | iter test | estrategia expansiva | drop {} | vigente drop {} | nseeds 1 | nthread 16 ==
+CONFIG: hojas 256 | hess 0.04692781 | arboles 1500
+R: R version 4.5.2 (2025-10-31 ucrt) | lightgbm 4.7.0 | inicio 2026-11-15 12:58:31 
+semillas: 467473 
+Aviso:
+In readLines(file.path(PRM$data, "campos.txt")) :
+  incomplete final line found on 'C:/Users/agust/Downloads/comp02_fe762/campos.txt'
+pool: 473200 filas | 39576 BAJA | meses 201901 .. 202106 
+lgb.Dataset listo: 473200 x 762 en 0.0 min
+
+########## vigente (saca {}) ##########
+-- vigente | fold test=202106 (gap1) | 28 meses | saca efectivamente {} --
+   [202106_gap1_h256_i1500_sin_ninguno_n1] semilla 1/1 (467473) | 14.0 min
+   202106_gap1_h256_i1500_sin_ninguno_n1 | train 436978 | 14.7 min
+   B2 1098 -> AUC 0.91531 | gan_meseta 498.4 M (k=12749) | gan_max 505.4 M (k=13021) | gan@10000 490.6 | gan_vent 491.5 | sd_sem_meseta NA
+
+########## expansiva (saca {}) ##########
+-- expansiva | fold test=202106 (gap1) | 28 meses | saca efectivamente {} --
+   (cache: 202106_gap1_h256_i1500_sin_ninguno_n1 )
+   B2 1098 -> AUC 0.91531 | gan_meseta 498.4 M (k=12749) | gan_max 505.4 M (k=13021) | gan@10000 490.6 | gan_vent 491.5 | sd_sem_meseta NA
+
+=== RESULTADO POR FOLD (diferencias contra el vigente en el mismo fold, millones) ===
+   estrategia   test   tipo meses_train     auc gan_meseta_M envios_meseta gan_max_M gan_fijo_M dif_meseta_M dif_max_M dif_fijo_M dif_par_M t_par sd_semilla_meseta_M
+       <char>  <int> <char>       <int>   <num>        <num>         <int>     <num>      <num>        <num>     <num>      <num>     <num> <num>               <num>
+1:  expansiva 202106   gap1          28 0.91531        498.4         12749     505.4      490.6            0         0          0         0    NA                  NA
+2:    vigente 202106   gap1          28 0.91531        498.4         12749     505.4      490.6            0         0          0         0    NA                  NA
+
+=== RESUMEN por tipo de fold ===
+   estrategia   tipo folds folds_gana dif_meseta_media_M dif_max_media_M gan_meseta_media_M auc_media
+       <char> <char> <int>      <int>              <num>           <num>              <num>     <num>
+1:  expansiva   gap1     1          0                  0               0              498.4   0.91531
+DONE_COMP02_PODA_MESES 2026-11-15 13:13:13 

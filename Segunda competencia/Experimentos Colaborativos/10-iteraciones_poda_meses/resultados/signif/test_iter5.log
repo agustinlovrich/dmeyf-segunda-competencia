@@ -1,0 +1,36 @@
+iter 005 | 202106 gap0 | fijo +25.3 [2.2, 42.9] GANA | meseta +28.6 [12.3, 44.4] GANA
+iter 005 | 202106 gap1: mismos meses que el vigente (sin test)
+iter 005 | 202105 gap1: mismos meses que el vigente (sin test)
+iter 005 | 202104 gap1: mismos meses que el vigente (sin test)
+iter 005b | 202106 gap0 | fijo +39.6 [12.1, 62.7] GANA | meseta +31.1 [11.6, 50.5] GANA
+iter 005b | 202106 gap1 | fijo +14.3 [-6.6, 36.3] empate | meseta +2.5 [-14.9, 21.0] empate
+iter 005b | 202105 gap1 | fijo +2.2 [-15.4, 19.8] empate | meseta -2.1 [-15.8, 10.3] empate
+iter 005b | 202104 gap1: mismos meses que el vigente (sin test)
+iter 005c | 202106 gap0 | fijo +25.3 [-1.1, 47.3] empate | meseta +23.9 [2.6, 46.4] GANA
+iter 005c | 202106 gap1 | fijo +0.0 [-19.8, 24.2] empate | meseta -4.7 [-23.3, 16.8] empate
+iter 005c | 202105 gap1 | fijo -8.8 [-27.5, 7.7] empate | meseta -9.8 [-24.2, 2.2] empate
+iter 005c | 202104 gap1 | fijo -13.2 [-28.6, 2.2] empate | meseta -11.8 [-25.3, 1.6] empate
+
+=== (A) WILCOXON pareado por semilla (ganancia a corte 10.000) ===
+     iter                                    estrategia      escenario n_seeds dif_media_M p_wilcox   nota p_ajust veredicto
+   <char>                                        <char>         <char>   <int>       <num>    <num> <char>   <num>    <char>
+1:    005                      confirmacion_drop_202105    gap0_submit      10        5.28   0.7987         0.8457    empate
+2:   005b               confirmacion_drop_202103_202105 gap1_sin202105      10        5.72   0.4443         0.8457    empate
+3:   005b               confirmacion_drop_202103_202105    gap1_3folds      10        3.67   0.6250         0.8457    empate
+4:   005b               confirmacion_drop_202103_202105    gap0_submit      10       16.72   0.2324         0.8457    empate
+5:   005c confirmacion_drop_202102_202103_202104_202105 gap1_sin202105      10       -3.58   0.6250         0.8457    empate
+6:   005c confirmacion_drop_202102_202103_202104_202105    gap1_3folds      10       -2.05   0.4922         0.8457    empate
+7:   005c confirmacion_drop_202102_202103_202104_202105    gap0_submit      10        3.41   0.8457         0.8457    empate
+
+=== (B) BOOTSTRAP pareado sobre clientes (IC 95%) ===
+     iter                                    estrategia        fold n_seeds dif_fijo_obs_M     ci95_fijo p_boot_fijo veredicto_fijo dif_meseta_obs_M   ci95_meseta veredicto_meseta
+   <char>                                        <char>      <char>   <int>          <num>        <char>       <num>         <char>            <num>        <char>           <char>
+1:    005                      confirmacion_drop_202105 202106_gap0      10           25.3   [2.2, 42.9]       0.032           GANA            28.61  [12.3, 44.4]             GANA
+2:   005b               confirmacion_drop_202103_202105 202106_gap0      10           39.6  [12.1, 62.7]       0.000           GANA            31.15  [11.6, 50.5]             GANA
+3:   005b               confirmacion_drop_202103_202105 202106_gap1      10           14.3  [-6.6, 36.3]       0.204         empate             2.53 [-14.9, 21.0]           empate
+4:   005b               confirmacion_drop_202103_202105 202105_gap1      10            2.2 [-15.4, 19.8]       0.858         empate            -2.14 [-15.8, 10.3]           empate
+5:   005c confirmacion_drop_202102_202103_202104_202105 202106_gap0      10           25.3  [-1.1, 47.3]       0.070         empate            23.95   [2.6, 46.4]             GANA
+6:   005c confirmacion_drop_202102_202103_202104_202105 202106_gap1      10            0.0 [-19.8, 24.2]       0.992         empate            -4.67 [-23.3, 16.8]           empate
+7:   005c confirmacion_drop_202102_202103_202104_202105 202105_gap1      10           -8.8  [-27.5, 7.7]       0.322         empate            -9.82  [-24.2, 2.2]           empate
+8:   005c confirmacion_drop_202102_202103_202104_202105 202104_gap1      10          -13.2  [-28.6, 2.2]       0.124         empate           -11.85  [-25.3, 1.6]           empate
+DONE_SIGNIF

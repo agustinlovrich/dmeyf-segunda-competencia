@@ -1,0 +1,20 @@
+[2026-11-15 21:37] iter 002 -> descartado | vigente DROP=202105 | gap0: dif=-1.8 t=-2.3 ok=False | gap1 afectados con dano: ninguno ok=True
+[2026-11-15 21:37] lanzo iter 003: drop_202105_202103 (DROP=202103,202105 vs vigente 202105)
+[2026-11-15 23:34] iter 003 -> descartado | vigente DROP=202105 | gap0: dif=-0.4 t=-1.19 ok=False | gap1 afectados con dano: ['202105'] ok=False
+[2026-11-15 23:34] lanzo iter 004: drop_vigente_202011 (DROP=202011,202105 vs vigente 202105)
+[2026-11-16 02:21] iter 004 -> descartado | vigente DROP=202105 | gap0: dif=-2.6 t=-2.65 ok=False | gap1 afectados con dano: ninguno ok=True
+[2026-11-16 02:21] poda secuencial terminada; vigente final DROP=202105
+[2026-11-16 02:21] lanzo iter 005 (confirmacion config pedida 16/15/hess50/lr0.81) DROP=202105 vs expansiva
+[2026-11-16 02:29] lanzo iter 005b (confirmacion config pedida 16/15/hess50/lr0.81) DROP=202103,202105 vs expansiva
+[2026-11-16 02:34] lanzo iter 005c (confirmacion config pedida 16/15/hess50/lr0.81) DROP=202102,202103,202104,202105 vs expansiva
+[2026-11-16 02:40] iter 005 termino
+[2026-11-16 02:41] lanzo iter 006: desde_202103_afuera (DROP=202103,202104,202105,202106 vs vigente 202105)
+[2026-11-16 03:51] extension terminada
+[2026-11-16 13:53] iter 007 termino; arranca la comparacion con 10 semillas
+[2026-11-16 13:53] lanzo iter 008: sin_2021_10sem (DROP=202101,202102,202103,202104,202105,202106 vs vigente 202105; 10 semillas; solo gap0)
+[2026-11-16 18:19] iter 007 termino; arranca la comparacion con 10 semillas
+[2026-11-16 18:19] lanzo iter 008: sin_2021_10sem (DROP=202101,202102,202103,202104,202105,202106 vs vigente 202105; 10 semillas; solo gap0)
+[2026-11-16 20:22] iter 008 termino
+[2026-11-16 20:22] lanzo iter 009: sin_202103_202104_202105_10sem (DROP=202103,202104,202105,202106 vs vigente 202105; 10 semillas; solo gap0)
+[2026-11-16 22:27] iter 009 termino
+[2026-11-16 22:31] comparacion 10 semillas terminada

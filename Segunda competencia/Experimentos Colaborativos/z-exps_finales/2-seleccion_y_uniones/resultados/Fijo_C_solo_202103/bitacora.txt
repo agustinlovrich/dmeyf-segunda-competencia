@@ -1,0 +1,30 @@
+fecha	memLibre	mensaje
+20261120.020229	49.5	Dataset lectura
+20261120.020244	47.8	Data Quality
+20261120.020244	47.8	Feature Engineering Historico START
+20261120.020421	37.4	Feature Engineering Historico END
+20261120.020424	44.3	Training meses
+20261120.020424	44.3	Bayesian Optimization semillas
+20261120.020424	44.4	dtrain creado
+20261120.020424	44.4	validate_matrix creada
+20261120.020425	44.4	Bayesian Optimization configured
+20261120.020425	44.4	Bayesian Optimization START
+20261120.020425	44.4	Bayesian Optimization END
+20261120.020425	44.4	Final Training housekeeping
+20261120.020425	44.4	Final Training semillas
+20261120.020425	44.4	Final Training START
+20261120.020652	45.2	Final Training  iter= 1
+20261120.020915	45.2	Final Training  iter= 2
+20261120.021139	45.2	Final Training  iter= 3
+20261120.021404	45.2	Final Training  iter= 4
+20261120.021633	45.2	Final Training  iter= 5
+20261120.021858	45.2	Final Training  iter= 6
+20261120.022129	45.2	Final Training  iter= 7
+20261120.022400	45.2	Final Training  iter= 8
+20261120.022622	45.2	Final Training  iter= 9
+20261120.022842	45.2	Final Training  iter= 10
+20261120.022843	45.2	Final Training END
+20261120.022843	45.2	Final Training Resultados Reportar
+20261120.022843	45.2	Final Training Resultados Cortes
+20261120.022843	45.1	Guardado por semilla + por cliente + recursos
+20261120.022843	45.1	Fin

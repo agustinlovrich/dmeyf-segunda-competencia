@@ -1,0 +1,5 @@
+estrategia,folds,gan_fijo_media_M,dif_fijo_vs_exp_M,folds_gana_a_exp,auc_media,envios_medio
+drop_202002,3,444.4,0.7,2,0.91309,10523
+expansiva,3,443.7,0,0,0.91338,10049
+drop_202002_lags,3,442.9,-0.7,1,0.91267,9940
+sin_etiqueta_rara,3,440,-3.7,0,0.91302,9948

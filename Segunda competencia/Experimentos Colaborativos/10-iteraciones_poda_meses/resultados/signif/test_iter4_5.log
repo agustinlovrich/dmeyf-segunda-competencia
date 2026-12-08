@@ -1,0 +1,32 @@
+iter 004 | 202106 gap0 | fijo -2.2 [-7.7, 9.9] empate | meseta -2.6 [-6.0, 4.3] empate
+iter 004 | 202106 gap1 | fijo -2.2 [-7.7, 9.9] empate | meseta -2.6 [-6.0, 4.3] empate
+iter 004 | 202105 gap1 | fijo -3.3 [-12.1, 4.4] empate | meseta -4.1 [-8.3, 0.0] empate
+iter 004 | 202104 gap1 | fijo +3.3 [-5.5, 14.3] empate | meseta -0.1 [-5.6, 4.2] empate
+falta cache: resultados/cache/202106_h16_i15_hasta202104_sin_ninguno_n10.csv | resultados/cache/202106_h16_i15_hasta202105_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202106_h16_i15_hasta202104_sin_ninguno_n10.csv | resultados/cache/202106_h16_i15_hasta202104_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202105_h16_i15_hasta202103_sin_ninguno_n10.csv | resultados/cache/202105_h16_i15_hasta202103_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202104_h16_i15_hasta202102_sin_ninguno_n10.csv | resultados/cache/202104_h16_i15_hasta202102_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202106_h16_i15_hasta202104_sin_202103_n10.csv | resultados/cache/202106_h16_i15_hasta202105_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202106_h16_i15_hasta202104_sin_202103_n10.csv | resultados/cache/202106_h16_i15_hasta202104_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202105_h16_i15_hasta202102_sin_ninguno_n10.csv | resultados/cache/202105_h16_i15_hasta202103_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202104_h16_i15_hasta202102_sin_ninguno_n10.csv | resultados/cache/202104_h16_i15_hasta202102_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202106_h16_i15_hasta202101_sin_ninguno_n10.csv | resultados/cache/202106_h16_i15_hasta202105_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202106_h16_i15_hasta202101_sin_ninguno_n10.csv | resultados/cache/202106_h16_i15_hasta202104_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202105_h16_i15_hasta202101_sin_ninguno_n10.csv | resultados/cache/202105_h16_i15_hasta202103_sin_ninguno_n10.csv 
+falta cache: resultados/cache/202104_h16_i15_hasta202101_sin_ninguno_n10.csv | resultados/cache/202104_h16_i15_hasta202102_sin_ninguno_n10.csv 
+
+=== (A) WILCOXON pareado por semilla (ganancia a corte 10.000) ===
+     iter          estrategia      escenario n_seeds dif_media_M p_wilcox                                        nota p_ajust veredicto
+   <char>              <char>         <char>   <int>       <num>    <num>                                      <char>   <num>    <char>
+1:    004 drop_vigente_202011 gap1_sin202105       3        4.40   0.3711 sin potencia (p minimo 0.25 con 3 semillas)    0.75    empate
+2:    004 drop_vigente_202011    gap1_3folds       3        2.08   0.5000 sin potencia (p minimo 0.25 con 3 semillas)    0.75    empate
+3:    004 drop_vigente_202011    gap0_submit       3        3.67   1.0000 sin potencia (p minimo 0.25 con 3 semillas)    1.00    empate
+
+=== (B) BOOTSTRAP pareado sobre clientes (IC 95%) ===
+     iter          estrategia        fold n_seeds dif_fijo_obs_M    ci95_fijo p_boot_fijo veredicto_fijo dif_meseta_obs_M ci95_meseta veredicto_meseta
+   <char>              <char>      <char>   <int>          <num>       <char>       <num>         <char>            <num>      <char>           <char>
+1:    004 drop_vigente_202011 202106_gap0       3           -2.2  [-7.7, 9.9]       0.986         empate            -2.63 [-6.0, 4.3]           empate
+2:    004 drop_vigente_202011 202106_gap1       3           -2.2  [-7.7, 9.9]       0.986         empate            -2.63 [-6.0, 4.3]           empate
+3:    004 drop_vigente_202011 202105_gap1       3           -3.3 [-12.1, 4.4]       0.384         empate            -4.12 [-8.3, 0.0]           empate
+4:    004 drop_vigente_202011 202104_gap1       3            3.3 [-5.5, 14.3]       0.480         empate            -0.09 [-5.6, 4.2]           empate
+DONE_SIGNIF

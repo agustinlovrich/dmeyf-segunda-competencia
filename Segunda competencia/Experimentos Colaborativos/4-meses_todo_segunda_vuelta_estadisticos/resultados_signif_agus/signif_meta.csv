@@ -1,0 +1,2 @@
+primigenia,nseeds,corte_fijo,num_leaves,num_iterations,hess,estrategias,semillas
+100193,8,10000,256,1500,0.04692781,expansiva v6 v12 v18 v24 desde_202003 desde_201906 desde_202010 desde_202101 sincovid sin2020 drop_etiqueta_aspo drop_202006 drop_202006_lags drop_202103 drop_202105 drop_202103_202105 sin_etiquetas_atipicas drop_meses_zombi sin_meses_fantasma desde_202003_limpio desde_202003_estricto estacional mismo_trim,467473 754373 564671 248189 373721 437243 905161 391619

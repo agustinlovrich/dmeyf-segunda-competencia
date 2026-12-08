@@ -1,0 +1,7 @@
+*.zip
+*.rds
+*.duckdb
+competencia_0*.csv
+__pycache__/
+.Rhistory
+.RData

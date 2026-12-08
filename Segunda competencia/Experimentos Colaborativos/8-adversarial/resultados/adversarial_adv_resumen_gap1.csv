@@ -1,0 +1,13 @@
+estrategia,folds,meses_medio,gan_fijo_media_M,dif_fijo_vs_exp_M,gan_max_media_M,auc_media
+adv_drop1,3,26,445.9,3.3,453.4,0.91341
+lab_drop3,3,24,445.9,3.3,453,0.91382
+lab_drop1,3,26,444.8,2.2,452.1,0.91356
+lab_drop2,3,25,444.4,1.8,453,0.91349
+expansiva,3,27,442.6,0,452,0.91333
+adv_drop2,3,25,441.8,-0.7,451.1,0.91343
+adv_drop3,3,24,441.8,-0.7,450.7,0.91357
+adv_drop_bottom1,3,26,440.4,-2.2,450.6,0.91271
+adv_drop_bottom2,3,25,439.6,-2.9,448.6,0.91247
+lab_drop_bottom2,3,25,439.6,-2.9,446.1,0.91017
+lab_drop_bottom1,3,26,435.6,-7,447,0.9117
+lab_desde_salto,2,8,502.7,-21.4,506,0.91531

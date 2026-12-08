@@ -1,0 +1,101 @@
+Aviso:
+package 'lightgbm' was built under R version 4.5.3 
+== comp02 PODA MESES | iter 005c | estrategia confirmacion_drop_202102_202103_202104_202105 | drop {202102 202103 202104 202105} | vigente drop {} | nseeds 10 | nthread 12 ==
+CONFIG: hojas 16 | hess 50.00000000 | arboles 15
+R: R version 4.5.2 (2025-10-31 ucrt) | lightgbm 4.7.0 | inicio 2026-11-16 02:34:23 
+semillas: 467473 754373 564671 248189 373721 437243 905161 391619 289841 961159 
+Aviso:
+In readLines(file.path(PRM$data, "campos.txt")) :
+  incomplete final line found on 'C:/Users/agust/Downloads/comp02_fe762/campos.txt'
+pool: 473200 filas | 39576 BAJA | meses 201901 .. 202106 
+lgb.Dataset listo: 473200 x 762 en 0.0 min
+
+########## vigente (saca {}) ##########
+-- vigente | fold test=202106 (gap1) | 28 meses | saca efectivamente {} --
+   (cache: 202106_h16_i15_lr0.81_hasta202104_sin_ninguno_n10 )
+   B2 1098 -> AUC 0.90754 | gan_meseta 457.5 M (k=12905) | gan_max 460.4 M (k=13020) | gan@10000 441.1 | gan_vent 449.1 | sd_sem_meseta 27.91
+-- vigente | fold test=202105 (gap1) | 27 meses | saca efectivamente {} --
+   (cache: 202105_h16_i15_lr0.81_hasta202103_sin_ninguno_n10 )
+   B2 870 -> AUC 0.89451 | gan_meseta 259.4 M (k=7768) | gan_max 263.2 M (k=6908) | gan@10000 251.9 | gan_vent 245.1 | sd_sem_meseta 14.44
+-- vigente | fold test=202104 (gap1) | 26 meses | saca efectivamente {} --
+   (cache: 202104_h16_i15_lr0.81_hasta202102_sin_ninguno_n10 )
+   B2 1139 -> AUC 0.91573 | gan_meseta 535.1 M (k=10381) | gan_max 539.6 M (k=10978) | gan@10000 534.6 | gan_vent 527.6 | sd_sem_meseta 28.16
+-- vigente | fold test=202106 (gap0) | 29 meses | saca efectivamente {} --
+   (cache: 202106_h16_i15_lr0.81_hasta202105_sin_ninguno_n10 )
+   B2 1098 -> AUC 0.90643 | gan_meseta 428.9 M (k=13262) | gan_max 432.7 M (k=12584) | gan@10000 415.8 | gan_vent 422.4 | sd_sem_meseta 33.20
+
+########## confirmacion_drop_202102_202103_202104_202105 (saca {202102 202103 202104 202105}) ##########
+-- confirmacion_drop_202102_202103_202104_202105 | fold test=202106 (gap1) | 25 meses | saca efectivamente {202102 202103 202104} --
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 1/10 (467473) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 2/10 (754373) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 3/10 (564671) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 4/10 (248189) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 5/10 (373721) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 6/10 (437243) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 7/10 (905161) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 8/10 (391619) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 9/10 (289841) | 0.1 min
+   [202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 10/10 (961159) | 0.1 min
+   202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10 | train 382956 | 1.4 min
+   B2 1098 -> AUC 0.90344 | gan_meseta 452.8 M (k=12863) | gan_max 456.9 M (k=12106) | gan@10000 441.1 | gan_vent 445.3 | sd_sem_meseta 34.25
+-- confirmacion_drop_202102_202103_202104_202105 | fold test=202105 (gap1) | 25 meses | saca efectivamente {202102 202103} --
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 1/10 (467473) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 2/10 (754373) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 3/10 (564671) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 4/10 (248189) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 5/10 (373721) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 6/10 (437243) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 7/10 (905161) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 8/10 (391619) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 9/10 (289841) | 0.1 min
+   [202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 10/10 (961159) | 0.1 min
+   202105_h16_i15_lr0.81_hasta202101_sin_ninguno_n10 | train 382956 | 1.4 min
+   B2 870 -> AUC 0.89104 | gan_meseta 249.5 M (k=7986) | gan_max 253.5 M (k=8182) | gan@10000 243.1 | gan_vent 232.2 | sd_sem_meseta 16.76
+-- confirmacion_drop_202102_202103_202104_202105 | fold test=202104 (gap1) | 25 meses | saca efectivamente {202102} --
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 1/10 (467473) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 2/10 (754373) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 3/10 (564671) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 4/10 (248189) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 5/10 (373721) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 6/10 (437243) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 7/10 (905161) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 8/10 (391619) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 9/10 (289841) | 0.1 min
+   [202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10] semilla 10/10 (961159) | 0.1 min
+   202104_h16_i15_lr0.81_hasta202101_sin_ninguno_n10 | train 382956 | 1.3 min
+   B2 1139 -> AUC 0.91198 | gan_meseta 523.3 M (k=9135) | gan_max 526.6 M (k=8572) | gan@10000 521.4 | gan_vent 516.0 | sd_sem_meseta 23.61
+-- confirmacion_drop_202102_202103_202104_202105 | fold test=202106 (gap0) | 25 meses | saca efectivamente {202102 202103 202104 202105} --
+   (cache: 202106_h16_i15_lr0.81_hasta202101_sin_ninguno_n10 )
+   B2 1098 -> AUC 0.90344 | gan_meseta 452.8 M (k=12863) | gan_max 456.9 M (k=12106) | gan@10000 441.1 | gan_vent 445.3 | sd_sem_meseta 34.25
+
+=== RESULTADO POR FOLD (diferencias contra el vigente en el mismo fold, millones) ===
+                                      estrategia   test   tipo meses_train     auc gan_meseta_M envios_meseta gan_max_M gan_fijo_M dif_meseta_M dif_max_M dif_fijo_M dif_par_M t_par sd_semilla_meseta_M
+                                          <char>  <int> <char>       <int>   <num>        <num>         <int>     <num>      <num>        <num>     <num>      <num>     <num> <num>               <num>
+1: confirmacion_drop_202102_202103_202104_202105 202106   gap0          25 0.90344        452.8         12863     456.9      441.1         23.9      24.2       25.3      9.20  0.56               34.25
+2: confirmacion_drop_202102_202103_202104_202105 202106   gap1          25 0.90344        452.8         12863     456.9      441.1         -4.7      -3.5        0.0     -0.18 -0.01               34.25
+3: confirmacion_drop_202102_202103_202104_202105 202105   gap1          25 0.89104        249.5          7986     253.5      243.1         -9.9      -9.7       -8.8      0.35  0.06               16.76
+4: confirmacion_drop_202102_202103_202104_202105 202104   gap1          25 0.91198        523.3          9135     526.6      521.4        -11.8     -13.0      -13.2     -0.98 -0.08               23.61
+5:                                       vigente 202106   gap0          29 0.90643        428.9         13262     432.7      415.8          0.0       0.0        0.0      0.00    NA               33.20
+6:                                       vigente 202106   gap1          28 0.90754        457.5         12905     460.4      441.1          0.0       0.0        0.0      0.00    NA               27.91
+7:                                       vigente 202105   gap1          27 0.89451        259.4          7768     263.2      251.9          0.0       0.0        0.0      0.00    NA               14.44
+8:                                       vigente 202104   gap1          26 0.91573        535.1         10381     539.6      534.6          0.0       0.0        0.0      0.00    NA               28.16
+
+=== RESUMEN por tipo de fold ===
+                                      estrategia   tipo folds folds_gana dif_meseta_media_M dif_max_media_M gan_meseta_media_M auc_media
+                                          <char> <char> <int>      <int>              <num>           <num>              <num>     <num>
+1: confirmacion_drop_202102_202103_202104_202105   gap0     1          1               23.9            24.2              452.8   0.90344
+2: confirmacion_drop_202102_202103_202104_202105   gap1     3          0               -8.8            -8.7              408.5   0.90215
+
+########## FUTURO 202108 | train 201901..202106 (26 meses) menos {202102 202103 202104 202105} ##########
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 1/10 (467473) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 2/10 (754373) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 3/10 (564671) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 4/10 (248189) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 5/10 (373721) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 6/10 (437243) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 7/10 (905161) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 8/10 (391619) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 9/10 (289841) | 0.1 min
+   [202108_h16_i15_lr0.81_hasta202106_sin_202102-202103-202104-202105_n10] semilla 10/10 (961159) | 0.1 min
+   futuro listo en 1.5 min
+DONE_COMP02_PODA_MESES 2026-11-16 02:40:11 

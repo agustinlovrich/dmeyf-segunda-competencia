@@ -1,0 +1,3 @@
+mantenido
+202105
+gap0: dif=25.9 t=14.71 ok=True | gap1 afectados con dano: ninguno ok=True

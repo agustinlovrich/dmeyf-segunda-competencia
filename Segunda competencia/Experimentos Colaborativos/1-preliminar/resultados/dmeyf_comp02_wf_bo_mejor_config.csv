@@ -1,0 +1,2 @@
+fuente,num_leaves,min_sum_hessian_in_leaf,num_iterations,auc
+BO_AUC,2048,0.0469278142280962,4096,0.954047592449588

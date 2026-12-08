@@ -1,0 +1,74 @@
+directorios:  # rutas ABSOLUTAS en la VM (ajustar si tu home/dataset estan en otro lado)
+  datasets: "~/datasets"   # aca debe estar competencia_02_crudo.csv
+  exp: "~/exp"             # salida
+
+
+training:
+  primigenias: [100193, 238591, 472103, 619477, 815539, 765461, 765487, 765497, 765503, 765521]   # Lovrich (5) y Matayoshi (5); se corre una por vez
+  # las 10 semillas de cada primigenia se sortean en el script: sample(primos, 10)
+  train: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102,202103,202104]
+  validate: [202104]
+  train_final: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102,202103,202104]
+  future: [202106]
+  undersampling: 0.1                                                          #BASELINE
+  training_pct: 70                                                            #BASELINE
+  cortes: !expr seq(from = 9000, to= 15000, by = 500)
+  semillas_finales: 10
+  campos_excluidos: ["numero_de_cliente", "foto_mes", "clase_ternaria"]       #BASELINE
+
+bayesian:
+  exp_name: "PRIM_exp_f1"   # el script le agrega _p<primigenia>
+  kmaldicion: 1                                            # sin correccion (no se usa en el final: no hay BO)
+  ksemillerio: 1                                           #BASELINE
+  repe: 1                                                  #BASELINE
+  iteraciones: 0                                           #BASELINE
+  init: 12                                                 # 12 EVALUACIONES TOTALES (diseno inicial de mlr3mbo, fijo en 4 x 3 hiperparametros), a mlrMBO se le pasa "n_evals = iteraciones + init"
+
+lgbm:
+  hs: #Parametros a explorar con sus rangos
+    num_iterations: !expr paradox::p_int(lower = 64, upper = 4096)                  #BASELINE
+    num_leaves: !expr paradox::p_int(lower = 16, upper = 2048)                      #BASELINE
+    min_sum_hessian_in_leaf: !expr paradox::p_dbl(lower = 1e-06, upper = 0.1)       #BASELINE
+  fijos:
+    boosting: "gbdt" # puede ir  dart  , ni pruebe random_forest
+    objective: "binary"
+    metric: "auc"    # la diapositiva pide reportar AUC
+    feature_pre_filter: FALSE
+    first_metric_only: FALSE
+    boost_from_average: TRUE
+    force_row_wise: TRUE
+    deterministic: TRUE
+    verbosity: -100
+    max_depth : -1
+    min_gain_to_split : 0
+    lambda_l1 : 0.0
+    lambda_l2 : 0.0
+    max_bin : 31
+    num_threads : 0
+
+    bagging_fraction : 1.0
+    pos_bagging_fraction : 1.0
+    neg_bagging_fraction : 1.0
+    is_unbalance : FALSE
+    scale_pos_weight : 1.0
+
+    drop_rate : 0.1
+    max_drop : 50
+    skip_drop : 0.5
+
+    extra_trees : FALSE
+
+    early_stopping : 0
+    min_data_in_leaf : 0           # fijo                       BASELINE
+    feature_fraction : 0.50        # fijo                       BASELINE
+    feature_fraction_bynode : 0.20 # fijo (diapositiva)         BASELINE
+    learning_rate : 0.005          # fijo                       BASELINE
+
+    num_iterations : 1557    # FIJO (BO_log config 6; sin BO)
+    num_leaves : 632          # FIJO (BO_log config 6)
+    min_sum_hessian_in_leaf : 0.02906785  # FIJO (BO_log config 6)
+
+notify: ""
+
+final:
+  bo_exp_name: "BO_wf_expansiva_f1"   # lee los HP congelados del resumen.csv de esta BO

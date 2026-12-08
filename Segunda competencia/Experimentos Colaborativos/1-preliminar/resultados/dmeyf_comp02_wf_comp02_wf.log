@@ -1,0 +1,182 @@
+== comp02 walk-forward == estrategias=expansiva/v24/v12/v6/sincovid/sin2019/sinambos/estacional | nthread=8 | nseeds=10 | us=0.10 ==
+folds (test): 202106 202105 202104 
+R: R version 4.6.1 (2026-06-24) | lightgbm 4.7.0 | data.table 1.18.6.1 
+semillas: 467473 754373 564671 248189 373721 437243 905161 391619 289841 961159 
+leyendo /home/agustin_lovrich/competencia_02_crudo.csv ...
+filas: 4707495 | columnas: 154 
+meses disponibles: 201901 ... 202108 ( 32 )
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1520021   81.2    3010367  160.8   1799702   96.2
+Vcells 736370591 5618.1 1075037291 8201.9 836407955 6381.3
+DQ generalizada sobre 152 variables...
+FE: lags/deltas orden 1 y 2 (shift por cliente)...
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526392    81.6    3010367   160.8    3010367   160.8
+Vcells 2857112682 21798.1 4633068173 35347.6 2857113291 21798.1
+features para entrenar: 762 
+BO: train 305661 (24963 pos) / valida 131655 (split 70%) | undersample 0.10
+inicio BO: 21:59:15 | tope 120 min
+Computing y column(s) for design. Not provided.
+[BO 1] hojas 1440 | hess 0.030798 | arb 1757 -> AUC 0.95032
+[BO 2] hojas 587 | hess 0.045923 | arb 2831 -> AUC 0.95115
+[BO 3] hojas 2019 | hess 0.085518 | arb 1311 -> AUC 0.94889
+[BO 4] hojas 755 | hess 0.010732 | arb 199 -> AUC 0.93606
+[BO 5] hojas 1163 | hess 0.056501 | arb 2937 -> AUC 0.95230
+[BO 6] hojas 235 | hess 0.004118 | arb 3493 -> AUC 0.94949
+[BO 7] hojas 1011 | hess 0.066769 | arb 1118 -> AUC 0.94736
+[BO 8] hojas 134 | hess 0.071639 | arb 2183 -> AUC 0.94711
+[BO 9] hojas 1400 | hess 0.094226 | arb 3914 -> AUC 0.95364
+[BO 10] hojas 1708 | hess 0.027246 | arb 530 -> AUC 0.94309
+[mbo] 0: num_iterations=1757; num_leaves=1440; min_sum_hessian_in_leaf=0.0308 : y = 0.95 : 889.2 secs : initdesign
+[mbo] 0: num_iterations=2831; num_leaves=587; min_sum_hessian_in_leaf=0.0459 : y = 0.951 : 789.4 secs : initdesign
+[mbo] 0: num_iterations=1311; num_leaves=2019; min_sum_hessian_in_leaf=0.0855 : y = 0.949 : 690.8 secs : initdesign
+[mbo] 0: num_iterations=199; num_leaves=755; min_sum_hessian_in_leaf=0.0107 : y = 0.936 : 59.7 secs : initdesign
+[mbo] 0: num_iterations=2937; num_leaves=1163; min_sum_hessian_in_leaf=0.0565 : y = 0.952 : 1169.1 secs : initdesign
+[mbo] 0: num_iterations=3493; num_leaves=235; min_sum_hessian_in_leaf=0.00412 : y = 0.949 : 610.3 secs : initdesign
+[mbo] 0: num_iterations=1118; num_leaves=1011; min_sum_hessian_in_leaf=0.0668 : y = 0.947 : 391.3 secs : initdesign
+[mbo] 0: num_iterations=2183; num_leaves=134; min_sum_hessian_in_leaf=0.0716 : y = 0.947 : 328.3 secs : initdesign
+[mbo] 0: num_iterations=3914; num_leaves=1400; min_sum_hessian_in_leaf=0.0942 : y = 0.954 : 1637.7 secs : initdesign
+[mbo] 0: num_iterations=530; num_leaves=1708; min_sum_hessian_in_leaf=0.0272 : y = 0.943 : 248.3 secs : initdesign
+[BO 11] hojas 2048 | hess 0.046928 | arb 4096 -> AUC 0.95405
+[mbo] 1: num_iterations=4096; num_leaves=2048; min_sum_hessian_in_leaf=0.0469 : y = 0.954 : 2190.7 secs : infill_ei
+BO lista en 150.1 min | AUC 0.95405 
+hiperparametros [BO_AUC]: hojas 2048 | hess 0.04692781 | arboles 4096
+
+=== WALK-FORWARD | 8 estrategias | 3 folds | semillerio 10 ===
+
+########## ESTRATEGIA: expansiva ##########
+-- expansiva | fold test=202106 | train=201901..202104 (28 meses) --
+   train 437316 filas (35591 pos) | test 164114 (1098 BAJA+2) -> AUC 0.93037 | gan_max 501.1 M | envios 12779 | 424.9 min
+-- expansiva | fold test=202105 | train=201901..202103 (27 meses) --
+   train 418962 filas (33488 pos) | test 163768 (870 BAJA+2) -> AUC 0.93308 | gan_max 294.4 M | envios 7893 | 422.8 min
+-- expansiva | fold test=202104 | train=201901..202102 (26 meses) --
+   train 401003 filas (31509 pos) | test 163284 (1139 BAJA+2) -> AUC 0.93459 | gan_max 566.8 M | envios 9230 | 438.7 min
+
+########## ESTRATEGIA: v24 ##########
+-- v24 | fold test=202106 | train=201905..202104 (24 meses) --
+   train 382332 filas (30026 pos) | test 164114 (1098 BAJA+2) -> AUC 0.93000 | gan_max 485.3 M | envios 13034 | 392.8 min
+-- v24 | fold test=202105 | train=201904..202103 (24 meses) --
+   train 378059 filas (29274 pos) | test 163768 (870 BAJA+2) -> AUC 0.93314 | gan_max 293.7 M | envios 8719 | 389.5 min
+-- v24 | fold test=202104 | train=201903..202102 (24 meses) --
+   train 373757 filas (28769 pos) | test 163284 (1139 BAJA+2) -> AUC 0.93390 | gan_max 564.0 M | envios 9771 | 386.1 min
+
+########## ESTRATEGIA: v12 ##########
+-- v12 | fold test=202106 | train=202005..202104 (12 meses) --
+   train 204972 filas (16445 pos) | test 164114 (1098 BAJA+2) -> AUC 0.92689 | gan_max 459.8 M | envios 13759 | 279.1 min
+-- v12 | fold test=202105 | train=202004..202103 (12 meses) --
+   train 202476 filas (15265 pos) | test 163768 (870 BAJA+2) -> AUC 0.93214 | gan_max 296.1 M | envios 9633 | 261.3 min
+-- v12 | fold test=202104 | train=202003..202102 (12 meses) --
+   train 199871 filas (13897 pos) | test 163284 (1139 BAJA+2) -> AUC 0.93421 | gan_max 569.3 M | envios 9938 | 249.4 min
+
+########## ESTRATEGIA: v6 ##########
+-- v6 | fold test=202106 | train=202011..202104 (6 meses) --
+   train 106378 filas (10005 pos) | test 164114 (1098 BAJA+2) -> AUC 0.92215 | gan_max 433.3 M | envios 14924 | 168.6 min
+-- v6 | fold test=202105 | train=202010..202103 (6 meses) --
+   train 105028 filas (8953 pos) | test 163768 (870 BAJA+2) -> AUC 0.93081 | gan_max 293.9 M | envios 7591 | 164.5 min
+-- v6 | fold test=202104 | train=202009..202102 (6 meses) --
+   train 103541 filas (7940 pos) | test 163284 (1139 BAJA+2) -> AUC 0.93183 | gan_max 562.3 M | envios 9953 | 157.7 min
+
+########## ESTRATEGIA: sincovid ##########
+-- sincovid | fold test=202106 | train=201901..202104 (24 meses) --
+   train 374055 filas (31770 pos) | test 164114 (1098 BAJA+2) -> AUC 0.92944 | gan_max 483.5 M | envios 11738 | 392.8 min
+-- sincovid | fold test=202105 | train=201901..202103 (23 meses) --
+   train 355818 filas (29667 pos) | test 163768 (870 BAJA+2) -> AUC 0.93172 | gan_max 284.4 M | envios 6218 | 382.1 min
+-- sincovid | fold test=202104 | train=201901..202102 (22 meses) --
+   train 337689 filas (27688 pos) | test 163284 (1139 BAJA+2) -> AUC 0.93366 | gan_max 557.1 M | envios 9420 | 381.1 min
+
+########## ESTRATEGIA: sin2019 ##########
+-- sin2019 | fold test=202106 | train=201901..202104 (22 meses) --
+   train 348617 filas (28020 pos) | test 164114 (1098 BAJA+2) -> AUC 0.92909 | gan_max 494.1 M | envios 12591 | 384.9 min
+-- sin2019 | fold test=202105 | train=201901..202103 (21 meses) --
+   train 330353 filas (25917 pos) | test 163768 (870 BAJA+2) -> AUC 0.93324 | gan_max 294.4 M | envios 7935 | 380.5 min
+-- sin2019 | fold test=202104 | train=201901..202102 (20 meses) --
+   train 312070 filas (23938 pos) | test 163284 (1139 BAJA+2) -> AUC 0.93409 | gan_max 568.5 M | envios 9329 | 358.4 min
+
+########## ESTRATEGIA: sinambos ##########
+-- sinambos | fold test=202106 | train=201901..202104 (18 meses) --
+   train 284767 filas (24199 pos) | test 164114 (1098 BAJA+2) -> AUC 0.92906 | gan_max 488.4 M | envios 12641 | 364.3 min
+-- sinambos | fold test=202105 | train=201901..202103 (17 meses) --
+   train 266720 filas (22096 pos) | test 163768 (870 BAJA+2) -> AUC 0.93241 | gan_max 298.3 M | envios 8393 | 341.7 min
+-- sinambos | fold test=202104 | train=201901..202102 (16 meses) --
+   train 248678 filas (20117 pos) | test 163284 (1139 BAJA+2) -> AUC 0.93360 | gan_max 562.5 M | envios 10545 | 329.7 min
+
+########## ESTRATEGIA: estacional ##########
+-- estacional | fold test=202106 | train=201906..202006 (2 meses) --
+   train 30409 filas (2448 pos) | test 164114 (1098 BAJA+2) -> AUC 0.89733 | gan_max 439.3 M | envios 9304 | 79.9 min
+-- estacional | fold test=202105 | train=201905..202005 (2 meses) --
+   train 29976 filas (2327 pos) | test 163768 (870 BAJA+2) -> AUC 0.91191 | gan_max 234.5 M | envios 8911 | 79.8 min
+-- estacional | fold test=202104 | train=201904..202004 (2 meses) --
+   train 29684 filas (2274 pos) | test 163284 (1139 BAJA+2) -> AUC 0.91346 | gan_max 503.2 M | envios 10220 | 76.3 min
+
+=== RESULTADO POR FOLD ===
+    estrategia   test meses_train min_train max_train     auc gan_max_M envios
+        <char>  <int>       <int>     <int>     <int>   <num>     <num>  <int>
+ 1:  expansiva 202106          28    201901    202104 0.93037     501.1  12779
+ 2:  expansiva 202105          27    201901    202103 0.93308     294.4   7893
+ 3:  expansiva 202104          26    201901    202102 0.93459     566.8   9230
+ 4:        v24 202106          24    201905    202104 0.93000     485.3  13034
+ 5:        v24 202105          24    201904    202103 0.93314     293.7   8719
+ 6:        v24 202104          24    201903    202102 0.93390     564.0   9771
+ 7:        v12 202106          12    202005    202104 0.92689     459.8  13759
+ 8:        v12 202105          12    202004    202103 0.93214     296.1   9633
+ 9:        v12 202104          12    202003    202102 0.93421     569.3   9938
+10:         v6 202106           6    202011    202104 0.92215     433.3  14924
+11:         v6 202105           6    202010    202103 0.93081     293.9   7591
+12:         v6 202104           6    202009    202102 0.93183     562.3   9953
+13:   sincovid 202106          24    201901    202104 0.92944     483.5  11738
+14:   sincovid 202105          23    201901    202103 0.93172     284.4   6218
+15:   sincovid 202104          22    201901    202102 0.93366     557.1   9420
+16:    sin2019 202106          22    201901    202104 0.92909     494.1  12591
+17:    sin2019 202105          21    201901    202103 0.93324     294.4   7935
+18:    sin2019 202104          20    201901    202102 0.93409     568.5   9329
+19:   sinambos 202106          18    201901    202104 0.92906     488.4  12641
+20:   sinambos 202105          17    201901    202103 0.93241     298.3   8393
+21:   sinambos 202104          16    201901    202102 0.93360     562.5  10545
+22: estacional 202106           2    201906    202006 0.89733     439.3   9304
+23: estacional 202105           2    201905    202005 0.91191     234.5   8911
+24: estacional 202104           2    201904    202004 0.91346     503.2  10220
+    estrategia   test meses_train min_train max_train     auc gan_max_M envios
+        <char>  <int>       <int>     <int>     <int>   <num>     <num>  <int>
+    n_train n_pos
+      <int> <int>
+ 1:  437316 35591
+ 2:  418962 33488
+ 3:  401003 31509
+ 4:  382332 30026
+ 5:  378059 29274
+ 6:  373757 28769
+ 7:  204972 16445
+ 8:  202476 15265
+ 9:  199871 13897
+10:  106378 10005
+11:  105028  8953
+12:  103541  7940
+13:  374055 31770
+14:  355818 29667
+15:  337689 27688
+16:  348617 28020
+17:  330353 25917
+18:  312070 23938
+19:  284767 24199
+20:  266720 22096
+21:  248678 20117
+22:   30409  2448
+23:   29976  2327
+24:   29684  2274
+    n_train n_pos
+      <int> <int>
+
+=== RESUMEN (media/desvio entre folds, ordenado por ganancia media) ===
+   estrategia folds gan_media_M gan_desvio_M auc_media envios_medio
+       <char> <int>       <num>        <num>     <num>        <num>
+1:  expansiva     3       454.1        142.2   0.93268         9967
+2:    sin2019     3       452.3        141.7   0.93214         9952
+3:   sinambos     3       449.7        136.3   0.93169        10526
+4:        v24     3       447.7        139.0   0.93235        10508
+5:        v12     3       441.7        137.5   0.93108        11110
+6:   sincovid     3       441.7        141.1   0.93161         9125
+7:         v6     3       429.8        134.2   0.92826        10823
+8: estacional     3       392.3        140.4   0.90757         9478
+hiperparametros usados [BO fija]: hojas 2048 | hess 0.04692781 | arboles 4096
+resultados escritos en exp_comp02_wf 
+DONE_COMP02_WF

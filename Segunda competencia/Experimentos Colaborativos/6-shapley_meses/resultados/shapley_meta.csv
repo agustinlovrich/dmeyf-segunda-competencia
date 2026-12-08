@@ -1,0 +1,2 @@
+target,h,nseeds,nperm,trunc_tol,corte_fijo,mes_min,gan_total_M,gan_vacio_M,n_jugadores,n_fits,num_leaves,num_iterations,semillas
+202106,2,2,28,0,10000,0,495,0,28,750,256,1500,467473 754373

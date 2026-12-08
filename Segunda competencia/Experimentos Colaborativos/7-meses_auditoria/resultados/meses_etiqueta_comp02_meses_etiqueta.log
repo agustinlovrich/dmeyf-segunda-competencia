@@ -1,0 +1,97 @@
+== comp02 MESES ETIQUETA == 4 estrategias | nthread=8 | nseeds=10 ==
+estrategias: expansiva drop_202002 sin_etiqueta_rara drop_202002_lags 
+semillas: 467473 754373 564671 248189 373721 437243 905161 391619 289841 961159 
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1519901   81.2    3010367  160.8   1815399   97.0
+Vcells 736370597 5618.1 1075037291 8201.9 836407990 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526263    81.6    3010367   160.8    3010367   160.8
+Vcells 2857112679 21798.1 4633068160 35347.6 2857113288 21798.1
+features para entrenar: 762 
+
+########## ESTRATEGIA: expansiva ##########
+-- expansiva | fold test=202106 (gap1) | 28 meses --
+   train 437316 (35591 pos) | B2 1098 -> AUC 0.91590 | gan_max 502.5 M | gan@10000 491.7 M | 60.6 min
+-- expansiva | fold test=202105 (gap1) | 27 meses --
+   train 418962 (33488 pos) | B2 870 -> AUC 0.90319 | gan_max 292.0 M | gan@10000 280.5 M | 57.8 min
+-- expansiva | fold test=202104 (gap1) | 26 meses --
+   train 401003 (31509 pos) | B2 1139 -> AUC 0.92105 | gan_max 563.2 M | gan@10000 558.8 M | 56.3 min
+-- expansiva | fold test=202106 (gap0) | 29 meses --
+   train 455468 (37604 pos) | B2 1098 -> AUC 0.91441 | gan_max 486.7 M | gan@10000 466.4 M | 61.6 min
+
+########## ESTRATEGIA: drop_202002 ##########
+-- drop_202002 | fold test=202106 (gap1) | 27 meses --
+   train 422019 (34854 pos) | B2 1098 -> AUC 0.91547 | gan_max 503.8 M | gan@10000 493.9 M | 58.9 min
+-- drop_202002 | fold test=202105 (gap1) | 26 meses --
+   train 403722 (32751 pos) | B2 870 -> AUC 0.90287 | gan_max 289.5 M | gan@10000 282.7 M | 56.2 min
+-- drop_202002 | fold test=202104 (gap1) | 25 meses --
+   train 385890 (30772 pos) | B2 1139 -> AUC 0.92092 | gan_max 560.6 M | gan@10000 556.6 M | 54.4 min
+-- drop_202002 | fold test=202106 (gap0) | 28 meses --
+   train 440343 (36867 pos) | B2 1098 -> AUC 0.91479 | gan_max 490.0 M | gan@10000 465.3 M | 59.7 min
+
+########## ESTRATEGIA: sin_etiqueta_rara ##########
+-- sin_etiqueta_rara | fold test=202106 (gap1) | 26 meses --
+   train 406724 (34243 pos) | B2 1098 -> AUC 0.91570 | gan_max 499.3 M | gan@10000 485.1 M | 55.8 min
+-- sin_etiqueta_rara | fold test=202105 (gap1) | 25 meses --
+   train 388640 (32140 pos) | B2 870 -> AUC 0.90235 | gan_max 296.1 M | gan@10000 280.5 M | 54.7 min
+-- sin_etiqueta_rara | fold test=202104 (gap1) | 24 meses --
+   train 370629 (30161 pos) | B2 1139 -> AUC 0.92102 | gan_max 558.6 M | gan@10000 554.4 M | 53.2 min
+-- sin_etiqueta_rara | fold test=202106 (gap0) | 27 meses --
+   train 424849 (36256 pos) | B2 1098 -> AUC 0.91440 | gan_max 480.5 M | gan@10000 457.6 M | 57.8 min
+
+########## ESTRATEGIA: drop_202002_lags ##########
+-- drop_202002_lags | fold test=202106 (gap1) | 25 meses --
+   train 391063 (33320 pos) | B2 1098 -> AUC 0.91535 | gan_max 501.1 M | gan@10000 491.7 M | 55.6 min
+-- drop_202002_lags | fold test=202105 (gap1) | 24 meses --
+   train 372905 (31217 pos) | B2 870 -> AUC 0.90210 | gan_max 291.4 M | gan@10000 282.7 M | 54.2 min
+-- drop_202002_lags | fold test=202104 (gap1) | 23 meses --
+   train 354834 (29238 pos) | B2 1139 -> AUC 0.92055 | gan_max 557.7 M | gan@10000 554.4 M | 52.0 min
+-- drop_202002_lags | fold test=202106 (gap0) | 26 meses --
+   train 409033 (35333 pos) | B2 1098 -> AUC 0.91404 | gan_max 487.7 M | gan@10000 443.3 M | 57.7 min
+
+=== RESULTADO POR FOLD ===
+Key: <test, tipo>
+      test   tipo        estrategia meses_train     auc gan_max_M envios gan_fijo_M n_train n_pos sd_semilla_fijo_M dif_fijo_M
+     <int> <char>            <char>       <int>   <num>     <num>  <int>      <num>   <int> <int>             <num>      <num>
+ 1: 202104   gap1         expansiva          26 0.92105     563.2   9281      558.8  401003 31509              3.67        0.0
+ 2: 202104   gap1       drop_202002          25 0.92092     560.6  10775      556.6  385890 30772              1.30       -2.2
+ 3: 202104   gap1 sin_etiqueta_rara          24 0.92102     558.6   9006      554.4  370629 30161              2.67       -4.4
+ 4: 202104   gap1  drop_202002_lags          23 0.92055     557.7   8719      554.4  354834 29238              2.59       -4.4
+ 5: 202105   gap1         expansiva          27 0.90319     292.0   8381      280.5  418962 33488              2.92        0.0
+ 6: 202105   gap1       drop_202002          26 0.90287     289.5   9273      282.7  403722 32751              2.50        2.2
+ 7: 202105   gap1 sin_etiqueta_rara          25 0.90235     296.1   8473      280.5  388640 32140              3.68        0.0
+ 8: 202105   gap1  drop_202002_lags          24 0.90210     291.4   9164      282.7  372905 31217              3.45        2.2
+ 9: 202106   gap0         expansiva          29 0.91441     486.7  13263      466.4  455468 37604              4.65        0.0
+10: 202106   gap0       drop_202002          28 0.91479     490.0  13542      465.3  440343 36867              2.86       -1.1
+11: 202106   gap0 sin_etiqueta_rara          27 0.91440     480.5  13569      457.6  424849 36256              3.29       -8.8
+12: 202106   gap0  drop_202002_lags          26 0.91404     487.7  12666      443.3  409033 35333              4.19      -23.1
+13: 202106   gap1         expansiva          28 0.91590     502.5  12486      491.7  437316 35591              5.00        0.0
+14: 202106   gap1       drop_202002          27 0.91547     503.8  11520      493.9  422019 34854              2.56        2.2
+15: 202106   gap1 sin_etiqueta_rara          26 0.91570     499.3  12365      485.1  406724 34243              4.09       -6.6
+16: 202106   gap1  drop_202002_lags          25 0.91535     501.1  11938      491.7  391063 33320              2.04        0.0
+
+=== RESUMEN gap1 ===
+          estrategia folds gan_fijo_media_M dif_fijo_vs_exp_M folds_gana_a_exp auc_media envios_medio
+              <char> <int>            <num>             <num>            <int>     <num>        <num>
+1:       drop_202002     3            444.4               0.7                2   0.91309        10523
+2:         expansiva     3            443.7               0.0                0   0.91338        10049
+3:  drop_202002_lags     3            442.9              -0.7                1   0.91267         9940
+4: sin_etiqueta_rara     3            440.0              -3.7                0   0.91302         9948
+
+=== RESUMEN gap1 sin 202105 ===
+          estrategia folds gan_fijo_media_M dif_fijo_vs_exp_M folds_gana_a_exp auc_media envios_medio
+              <char> <int>            <num>             <num>            <int>     <num>        <num>
+1:         expansiva     2            525.2               0.0                0   0.91848        10884
+2:       drop_202002     2            525.2               0.0                1   0.91820        11148
+3:  drop_202002_lags     2            523.0              -2.2                0   0.91795        10328
+4: sin_etiqueta_rara     2            519.8              -5.5                0   0.91836        10686
+
+=== RESUMEN gap0 ===
+          estrategia folds gan_fijo_media_M dif_fijo_vs_exp_M folds_gana_a_exp auc_media envios_medio
+              <char> <int>            <num>             <num>            <int>     <num>        <num>
+1:         expansiva     1            466.4               0.0                0   0.91441        13263
+2:       drop_202002     1            465.3              -1.1                0   0.91479        13542
+3: sin_etiqueta_rara     1            457.6              -8.8                0   0.91440        13569
+4:  drop_202002_lags     1            443.3             -23.1                0   0.91404        12666
+DONE_COMP02_MESES_ETIQUETA

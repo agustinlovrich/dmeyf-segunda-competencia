@@ -1,0 +1,411 @@
+== comp02 ADVERSARIAL == nthread=8 | nseeds=5 | corte_fijo=10000 ==
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500 | adv(cap=20000,iter=200,leaves=31)
+semillas: 467473 754373 564671 248189 373721 | lab: 467473 
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1519856   81.2    3010367  160.8   1815773   97.0
+Vcells 736370604 5618.1 1075037302 8201.9 836407997 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526228    81.6    3010367   160.8    3010367   160.8
+Vcells 2857112689 21798.1 4633068203 35347.6 2857113298 21798.1
+features modelo: 762 | features adversarial (base): 152 
+
+########## FOLD test=202106 (gap1) | 28 meses candidatos ##########
+   adv 201901 vs 202106 -> AUC 1.0000
+   adv 201902 vs 202106 -> AUC 1.0000
+   adv 201903 vs 202106 -> AUC 1.0000
+   adv 201904 vs 202106 -> AUC 1.0000
+   adv 201905 vs 202106 -> AUC 1.0000
+   adv 201906 vs 202106 -> AUC 1.0000
+   adv 201907 vs 202106 -> AUC 1.0000
+   adv 201908 vs 202106 -> AUC 1.0000
+   adv 201909 vs 202106 -> AUC 1.0000
+   adv 201910 vs 202106 -> AUC 1.0000
+   adv 201911 vs 202106 -> AUC 1.0000
+   adv 201912 vs 202106 -> AUC 1.0000
+   adv 202001 vs 202106 -> AUC 1.0000
+   adv 202002 vs 202106 -> AUC 1.0000
+   adv 202003 vs 202106 -> AUC 1.0000
+   adv 202004 vs 202106 -> AUC 1.0000
+   adv 202005 vs 202106 -> AUC 1.0000
+   adv 202006 vs 202106 -> AUC 1.0000
+   adv 202007 vs 202106 -> AUC 1.0000
+   adv 202008 vs 202106 -> AUC 1.0000
+   adv 202009 vs 202106 -> AUC 1.0000
+   adv 202010 vs 202106 -> AUC 1.0000
+   adv 202011 vs 202106 -> AUC 0.9999
+   adv 202012 vs 202106 -> AUC 0.9998
+   adv 202101 vs 202106 -> AUC 0.9998
+   adv 202102 vs 202106 -> AUC 1.0000
+   adv 202103 vs 202106 -> AUC 0.9957
+   adv 202104 vs 202106 -> AUC 0.9994
+   piso adv (vs 202104) = 0.9994
+   lab 201901 -> test 202106 | gan_max 390.1 M | AUC 0.8827
+   lab 201902 -> test 202106 | gan_max 397.4 M | AUC 0.8816
+   lab 201903 -> test 202106 | gan_max 412.5 M | AUC 0.8850
+   lab 201904 -> test 202106 | gan_max 422.0 M | AUC 0.8884
+   lab 201905 -> test 202106 | gan_max 427.2 M | AUC 0.8817
+   lab 201906 -> test 202106 | gan_max 427.5 M | AUC 0.8837
+   lab 201907 -> test 202106 | gan_max 413.1 M | AUC 0.8796
+   lab 201908 -> test 202106 | gan_max 415.2 M | AUC 0.8883
+   lab 201909 -> test 202106 | gan_max 436.9 M | AUC 0.8874
+   lab 201910 -> test 202106 | gan_max 415.4 M | AUC 0.8863
+   lab 201911 -> test 202106 | gan_max 409.9 M | AUC 0.8868
+   lab 201912 -> test 202106 | gan_max 401.7 M | AUC 0.8795
+   lab 202001 -> test 202106 | gan_max 396.1 M | AUC 0.8709
+   lab 202002 -> test 202106 | gan_max 384.3 M | AUC 0.8666
+   lab 202003 -> test 202106 | gan_max 412.1 M | AUC 0.8823
+   lab 202004 -> test 202106 | gan_max 443.0 M | AUC 0.8940
+   lab 202005 -> test 202106 | gan_max 411.6 M | AUC 0.8935
+   lab 202006 -> test 202106 | gan_max 406.8 M | AUC 0.8837
+   lab 202007 -> test 202106 | gan_max 434.9 M | AUC 0.8960
+   lab 202008 -> test 202106 | gan_max 424.6 M | AUC 0.8962
+   lab 202009 -> test 202106 | gan_max 412.8 M | AUC 0.8947
+   lab 202010 -> test 202106 | gan_max 404.2 M | AUC 0.8971
+   lab 202011 -> test 202106 | gan_max 339.2 M | AUC 0.8852
+   lab 202012 -> test 202106 | gan_max 432.7 M | AUC 0.9016
+   lab 202101 -> test 202106 | gan_max 425.2 M | AUC 0.9026
+   lab 202102 -> test 202106 | gan_max 428.2 M | AUC 0.9013
+   lab 202103 -> test 202106 | gan_max 429.9 M | AUC 0.9038
+   lab 202104 -> test 202106 | gan_max 408.5 M | AUC 0.9026
+-- expansiva          | 28 meses | AUC 0.91588 | gan_max 501.3 M | gan@10000 488.4 M
+-- adv_drop1          | 27 meses | AUC 0.91573 | gan_max 500.7 M | gan@10000 495.0 M
+-- adv_drop2          | 26 meses | AUC 0.91592 | gan_max 496.4 M | gan@10000 485.1 M
+-- adv_drop3          | 25 meses | AUC 0.91604 | gan_max 498.2 M | gan@10000 484.0 M
+-- adv_drop_bottom1   | 27 meses | AUC 0.91543 | gan_max 498.2 M | gan@10000 489.5 M
+-- adv_drop_bottom2   | 26 meses | AUC 0.91416 | gan_max 499.4 M | gan@10000 491.7 M
+-- lab_drop1          | 27 meses | AUC 0.91619 | gan_max 496.6 M | gan@10000 491.7 M
+-- lab_drop2          | 26 meses | AUC 0.91611 | gan_max 502.0 M | gan@10000 492.8 M
+-- lab_drop3          | 25 meses | AUC 0.91643 | gan_max 507.5 M | gan@10000 496.1 M
+-- lab_desde_salto    |  5 meses | AUC 0.90870 | gan_max 447.2 M | gan@10000 441.1 M
+-- lab_drop_bottom1   | 27 meses | AUC 0.91595 | gan_max 500.2 M | gan@10000 485.1 M
+-- lab_drop_bottom2   | 26 meses | AUC 0.91589 | gan_max 507.6 M | gan@10000 493.9 M
+
+########## FOLD test=202105 (gap1) | 27 meses candidatos ##########
+   adv 201901 vs 202105 -> AUC 1.0000
+   adv 201902 vs 202105 -> AUC 1.0000
+   adv 201903 vs 202105 -> AUC 1.0000
+   adv 201904 vs 202105 -> AUC 1.0000
+   adv 201905 vs 202105 -> AUC 1.0000
+   adv 201906 vs 202105 -> AUC 1.0000
+   adv 201907 vs 202105 -> AUC 1.0000
+   adv 201908 vs 202105 -> AUC 1.0000
+   adv 201909 vs 202105 -> AUC 1.0000
+   adv 201910 vs 202105 -> AUC 1.0000
+   adv 201911 vs 202105 -> AUC 1.0000
+   adv 201912 vs 202105 -> AUC 1.0000
+   adv 202001 vs 202105 -> AUC 1.0000
+   adv 202002 vs 202105 -> AUC 1.0000
+   adv 202003 vs 202105 -> AUC 1.0000
+   adv 202004 vs 202105 -> AUC 1.0000
+   adv 202005 vs 202105 -> AUC 1.0000
+   adv 202006 vs 202105 -> AUC 1.0000
+   adv 202007 vs 202105 -> AUC 1.0000
+   adv 202008 vs 202105 -> AUC 1.0000
+   adv 202009 vs 202105 -> AUC 1.0000
+   adv 202010 vs 202105 -> AUC 1.0000
+   adv 202011 vs 202105 -> AUC 1.0000
+   adv 202012 vs 202105 -> AUC 1.0000
+   adv 202101 vs 202105 -> AUC 1.0000
+   adv 202102 vs 202105 -> AUC 1.0000
+   adv 202103 vs 202105 -> AUC 1.0000
+   piso adv (vs 202103) = 1.0000
+   lab 201901 -> test 202105 | gan_max 154.0 M | AUC 0.8562
+   lab 201902 -> test 202105 | gan_max 167.5 M | AUC 0.8559
+   lab 201903 -> test 202105 | gan_max 186.4 M | AUC 0.8637
+   lab 201904 -> test 202105 | gan_max 200.7 M | AUC 0.8640
+   lab 201905 -> test 202105 | gan_max 205.6 M | AUC 0.8666
+   lab 201906 -> test 202105 | gan_max 194.8 M | AUC 0.8605
+   lab 201907 -> test 202105 | gan_max 210.0 M | AUC 0.8576
+   lab 201908 -> test 202105 | gan_max 202.9 M | AUC 0.8698
+   lab 201909 -> test 202105 | gan_max 220.1 M | AUC 0.8668
+   lab 201910 -> test 202105 | gan_max 205.2 M | AUC 0.8633
+   lab 201911 -> test 202105 | gan_max 190.7 M | AUC 0.8642
+   lab 201912 -> test 202105 | gan_max 191.0 M | AUC 0.8518
+   lab 202001 -> test 202105 | gan_max 193.0 M | AUC 0.8453
+   lab 202002 -> test 202105 | gan_max 200.4 M | AUC 0.8485
+   lab 202003 -> test 202105 | gan_max 225.7 M | AUC 0.8610
+   lab 202004 -> test 202105 | gan_max 260.4 M | AUC 0.8805
+   lab 202005 -> test 202105 | gan_max 233.1 M | AUC 0.8826
+   lab 202006 -> test 202105 | gan_max 229.2 M | AUC 0.8726
+   lab 202007 -> test 202105 | gan_max 243.5 M | AUC 0.8826
+   lab 202008 -> test 202105 | gan_max 249.6 M | AUC 0.8799
+   lab 202009 -> test 202105 | gan_max 255.6 M | AUC 0.8865
+   lab 202010 -> test 202105 | gan_max 270.5 M | AUC 0.8816
+   lab 202011 -> test 202105 | gan_max 267.6 M | AUC 0.8918
+   lab 202012 -> test 202105 | gan_max 276.8 M | AUC 0.8925
+   lab 202101 -> test 202105 | gan_max 268.3 M | AUC 0.8930
+   lab 202102 -> test 202105 | gan_max 284.6 M | AUC 0.8990
+   lab 202103 -> test 202105 | gan_max 288.4 M | AUC 0.9009
+-- expansiva          | 27 meses | AUC 0.90310 | gan_max 292.4 M | gan@10000 279.4 M
+-- adv_drop1          | 26 meses | AUC 0.90303 | gan_max 292.0 M | gan@10000 277.2 M
+-- adv_drop2          | 25 meses | AUC 0.90362 | gan_max 288.0 M | gan@10000 280.5 M
+-- adv_drop3          | 24 meses | AUC 0.90339 | gan_max 288.1 M | gan@10000 282.7 M
+-- adv_drop_bottom1   | 26 meses | AUC 0.90303 | gan_max 292.0 M | gan@10000 277.2 M
+-- adv_drop_bottom2   | 25 meses | AUC 0.90362 | gan_max 288.0 M | gan@10000 280.5 M
+-- lab_drop1          | 26 meses | AUC 0.90303 | gan_max 292.0 M | gan@10000 277.2 M
+-- lab_drop2          | 25 meses | AUC 0.90362 | gan_max 288.0 M | gan@10000 280.5 M
+-- lab_drop3          | 24 meses | AUC 0.90339 | gan_max 288.1 M | gan@10000 282.7 M
+-- lab_drop_bottom1   | 26 meses | AUC 0.90077 | gan_max 280.3 M | gan@10000 268.4 M
+-- lab_drop_bottom2   | 25 meses | AUC 0.89807 | gan_max 276.8 M | gan@10000 275.0 M
+
+########## FOLD test=202104 (gap1) | 26 meses candidatos ##########
+   adv 201901 vs 202104 -> AUC 1.0000
+   adv 201902 vs 202104 -> AUC 1.0000
+   adv 201903 vs 202104 -> AUC 1.0000
+   adv 201904 vs 202104 -> AUC 1.0000
+   adv 201905 vs 202104 -> AUC 1.0000
+   adv 201906 vs 202104 -> AUC 1.0000
+   adv 201907 vs 202104 -> AUC 1.0000
+   adv 201908 vs 202104 -> AUC 1.0000
+   adv 201909 vs 202104 -> AUC 1.0000
+   adv 201910 vs 202104 -> AUC 1.0000
+   adv 201911 vs 202104 -> AUC 1.0000
+   adv 201912 vs 202104 -> AUC 1.0000
+   adv 202001 vs 202104 -> AUC 0.9998
+   adv 202002 vs 202104 -> AUC 1.0000
+   adv 202003 vs 202104 -> AUC 1.0000
+   adv 202004 vs 202104 -> AUC 1.0000
+   adv 202005 vs 202104 -> AUC 1.0000
+   adv 202006 vs 202104 -> AUC 1.0000
+   adv 202007 vs 202104 -> AUC 0.9998
+   adv 202008 vs 202104 -> AUC 1.0000
+   adv 202009 vs 202104 -> AUC 1.0000
+   adv 202010 vs 202104 -> AUC 1.0000
+   adv 202011 vs 202104 -> AUC 0.9998
+   adv 202012 vs 202104 -> AUC 0.9998
+   adv 202101 vs 202104 -> AUC 0.9997
+   adv 202102 vs 202104 -> AUC 1.0000
+   piso adv (vs 202102) = 1.0000
+   lab 201901 -> test 202104 | gan_max 407.6 M | AUC 0.8835
+   lab 201902 -> test 202104 | gan_max 423.4 M | AUC 0.8868
+   lab 201903 -> test 202104 | gan_max 440.2 M | AUC 0.8863
+   lab 201904 -> test 202104 | gan_max 448.4 M | AUC 0.8876
+   lab 201905 -> test 202104 | gan_max 458.2 M | AUC 0.8919
+   lab 201906 -> test 202104 | gan_max 456.9 M | AUC 0.8876
+   lab 201907 -> test 202104 | gan_max 445.6 M | AUC 0.8807
+   lab 201908 -> test 202104 | gan_max 445.0 M | AUC 0.8863
+   lab 201909 -> test 202104 | gan_max 443.7 M | AUC 0.8917
+   lab 201910 -> test 202104 | gan_max 448.1 M | AUC 0.8900
+   lab 201911 -> test 202104 | gan_max 458.3 M | AUC 0.8915
+   lab 201912 -> test 202104 | gan_max 439.4 M | AUC 0.8814
+   lab 202001 -> test 202104 | gan_max 446.9 M | AUC 0.8758
+   lab 202002 -> test 202104 | gan_max 438.9 M | AUC 0.8752
+   lab 202003 -> test 202104 | gan_max 474.1 M | AUC 0.8923
+   lab 202004 -> test 202104 | gan_max 509.2 M | AUC 0.9034
+   lab 202005 -> test 202104 | gan_max 490.5 M | AUC 0.9033
+   lab 202006 -> test 202104 | gan_max 495.8 M | AUC 0.8955
+   lab 202007 -> test 202104 | gan_max 503.2 M | AUC 0.9030
+   lab 202008 -> test 202104 | gan_max 515.7 M | AUC 0.9053
+   lab 202009 -> test 202104 | gan_max 515.5 M | AUC 0.9079
+   lab 202010 -> test 202104 | gan_max 502.7 M | AUC 0.9039
+   lab 202011 -> test 202104 | gan_max 520.5 M | AUC 0.9078
+   lab 202012 -> test 202104 | gan_max 511.9 M | AUC 0.9100
+   lab 202101 -> test 202104 | gan_max 536.6 M | AUC 0.9157
+   lab 202102 -> test 202104 | gan_max 554.2 M | AUC 0.9194
+-- expansiva          | 26 meses | AUC 0.92101 | gan_max 562.4 M | gan@10000 559.9 M
+-- adv_drop1          | 25 meses | AUC 0.92146 | gan_max 567.6 M | gan@10000 565.4 M
+-- adv_drop2          | 24 meses | AUC 0.92075 | gan_max 568.9 M | gan@10000 559.9 M
+-- adv_drop3          | 23 meses | AUC 0.92127 | gan_max 565.7 M | gan@10000 558.8 M
+-- adv_drop_bottom1   | 25 meses | AUC 0.91967 | gan_max 561.7 M | gan@10000 554.4 M
+-- adv_drop_bottom2   | 24 meses | AUC 0.91964 | gan_max 558.3 M | gan@10000 546.7 M
+-- lab_drop1          | 25 meses | AUC 0.92146 | gan_max 567.6 M | gan@10000 565.4 M
+-- lab_drop2          | 24 meses | AUC 0.92075 | gan_max 568.9 M | gan@10000 559.9 M
+-- lab_drop3          | 23 meses | AUC 0.92164 | gan_max 563.5 M | gan@10000 558.8 M
+-- lab_desde_salto    | 11 meses | AUC 0.92192 | gan_max 564.9 M | gan@10000 564.3 M
+-- lab_drop_bottom1   | 25 meses | AUC 0.91839 | gan_max 560.5 M | gan@10000 553.3 M
+-- lab_drop_bottom2   | 24 meses | AUC 0.91655 | gan_max 553.9 M | gan@10000 550.0 M
+
+########## FOLD test=202106 (gap0) | 29 meses candidatos ##########
+   adv 201901 vs 202106 -> AUC 1.0000
+   adv 201902 vs 202106 -> AUC 1.0000
+   adv 201903 vs 202106 -> AUC 1.0000
+   adv 201904 vs 202106 -> AUC 1.0000
+   adv 201905 vs 202106 -> AUC 1.0000
+   adv 201906 vs 202106 -> AUC 1.0000
+   adv 201907 vs 202106 -> AUC 1.0000
+   adv 201908 vs 202106 -> AUC 1.0000
+   adv 201909 vs 202106 -> AUC 1.0000
+   adv 201910 vs 202106 -> AUC 1.0000
+   adv 201911 vs 202106 -> AUC 1.0000
+   adv 201912 vs 202106 -> AUC 1.0000
+   adv 202001 vs 202106 -> AUC 1.0000
+   adv 202002 vs 202106 -> AUC 1.0000
+   adv 202003 vs 202106 -> AUC 1.0000
+   adv 202004 vs 202106 -> AUC 1.0000
+   adv 202005 vs 202106 -> AUC 1.0000
+   adv 202006 vs 202106 -> AUC 1.0000
+   adv 202007 vs 202106 -> AUC 1.0000
+   adv 202008 vs 202106 -> AUC 1.0000
+   adv 202009 vs 202106 -> AUC 1.0000
+   adv 202010 vs 202106 -> AUC 1.0000
+   adv 202011 vs 202106 -> AUC 0.9999
+   adv 202012 vs 202106 -> AUC 0.9998
+   adv 202101 vs 202106 -> AUC 0.9998
+   adv 202102 vs 202106 -> AUC 1.0000
+   adv 202103 vs 202106 -> AUC 0.9957
+   adv 202104 vs 202106 -> AUC 0.9994
+   adv 202105 vs 202106 -> AUC 1.0000
+   piso adv (vs 202105) = 1.0000
+   lab 201901 -> test 202106 | gan_max 390.1 M | AUC 0.8827
+   lab 201902 -> test 202106 | gan_max 397.4 M | AUC 0.8816
+   lab 201903 -> test 202106 | gan_max 412.5 M | AUC 0.8850
+   lab 201904 -> test 202106 | gan_max 422.0 M | AUC 0.8884
+   lab 201905 -> test 202106 | gan_max 427.2 M | AUC 0.8817
+   lab 201906 -> test 202106 | gan_max 427.5 M | AUC 0.8837
+   lab 201907 -> test 202106 | gan_max 413.1 M | AUC 0.8796
+   lab 201908 -> test 202106 | gan_max 415.2 M | AUC 0.8883
+   lab 201909 -> test 202106 | gan_max 436.9 M | AUC 0.8874
+   lab 201910 -> test 202106 | gan_max 415.4 M | AUC 0.8863
+   lab 201911 -> test 202106 | gan_max 409.9 M | AUC 0.8868
+   lab 201912 -> test 202106 | gan_max 401.7 M | AUC 0.8795
+   lab 202001 -> test 202106 | gan_max 396.1 M | AUC 0.8709
+   lab 202002 -> test 202106 | gan_max 384.3 M | AUC 0.8666
+   lab 202003 -> test 202106 | gan_max 412.1 M | AUC 0.8823
+   lab 202004 -> test 202106 | gan_max 443.0 M | AUC 0.8940
+   lab 202005 -> test 202106 | gan_max 411.6 M | AUC 0.8935
+   lab 202006 -> test 202106 | gan_max 406.8 M | AUC 0.8837
+   lab 202007 -> test 202106 | gan_max 434.9 M | AUC 0.8960
+   lab 202008 -> test 202106 | gan_max 424.6 M | AUC 0.8962
+   lab 202009 -> test 202106 | gan_max 412.8 M | AUC 0.8947
+   lab 202010 -> test 202106 | gan_max 404.2 M | AUC 0.8971
+   lab 202011 -> test 202106 | gan_max 339.2 M | AUC 0.8852
+   lab 202012 -> test 202106 | gan_max 432.7 M | AUC 0.9016
+   lab 202101 -> test 202106 | gan_max 425.2 M | AUC 0.9026
+   lab 202102 -> test 202106 | gan_max 428.2 M | AUC 0.9013
+   lab 202103 -> test 202106 | gan_max 429.9 M | AUC 0.9038
+   lab 202104 -> test 202106 | gan_max 408.5 M | AUC 0.9026
+   lab 202105 -> test 202106 | gan_max 392.5 M | AUC 0.9012
+-- expansiva          | 29 meses | AUC 0.91443 | gan_max 487.9 M | gan@10000 467.5 M
+-- adv_drop1          | 28 meses | AUC 0.91448 | gan_max 486.5 M | gan@10000 458.7 M
+-- adv_drop2          | 27 meses | AUC 0.91473 | gan_max 478.7 M | gan@10000 458.7 M
+-- adv_drop3          | 26 meses | AUC 0.91399 | gan_max 477.9 M | gan@10000 446.6 M
+-- adv_drop_bottom1   | 28 meses | AUC 0.91391 | gan_max 472.8 M | gan@10000 448.8 M
+-- adv_drop_bottom2   | 27 meses | AUC 0.91376 | gan_max 495.4 M | gan@10000 453.2 M
+-- lab_drop1          | 28 meses | AUC 0.91424 | gan_max 475.3 M | gan@10000 455.4 M
+-- lab_drop2          | 27 meses | AUC 0.91371 | gan_max 479.4 M | gan@10000 443.3 M
+-- lab_drop3          | 26 meses | AUC 0.91421 | gan_max 479.7 M | gan@10000 457.6 M
+-- lab_desde_salto    |  6 meses | AUC 0.90912 | gan_max 439.2 M | gan@10000 421.3 M
+-- lab_drop_bottom1   | 28 meses | AUC 0.91358 | gan_max 465.1 M | gan@10000 440.0 M
+-- lab_drop_bottom2   | 27 meses | AUC 0.91490 | gan_max 485.7 M | gan@10000 463.1 M
+
+=== ADVERSARIAL por mes (AUC distancia de poblacion al test) ===
+Key: <mes>
+       mes gap0_202106 gap1_202104 gap1_202105 gap1_202106
+     <int>       <num>       <num>       <num>       <num>
+ 1: 201901      1.0000      1.0000           1      1.0000
+ 2: 201902      1.0000      1.0000           1      1.0000
+ 3: 201903      1.0000      1.0000           1      1.0000
+ 4: 201904      1.0000      1.0000           1      1.0000
+ 5: 201905      1.0000      1.0000           1      1.0000
+ 6: 201906      1.0000      1.0000           1      1.0000
+ 7: 201907      1.0000      1.0000           1      1.0000
+ 8: 201908      1.0000      1.0000           1      1.0000
+ 9: 201909      1.0000      1.0000           1      1.0000
+10: 201910      1.0000      1.0000           1      1.0000
+11: 201911      1.0000      1.0000           1      1.0000
+12: 201912      1.0000      1.0000           1      1.0000
+13: 202001      1.0000      0.9998           1      1.0000
+14: 202002      1.0000      1.0000           1      1.0000
+15: 202003      1.0000      1.0000           1      1.0000
+16: 202004      1.0000      1.0000           1      1.0000
+17: 202005      1.0000      1.0000           1      1.0000
+18: 202006      1.0000      1.0000           1      1.0000
+19: 202007      1.0000      0.9998           1      1.0000
+20: 202008      1.0000      1.0000           1      1.0000
+21: 202009      1.0000      1.0000           1      1.0000
+22: 202010      1.0000      1.0000           1      1.0000
+23: 202011      0.9999      0.9998           1      0.9999
+24: 202012      0.9998      0.9998           1      0.9998
+25: 202101      0.9998      0.9997           1      0.9998
+26: 202102      1.0000      1.0000           1      1.0000
+27: 202103      0.9957          NA           1      0.9957
+28: 202104      0.9994          NA          NA      0.9994
+29: 202105      1.0000          NA          NA          NA
+       mes gap0_202106 gap1_202104 gap1_202105 gap1_202106
+     <int>       <num>       <num>       <num>       <num>
+
+=== LABEL-AWARE por mes (ganancia de un modelo de 1 mes sobre el test, M) ===
+Key: <mes>
+       mes gap0_202106 gap1_202104 gap1_202105 gap1_202106
+     <int>       <num>       <num>       <num>       <num>
+ 1: 201901       390.1       407.6       154.0       390.1
+ 2: 201902       397.4       423.4       167.5       397.4
+ 3: 201903       412.5       440.2       186.4       412.5
+ 4: 201904       422.0       448.4       200.7       422.0
+ 5: 201905       427.2       458.2       205.6       427.2
+ 6: 201906       427.5       456.9       194.8       427.5
+ 7: 201907       413.0       445.6       210.0       413.0
+ 8: 201908       415.2       445.0       202.9       415.2
+ 9: 201909       436.9       443.7       220.1       436.9
+10: 201910       415.4       448.1       205.2       415.4
+11: 201911       409.9       458.3       190.7       409.9
+12: 201912       401.7       439.4       191.0       401.7
+13: 202001       396.1       446.9       193.0       396.1
+14: 202002       384.3       438.9       200.4       384.3
+15: 202003       412.1       474.1       225.7       412.1
+16: 202004       443.0       509.2       260.4       443.0
+17: 202005       411.6       490.5       233.1       411.6
+18: 202006       406.8       495.8       229.2       406.8
+19: 202007       434.9       503.2       243.5       434.9
+20: 202008       424.6       515.7       249.6       424.6
+21: 202009       412.8       515.5       255.6       412.8
+22: 202010       404.2       502.7       270.5       404.2
+23: 202011       339.2       520.5       267.6       339.2
+24: 202012       432.7       511.9       276.8       432.7
+25: 202101       425.2       536.6       268.3       425.2
+26: 202102       428.2       554.2       284.6       428.2
+27: 202103       429.9          NA       288.4       429.9
+28: 202104       408.5          NA          NA       408.5
+29: 202105       392.5          NA          NA          NA
+       mes gap0_202106 gap1_202104 gap1_202105 gap1_202106
+     <int>       <num>       <num>       <num>       <num>
+
+=== RESUMEN gap1 (dif vs expansiva) ===
+          estrategia folds meses_medio gan_fijo_media_M dif_fijo_vs_exp_M gan_max_media_M auc_media
+              <char> <int>       <num>            <num>             <num>           <num>     <num>
+ 1:        adv_drop1     3          26            445.9               3.3           453.4   0.91341
+ 2:        lab_drop3     3          24            445.9               3.3           453.0   0.91382
+ 3:        lab_drop1     3          26            444.8               2.2           452.1   0.91356
+ 4:        lab_drop2     3          25            444.4               1.8           453.0   0.91349
+ 5:        expansiva     3          27            442.6               0.0           452.0   0.91333
+ 6:        adv_drop2     3          25            441.8              -0.7           451.1   0.91343
+ 7:        adv_drop3     3          24            441.8              -0.7           450.7   0.91357
+ 8: adv_drop_bottom1     3          26            440.4              -2.2           450.6   0.91271
+ 9: adv_drop_bottom2     3          25            439.6              -2.9           448.6   0.91247
+10: lab_drop_bottom2     3          25            439.6              -2.9           446.1   0.91017
+11: lab_drop_bottom1     3          26            435.6              -7.0           447.0   0.91170
+12:  lab_desde_salto     2           8            502.7             -21.4           506.0   0.91531
+
+=== RESUMEN gap1 sin 202105 ===
+          estrategia folds meses_medio gan_fijo_media_M dif_fijo_vs_exp_M gan_max_media_M auc_media
+              <char> <int>       <num>            <num>             <num>           <num>     <num>
+ 1:        adv_drop1     2          26            530.2               6.0           534.1   0.91860
+ 2:        lab_drop1     2          26            528.5               4.4           532.1   0.91882
+ 3:        lab_drop3     2          24            527.5               3.3           535.5   0.91904
+ 4:        lab_drop2     2          25            526.4               2.2           535.5   0.91843
+ 5:        expansiva     2          27            524.1               0.0           531.9   0.91844
+ 6:        adv_drop2     2          25            522.5              -1.6           532.6   0.91833
+ 7: adv_drop_bottom1     2          26            522.0              -2.2           530.0   0.91755
+ 8: lab_drop_bottom2     2          25            522.0              -2.2           530.8   0.91622
+ 9:        adv_drop3     2          24            521.4              -2.8           532.0   0.91866
+10: adv_drop_bottom2     2          25            519.2              -4.9           528.8   0.91690
+11: lab_drop_bottom1     2          26            519.2              -4.9           530.4   0.91717
+12:  lab_desde_salto     2           8            502.7             -21.4           506.0   0.91531
+
+=== RESUMEN gap0 ===
+          estrategia folds meses_medio gan_fijo_media_M dif_fijo_vs_exp_M gan_max_media_M auc_media
+              <char> <int>       <num>            <num>             <num>           <num>     <num>
+ 1:        expansiva     1          29            467.5               0.0           487.9   0.91443
+ 2: lab_drop_bottom2     1          27            463.1              -4.4           485.7   0.91490
+ 3:        adv_drop1     1          28            458.7              -8.8           486.5   0.91448
+ 4:        adv_drop2     1          27            458.7              -8.8           478.7   0.91473
+ 5:        lab_drop3     1          26            457.6              -9.9           479.7   0.91421
+ 6:        lab_drop1     1          28            455.4             -12.1           475.3   0.91424
+ 7: adv_drop_bottom2     1          27            453.2             -14.3           495.4   0.91376
+ 8: adv_drop_bottom1     1          28            448.8             -18.7           472.8   0.91391
+ 9:        adv_drop3     1          26            446.6             -20.9           478.0   0.91399
+10:        lab_drop2     1          27            443.3             -24.2           479.4   0.91371
+11: lab_drop_bottom1     1          28            440.0             -27.5           465.1   0.91358
+12:  lab_desde_salto     1           6            421.3             -46.2           439.2   0.90912
+DONE_COMP02_ADVERSARIAL

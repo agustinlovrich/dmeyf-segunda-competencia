@@ -1,0 +1,5 @@
+fold,mes_test,variante,n,dif_media,desvio,gana,p
+f1,202106,rotos_todos,10,-1.82,6.79,4,0.333984375
+f1,202106,rotos_todos conservando 202102,10,-1.22,4.85,4,0.431640625
+f3,202104,rotos_todos,10,-9.53,3.55,0,0.001953125
+f3,202104,rotos_todos conservando 202102,10,-3.8,4.34,1,0.013671875

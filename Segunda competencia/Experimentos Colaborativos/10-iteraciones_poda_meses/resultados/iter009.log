@@ -1,0 +1,43 @@
+Aviso:
+package 'lightgbm' was built under R version 4.5.3 
+== comp02 PODA MESES | iter 009 | estrategia sin_202103_202104_202105_10sem | drop {202103 202104 202105 202106} | vigente drop {202105} | nseeds 10 | nthread 12 ==
+CONFIG: hojas 256 | hess 0.04692781 | arboles 1500
+R: R version 4.5.2 (2025-10-31 ucrt) | lightgbm 4.7.0 | inicio 2026-11-16 20:22:08 
+semillas: 467473 754373 564671 248189 373721 437243 905161 391619 289841 961159 
+Aviso:
+In readLines(file.path(PRM$data, "campos.txt")) :
+  incomplete final line found on 'C:/Users/agust/Downloads/comp02_fe762/campos.txt'
+pool: 473200 filas | 39576 BAJA | meses 201901 .. 202106 
+lgb.Dataset listo: 473200 x 762 en 0.0 min
+
+########## vigente (saca {202105}) ##########
+-- vigente | fold test=202106 (gap0) | 28 meses | saca efectivamente {202105} --
+   (cache: 202106_h256_i1500_hasta202104_sin_ninguno_n10 )
+   B2 1098 -> AUC 0.91552 | gan_meseta 492.8 M (k=12351) | gan_max 497.5 M (k=11549) | gan@10000 488.4 | gan_vent 488.3 | sd_sem_meseta 3.60
+
+########## sin_202103_202104_202105_10sem (saca {202103 202104 202105 202106}) ##########
+-- sin_202103_202104_202105_10sem | fold test=202106 (gap0) | 26 meses | saca efectivamente {202103 202104 202105} --
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 1/10 (467473) | 12.1 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 2/10 (754373) | 12.4 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 3/10 (564671) | 11.9 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 4/10 (248189) | 12.0 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 5/10 (373721) | 11.8 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 6/10 (437243) | 11.6 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 7/10 (905161) | 12.2 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 8/10 (391619) | 12.7 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 9/10 (289841) | 12.8 min
+   [202106_h256_i1500_hasta202102_sin_ninguno_n10] semilla 10/10 (961159) | 12.1 min
+   202106_h256_i1500_hasta202102_sin_ninguno_n10 | train 400866 | 124.9 min
+   B2 1098 -> AUC 0.91392 | gan_meseta 500.9 M (k=12811) | gan_max 507.5 M (k=12866) | gan@10000 480.7 | gan_vent 491.5 | sd_sem_meseta 2.25
+
+=== RESULTADO POR FOLD (diferencias contra el vigente en el mismo fold, millones) ===
+                       estrategia   test   tipo meses_train     auc gan_meseta_M envios_meseta gan_max_M gan_fijo_M dif_meseta_M dif_max_M dif_fijo_M dif_par_M t_par sd_semilla_meseta_M
+                           <char>  <int> <char>       <int>   <num>        <num>         <int>     <num>      <num>        <num>     <num>      <num>     <num> <num>               <num>
+1: sin_202103_202104_202105_10sem 202106   gap0          26 0.91392        500.9         12811     507.5      480.7          8.1        10       -7.7      5.06  4.23                2.25
+2:                        vigente 202106   gap0          28 0.91552        492.8         12351     497.5      488.4          0.0         0        0.0      0.00    NA                3.60
+
+=== RESUMEN por tipo de fold ===
+                       estrategia   tipo folds folds_gana dif_meseta_media_M dif_max_media_M gan_meseta_media_M auc_media
+                           <char> <char> <int>      <int>              <num>           <num>              <num>     <num>
+1: sin_202103_202104_202105_10sem   gap0     1          1                8.1              10              500.9   0.91392
+DONE_COMP02_PODA_MESES 2026-11-16 22:27:06 

@@ -1,0 +1,127 @@
+[2026-11-04 15:17:46] LANZADOR: arranco  | NTHREAD=8 | crudo=/home/nicolas_matayoshi/competencia_02_crudo.csv | bucket=gs://nicolas_matayoshi_buckito2026
+[2026-11-04 15:17:46] LANZADOR: intento 1 de 3
+== LOMO test=202106 | nthread=8 | nseeds=10 | envios 9000-14000 ==
+CONFIG FIJA: hojas 256 | hess 0.04692781 | arboles 1500
+semillas: 467473 754373 564671 248189 373721 437243 905161 391619 289841 961159 
+filas: 4707495 | columnas: 154 
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells   1520040   81.2    3010530  160.8   1815479   97.0
+Vcells 736370806 5618.1 1075037592 8201.9 836408198 6381.3
+             used    (Mb) gc trigger    (Mb)   max used    (Mb)
+Ncells    1526412    81.6    3010530   160.8    3010530   160.8
+Vcells 2857112891 21798.1 4633069071 35347.6 2857113500 21798.1
+features para entrenar: 762 
+meses del train: 28 ( 201901 .. 202104 )
+expansiva -> AUC 0.91590 | gan_max 502.5 M (k=12486) | gan_vent 495.0 M | sd semilla 2.88 M | 58.0 min
+tiempo estimado total: ~1624 min (28 modelos mas)
+sin 201901 -> gan_vent 492.2 M | dif -2.8 M | par -2.45 (ee 1.01) | 55.5 min
+sin 201902 -> gan_vent 494.1 M | dif -0.9 M | par -0.69 (ee 0.99) | 55.1 min
+sin 201903 -> gan_vent 493.3 M | dif -1.7 M | par -1.73 (ee 0.85) | 56.0 min
+sin 201904 -> gan_vent 491.9 M | dif -3.1 M | par -2.45 (ee 1.09) | 58.0 min
+sin 201905 -> gan_vent 493.0 M | dif -2.0 M | par -1.48 (ee 0.86) | 57.7 min
+sin 201906 -> gan_vent 488.6 M | dif -6.4 M | par -5.61 (ee 1.26) | 57.0 min
+sin 201907 -> gan_vent 492.9 M | dif -2.1 M | par -1.49 (ee 1.10) | 56.5 min
+sin 201908 -> gan_vent 491.0 M | dif -4.1 M | par -3.73 (ee 0.99) | 56.9 min
+sin 201909 -> gan_vent 490.9 M | dif -4.1 M | par -3.40 (ee 0.89) | 56.8 min
+sin 201910 -> gan_vent 489.9 M | dif -5.1 M | par -4.52 (ee 0.97) | 57.2 min
+sin 201911 -> gan_vent 494.4 M | dif -0.6 M | par -0.62 (ee 0.93) | 56.3 min
+sin 201912 -> gan_vent 487.5 M | dif -7.5 M | par -7.11 (ee 1.01) | 56.2 min
+sin 202001 -> gan_vent 488.5 M | dif -6.5 M | par -6.30 (ee 0.80) | 56.0 min
+sin 202002 -> gan_vent 494.3 M | dif -0.7 M | par -0.51 (ee 0.94) | 56.1 min
+sin 202003 -> gan_vent 494.2 M | dif -0.8 M | par -0.35 (ee 0.72) | 56.3 min
+sin 202004 -> gan_vent 492.7 M | dif -2.3 M | par -1.97 (ee 1.32) | 55.8 min
+sin 202005 -> gan_vent 494.0 M | dif -1.0 M | par -0.44 (ee 1.04) | 56.3 min
+sin 202006 -> gan_vent 493.0 M | dif -2.0 M | par -1.61 (ee 0.93) | 56.9 min
+sin 202007 -> gan_vent 489.3 M | dif -5.7 M | par -5.51 (ee 1.25) | 55.7 min
+sin 202008 -> gan_vent 492.1 M | dif -2.9 M | par -2.38 (ee 0.96) | 55.5 min
+sin 202009 -> gan_vent 493.6 M | dif -1.4 M | par -1.27 (ee 1.13) | 57.0 min
+sin 202010 -> gan_vent 493.0 M | dif -2.1 M | par -1.74 (ee 0.67) | 56.1 min
+sin 202011 -> gan_vent 490.8 M | dif -4.2 M | par -3.58 (ee 0.64) | 58.0 min
+sin 202012 -> gan_vent 490.5 M | dif -4.5 M | par -4.29 (ee 1.16) | 57.2 min
+sin 202101 -> gan_vent 493.3 M | dif -1.8 M | par -1.57 (ee 0.81) | 57.9 min
+sin 202102 -> gan_vent 494.3 M | dif -0.7 M | par -0.70 (ee 0.85) | 56.3 min
+sin 202103 -> gan_vent 491.4 M | dif -3.6 M | par -3.56 (ee 0.97) | 57.1 min
+sin 202104 -> gan_vent 489.3 M | dif -5.7 M | par -5.19 (ee 0.81) | 56.5 min
+
+=== EXPANSIVA: gan_max 502.5 M | gan_vent 495.0 M | AUC 0.91590 ===
+
+=== SACAR DE A UN MES, test 202106 (dif > 0: el mes perjudicaba) ===
+    mes_sacado                               defecto     auc gan_max_M envios gan_vent_M dif_vent_M dif_max_M dif_par_M ee_par_M n_train n_pos minutos t_par
+         <int>                                <char>   <num>     <num>  <int>      <num>      <num>     <num>     <num>    <num>   <int> <int>   <num> <num>
+ 1:     202003           cuarentena: pocos positivos 0.91610     498.8  12301      494.2       -0.8      -3.7     -0.35     0.72  421862 34980    56.3  -0.5
+ 2:     202005                                       0.91578     501.2  10455      494.0       -1.0      -1.3     -0.44     1.04  421274 34498    56.3  -0.4
+ 3:     202002           cuarentena: pocos positivos 0.91547     503.8  11520      494.3       -0.7       1.3     -0.51     0.94  422019 34854    56.1  -0.5
+ 4:     201911                        lags de 201910 0.91570     504.2  11666      494.4       -0.6       1.6     -0.62     0.93  422268 34166    56.3  -0.7
+ 5:     201902                              sin lag2 0.91539     501.1  12299      494.1       -0.9      -1.5     -0.69     0.99  423565 34195    55.1  -0.7
+ 6:     202102                                 zombi 0.91577     502.7  12399      494.3       -0.7       0.2     -0.70     0.85  419407 33719    56.3  -0.8
+ 7:     202009                                       0.91573     504.9  12479      493.6       -1.4       2.4     -1.27     1.13  420632 34625    57.0  -1.1
+ 8:     201905      regla falsa saldo=0 + vars rotas 0.91556     498.5  13231      493.0       -2.0      -4.0     -1.48     0.86  423452 34357    57.7  -1.7
+ 9:     201907                        lags de 201905 0.91606     499.7  10549      492.9       -2.1      -2.8     -1.49     1.10  423205 34340    56.5  -1.4
+10:     202101                                 zombi 0.91559     501.7  12517      493.3       -1.8      -0.9     -1.57     0.81  419759 34077    57.9  -1.9
+11:     202006                         52 vars rotas 0.91571     506.0  11680      493.0       -2.0       3.5     -1.61     0.93  420956 34397    56.9  -1.7
+12:     201903                transferencias muertas 0.91564     500.0  13500      493.3       -1.7      -2.6     -1.73     0.85  423488 34117    56.0  -2.0
+13:     202010                                       0.91615     500.8  11830      493.0       -2.1      -1.8     -1.74     0.67  420462 34540    56.1  -2.6
+14:     202004                  cuarentena (parcial) 0.91602     502.0  14027      492.7       -2.3      -0.6     -1.97     1.32  421541 34668    55.8  -1.5
+15:     202008                        lags de 202006 0.91520     500.8  10948      492.1       -2.9      -1.7     -2.38     0.96  420818 34611    55.5  -2.5
+16:     201901                sin historia (lags NA) 0.91587     497.4  13113      492.2       -2.8      -5.1     -2.45     1.01  423693 34247    55.5  -2.4
+17:     201904                transferencias muertas 0.91529     500.5  11559      491.9       -3.1      -2.0     -2.45     1.09  423550 34240    58.0  -2.2
+18:     201909                                       0.91561     497.8  12698      490.9       -4.1      -4.7     -3.40     0.89  422916 34428    56.8  -3.8
+19:     202103             campana de cierres (mayo) 0.91567     500.0  12897      491.4       -3.6      -2.5     -3.56     0.97  419209 33612    57.1  -3.7
+20:     202011                                 zombi 0.91627     498.5  13073      490.8       -4.2      -4.0     -3.58     0.64  420214 34395    58.0  -5.6
+21:     201908                                       0.91579     500.2  12171      491.0       -4.1      -2.3     -3.73     0.99  423077 34389    56.9  -3.8
+22:     202012         Visa_mpagado distinto + zombi 0.91571     498.0  11812      490.5       -4.5      -4.6     -4.29     1.16  419970 34250    57.2  -3.7
+23:     201910      regla falsa saldo=0 + vars rotas 0.91576     497.8  10817      489.9       -5.1      -4.7     -4.52     0.97  422593 34338    57.2  -4.7
+24:     202104 campana de cierres (mayo, via BAJA+1) 0.91507     498.4  12115      489.3       -5.7      -4.1     -5.19     0.81  418962 33488    56.5  -6.4
+25:     202007                        lags de 202006 0.91564     500.2  12691      489.3       -5.7      -2.3     -5.51     1.25  420809 34435    55.7  -4.4
+26:     201906                        lags de 201905 0.91558     496.6   9582      488.6       -6.4      -5.9     -5.61     1.26  423346 34337    57.0  -4.5
+27:     202001                                       0.91570     495.3  12510      488.5       -6.5      -7.3     -6.30     0.80  421940 34462    56.0  -7.9
+28:     201912                        lags de 201910 0.91515     495.3  11509      487.5       -7.5      -7.2     -7.11     1.01  422015 34192    56.2  -7.0
+    mes_sacado                               defecto     auc gan_max_M envios gan_vent_M dif_vent_M dif_max_M dif_par_M ee_par_M n_train n_pos minutos t_par
+         <int>                                <char>   <num>     <num>  <int>      <num>      <num>     <num>     <num>    <num>   <int> <int>   <num> <num>
+
+=== VEREDICTO POR MES (|t_par| >= 2 y la diferencia del semillerio en el mismo sentido) ===
+    mes_sacado                               defecto       veredicto dif_vent_M dif_par_M t_par
+         <int>                                <char>          <char>      <num>     <num> <num>
+ 1:     202003           cuarentena: pocos positivos no se distingue       -0.8     -0.35  -0.5
+ 2:     202005                                       no se distingue       -1.0     -0.44  -0.4
+ 3:     202002           cuarentena: pocos positivos no se distingue       -0.7     -0.51  -0.5
+ 4:     201911                        lags de 201910 no se distingue       -0.6     -0.62  -0.7
+ 5:     201902                              sin lag2 no se distingue       -0.9     -0.69  -0.7
+ 6:     202102                                 zombi no se distingue       -0.7     -0.70  -0.8
+ 7:     202009                                       no se distingue       -1.4     -1.27  -1.1
+ 8:     201905      regla falsa saldo=0 + vars rotas no se distingue       -2.0     -1.48  -1.7
+ 9:     201907                        lags de 201905 no se distingue       -2.1     -1.49  -1.4
+10:     202101                                 zombi no se distingue       -1.8     -1.57  -1.9
+11:     202006                         52 vars rotas no se distingue       -2.0     -1.61  -1.7
+12:     201903                transferencias muertas           ayuda       -1.7     -1.73  -2.0
+13:     202010                                                 ayuda       -2.1     -1.74  -2.6
+14:     202004                  cuarentena (parcial) no se distingue       -2.3     -1.97  -1.5
+15:     202008                        lags de 202006           ayuda       -2.9     -2.38  -2.5
+16:     201901                sin historia (lags NA)           ayuda       -2.8     -2.45  -2.4
+17:     201904                transferencias muertas           ayuda       -3.1     -2.45  -2.2
+18:     201909                                                 ayuda       -4.1     -3.40  -3.8
+19:     202103             campana de cierres (mayo)           ayuda       -3.6     -3.56  -3.7
+20:     202011                                 zombi           ayuda       -4.2     -3.58  -5.6
+21:     201908                                                 ayuda       -4.1     -3.73  -3.8
+22:     202012         Visa_mpagado distinto + zombi           ayuda       -4.5     -4.29  -3.7
+23:     201910      regla falsa saldo=0 + vars rotas           ayuda       -5.1     -4.52  -4.7
+24:     202104 campana de cierres (mayo, via BAJA+1)           ayuda       -5.7     -5.19  -6.4
+25:     202007                        lags de 202006           ayuda       -5.7     -5.51  -4.4
+26:     201906                        lags de 201905           ayuda       -6.4     -5.61  -4.5
+27:     202001                                                 ayuda       -6.5     -6.30  -7.9
+28:     201912                        lags de 201910           ayuda       -7.5     -7.11  -7.0
+    mes_sacado                               defecto       veredicto dif_vent_M dif_par_M t_par
+         <int>                                <char>          <char>      <num>     <num> <num>
+
+perjudican: 0 | ayudan: 16 | no se distinguen: 12 (de 28 meses)
+por azar se esperan ~1.3 meses con |t| >= 2 entre 28 probados: un mes aislado no alcanza
+
+=== meses con defecto encontrado en la exploracion vs sin defecto ===
+   con_defecto meses dif_vent_media_M perjudican ayudan
+        <lgcl> <int>            <num>      <int>  <int>
+1:        TRUE    22             -3.0          0     12
+2:       FALSE     6             -3.2          0      4
+
+minutos totales: 1642
+DONE_COMP02_LOMO_JUNIO
+[2026-11-05 18:44:00] LANZADOR: TERMINO OK

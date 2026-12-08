@@ -1,0 +1,68 @@
+== comp02 PODA MESES | iter 007 | estrategia sin_2021 | drop {202101 202102 202103 202104 202105 202106} | vigente drop {202105} | nseeds 3 | nthread 12 ==
+CONFIG: hojas 256 | hess 0.04692781 | arboles 1500
+R: R version 4.5.2 (2025-10-31 ucrt) | lightgbm 4.7.0 | inicio 2026-11-16 11:06:45 
+semillas: 467473 754373 564671 
+pool: 473200 filas | 39576 BAJA | meses 201901 .. 202106 
+lgb.Dataset listo: 473200 x 762 en 0.0 min
+
+########## vigente (saca {202105}) ##########
+-- vigente | fold test=202106 (gap1) | 28 meses | saca efectivamente {} --
+   (cache: 202106_h256_i1500_hasta202104_sin_ninguno_n3 )
+   B2 1098 -> AUC 0.91547 | gan_meseta 495.3 M (k=12839) | gan_max 498.8 M (k=13302) | gan@10000 487.3 | gan_vent 490.4 | sd_sem_meseta 1.89
+-- vigente | fold test=202105 (gap1) | 27 meses | saca efectivamente {} --
+   (cache: 202105_h256_i1500_hasta202103_sin_ninguno_n3 )
+   B2 870 -> AUC 0.90326 | gan_meseta 286.0 M (k=9810) | gan_max 293.0 M (k=9386) | gan@10000 286.0 | gan_vent 270.4 | sd_sem_meseta 1.93
+-- vigente | fold test=202104 (gap1) | 26 meses | saca efectivamente {} --
+   (cache: 202104_h256_i1500_hasta202102_sin_ninguno_n3 )
+   B2 1139 -> AUC 0.92106 | gan_meseta 556.5 M (k=10115) | gan_max 562.6 M (k=10702) | gan@10000 553.3 | gan_vent 548.5 | sd_sem_meseta 0.75
+-- vigente | fold test=202106 (gap0) | 28 meses | saca efectivamente {202105} --
+   (cache: 202106_h256_i1500_hasta202104_sin_ninguno_n3 )
+   B2 1098 -> AUC 0.91547 | gan_meseta 495.3 M (k=12839) | gan_max 498.8 M (k=13302) | gan@10000 487.3 | gan_vent 490.4 | sd_sem_meseta 1.89
+
+########## sin_2021 (saca {202101 202102 202103 202104 202105 202106}) ##########
+-- sin_2021 | fold test=202106 (gap1) | 24 meses | saca efectivamente {202101 202102 202103 202104} --
+   [202106_h256_i1500_hasta202012_sin_ninguno_n3] semilla 1/3 (467473) | 10.2 min
+   [202106_h256_i1500_hasta202012_sin_ninguno_n3] semilla 2/3 (754373) | 11.5 min
+   [202106_h256_i1500_hasta202012_sin_ninguno_n3] semilla 3/3 (564671) | 12.2 min
+   202106_h256_i1500_hasta202012_sin_ninguno_n3 | train 365341 | 35.2 min
+   B2 1098 -> AUC 0.91073 | gan_meseta 488.4 M (k=11400) | gan_max 491.9 M (k=11954) | gan@10000 477.4 | gan_vent 482.9 | sd_sem_meseta 1.92
+-- sin_2021 | fold test=202105 (gap1) | 24 meses | saca efectivamente {202101 202102 202103} --
+   [202105_h256_i1500_hasta202012_sin_ninguno_n3] semilla 1/3 (467473) | 13.1 min
+   [202105_h256_i1500_hasta202012_sin_ninguno_n3] semilla 2/3 (754373) | 13.9 min
+   [202105_h256_i1500_hasta202012_sin_ninguno_n3] semilla 3/3 (564671) | 12.8 min
+   202105_h256_i1500_hasta202012_sin_ninguno_n3 | train 365341 | 41.5 min
+   B2 870 -> AUC 0.89589 | gan_meseta 266.6 M (k=8750) | gan_max 270.8 M (k=8713) | gan@10000 268.4 | gan_vent 252.4 | sd_sem_meseta 3.91
+-- sin_2021 | fold test=202104 (gap1) | 24 meses | saca efectivamente {202101 202102} --
+   [202104_h256_i1500_hasta202012_sin_ninguno_n3] semilla 1/3 (467473) | 12.8 min
+   [202104_h256_i1500_hasta202012_sin_ninguno_n3] semilla 2/3 (754373) | 13.2 min
+   [202104_h256_i1500_hasta202012_sin_ninguno_n3] semilla 3/3 (564671) | 15.2 min
+   202104_h256_i1500_hasta202012_sin_ninguno_n3 | train 365341 | 43.3 min
+   B2 1139 -> AUC 0.91652 | gan_meseta 550.7 M (k=9940) | gan_max 554.3 M (k=10202) | gan@10000 551.1 | gan_vent 538.2 | sd_sem_meseta 3.84
+-- sin_2021 | fold test=202106 (gap0) | 24 meses | saca efectivamente {202101 202102 202103 202104 202105} --
+   (cache: 202106_h256_i1500_hasta202012_sin_ninguno_n3 )
+   B2 1098 -> AUC 0.91073 | gan_meseta 488.4 M (k=11400) | gan_max 491.9 M (k=11954) | gan@10000 477.4 | gan_vent 482.9 | sd_sem_meseta 1.92
+
+=== RESULTADO POR FOLD (diferencias contra el vigente en el mismo fold, millones) ===
+   estrategia   test   tipo meses_train     auc gan_meseta_M envios_meseta gan_max_M gan_fijo_M dif_meseta_M dif_max_M dif_fijo_M dif_par_M t_par sd_semilla_meseta_M
+       <char>  <int> <char>       <int>   <num>        <num>         <int>     <num>      <num>        <num>     <num>      <num>     <num> <num>               <num>
+1:   sin_2021 202106   gap0          24 0.91073        488.4         11400     491.9      477.4         -6.9      -6.9       -9.9     -8.63 -6.99                1.92
+2:   sin_2021 202106   gap1          24 0.91073        488.4         11400     491.9      477.4         -6.9      -6.9       -9.9     -8.63 -6.99                1.92
+3:   sin_2021 202105   gap1          24 0.89589        266.6          8750     270.8      268.4        -19.4     -22.2      -17.6    -19.23 -7.01                3.91
+4:   sin_2021 202104   gap1          24 0.91652        550.7          9940     554.3      551.1         -5.8      -8.3       -2.2     -6.63 -2.50                3.84
+5:    vigente 202106   gap0          28 0.91547        495.3         12839     498.8      487.3          0.0       0.0        0.0      0.00    NA                1.89
+6:    vigente 202106   gap1          28 0.91547        495.3         12839     498.8      487.3          0.0       0.0        0.0      0.00    NA                1.89
+7:    vigente 202105   gap1          27 0.90326        286.0          9810     293.0      286.0          0.0       0.0        0.0      0.00    NA                1.93
+8:    vigente 202104   gap1          26 0.92106        556.5         10115     562.6      553.3          0.0       0.0        0.0      0.00    NA                0.75
+
+=== RESUMEN por tipo de fold ===
+   estrategia   tipo folds folds_gana dif_meseta_media_M dif_max_media_M gan_meseta_media_M auc_media
+       <char> <char> <int>      <int>              <num>           <num>              <num>     <num>
+1:   sin_2021   gap0     1          0               -6.9            -6.9              488.4   0.91073
+2:   sin_2021   gap1     3          0              -10.7           -12.5              435.2   0.90771
+
+########## FUTURO 202108 | train 201901..202012 (24 meses) menos {202101 202102 202103 202104 202105 202106} ##########
+   [202108_h256_i1500_hasta202012_sin_ninguno_n3] semilla 1/3 (467473) | 14.3 min
+   [202108_h256_i1500_hasta202012_sin_ninguno_n3] semilla 2/3 (754373) | 14.1 min
+   [202108_h256_i1500_hasta202012_sin_ninguno_n3] semilla 3/3 (564671) | 15.0 min
+   futuro listo en 45.8 min
+DONE_COMP02_PODA_MESES 2026-11-16 13:52:39 

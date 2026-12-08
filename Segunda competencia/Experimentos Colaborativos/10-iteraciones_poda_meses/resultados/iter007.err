@@ -1,0 +1,5 @@
+Aviso:
+package 'lightgbm' was built under R version 4.5.3 
+Aviso:
+In readLines(file.path(PRM$data, "campos.txt")) :
+  incomplete final line found on 'C:/Users/agust/Downloads/comp02_fe762/campos.txt'

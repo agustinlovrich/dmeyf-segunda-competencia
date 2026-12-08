@@ -1,0 +1,3 @@
+descartado
+202105
+gap0: dif=-1.8 t=-2.3 ok=False | gap1 afectados con dano: ninguno ok=True

@@ -1,0 +1,24 @@
+fecha	memLibre	mensaje
+20261129.111820	45.5	Dataset lectura
+20261129.111830	45.7	Data Quality
+20261129.111830	45.7	Feature Engineering Historico START
+20261129.111953	36	Feature Engineering Historico END
+20261129.112002	25.9	HP fijos desde lgbm.fijos del yaml
+20261129.112002	25.9	HP fijos cargados
+20261129.112002	25.9	Final Training semillas (semillerio 100)
+20261129.112002	25.9	Final Training START
+20261129.112835	26.4	Final Training  iter= 1
+20261129.113728	26.4	Final Training  iter= 2
+20261129.114550	26.4	Final Training  iter= 3
+20261129.115446	26.4	Final Training  iter= 4
+20261129.120314	26.4	Final Training  iter= 5
+20261129.121144	26.4	Final Training  iter= 6
+20261129.122011	26.4	Final Training  iter= 7
+20261129.122909	26.4	Final Training  iter= 8
+20261129.123846	26.4	Final Training  iter= 9
+20261129.124717	26.4	Final Training  iter= 10
+20261129.124717	26.4	Final Training END
+20261129.124718	26.4	Final Training Resultados Reportar
+20261129.124718	26.4	Final Training Resultados Cortes
+20261129.124718	26.3	Guardado por semilla + por cliente + recursos
+20261129.124718	26.3	Fin
