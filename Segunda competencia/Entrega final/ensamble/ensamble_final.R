@@ -29,7 +29,7 @@ carpeta <- args[1]
 archivo_crudo <- args[2]
 salida <- args[3]
 
-N_ENVIOS <- 11678   # corte final (ver RESUMEN.txt)
+N_ENVIOS <- 11678   # corte final (ver validacion/validacion_202106.R)
 
 PRIM_AGUSTIN  <- c("238591", "472103", "619477")
 PRIM_PATRICIO <- c("123457", "400009", "849991")
