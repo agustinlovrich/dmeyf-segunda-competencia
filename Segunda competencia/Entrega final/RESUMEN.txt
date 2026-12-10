@@ -1,0 +1,175 @@
+COMPETENCIA 02 DMEyF 2026 - ENTREGA FINAL
+Equipo: Patricio Jarmoluk y Agustin Lovrich
+Archivo entregado: jarmoluk-lovrich.csv (11678 numero_de_cliente de 202108, uno por linea)
+
+
+1. QUE SE ENTREGO
+-----------------
+Ensamble de dos recetas de LightGBM, cada una corrida con 6 semillas primigenias
+(3 mias: 238591, 472103, 619477 y 3 de Patricio: 123457, 400009, 849991):
+
+  H64     arboles chicos (64 arboles x 64 hojas), BO optimizando AUC, sin la variable internet,
+          128 semillas por primigenia.
+  rare64  misma forma de arbol (64 x 64), BO optimizando ganancia, con internet, undersampling
+          del 3% en la BO, 10 semillas por primigenia.
+
+Cada receta promedia las probabilidades de sus 6 primigenias. Despues cada receta se pasa a
+ranking y se promedian los dos rankings (asi pesan igual aunque sus probabilidades esten en
+escalas distintas). Se mandan los 11678 clientes con mejor ranking promedio.
+
+
+2. COMO SE LLEGO (dos pasos por receta y por primigenia)
+--------------------------------------------------------
+Paso 1, validacion en 202106 (con bayesiana):
+  - BO: entrena con 201901 a 202102 y mide en 202104 (202103 queda afuera para simular el
+    hueco de un mes que hay entre los datos y el mes a predecir).
+  - Modelo final con el mejor punto de la BO, predice 202106. Como 202106 tiene clase se mide
+    la ganancia real. Con esto se eligieron las recetas y el ensamble.
+
+Paso 2, produccion 202108 (sin bayesiana):
+  - Se reutilizan los hiperparametros ganadores del paso 1 (la catedra permitio usar los
+    hiperparametros de 202106 para el ensamble final).
+  - Modelo final con 201901 a 202106 (30 meses), predice 202108 (no tiene clase).
+  - Mismas semillas que el paso 1: salen del sorteo con la misma primigenia.
+
+
+3. ARCHIVOS
+-----------
+entrega/jarmoluk-lovrich.csv   la entrega
+validacion/validacion_202106.R compara en 202106 H64, rare64 y el ensamble con 6, 8 y 10
+                               primigenias de rare64, y la curva alrededor del corte (seccion 5).
+ensamble/ensamble_final.R      lee las 12 predicciones de 202108, arma el ranking promedio, corta en
+                               11678, controla que sean clientes de 202108 y graba la entrega.
+                               Reproduce jarmoluk-lovrich.csv byte a byte.
+scripts-agustin/
+  wf-epic.R                    H64: clase ternaria, data quality, lags, BO, semillerio y prediccion
+  config-C2-H64-p*.yaml        H64 paso 1 (202106, con BO)
+  config-C2P-H64-p*.yaml       H64 paso 2 (202108, hp_fijos)
+  rare64.R + config_rare64.yaml            rare64 paso 1 (202106, con BO por ganancia)
+  rare64_prod.R + config_rare64_prod.yaml  rare64 paso 2 (202108, hp_fijos)
+  lanzar.sh, correr.sh         ejecucion en la VM
+  rare64_extra/                produccion 202108 de rare64 para 100193 y 230047 (no entraron)
+  bo_logs/                     BO_log.txt de cada primigenia (origen de los hp_fijos)
+scripts-patricio/              lo que corrio Patricio para sus primigenias, sin modificar
+                               (ver scripts-patricio/README.md)
+
+El dataset no esta en el repo: hace falta competencia_02_crudo.csv en ~/datasets/.
+
+
+4. ESPECIFICACIONES
+-------------------
+Datos
+  competencia_02_crudo.csv, 201901 a 202108. Clase ternaria calculada por el script:
+  CONTINUA, BAJA+1 (no esta el mes siguiente), BAJA+2 (esta el mes siguiente pero no el
+  subsiguiente). Target de entrenamiento: BAJA+1 y BAJA+2 = 1.
+  Ganancia: +1.0725 M por cada BAJA+2 contactado, -0.0275 M por cada otro cliente.
+
+Preparacion (igual en las dos recetas salvo internet)
+  Data quality: si una variable vale 0 en todos los clientes de un mes, pasa a NA en ese mes.
+  Feature engineering: lag1, lag2, delta1 y delta2 de todas las variables numericas, por cliente.
+  Sin lag12, sin tendencias, sin ajuste por inflacion, sin FE intra mes.
+  Columnas para entrenar: 757 en H64 (sin internet), 762 en rare64 (con internet).
+
+                          H64                         rare64
+  Arboles x hojas         64 x 64                     64 x 64
+  feature_fraction        0.5                         0.5
+  feature_fraction_bynode 0.2                         1.0
+  max_bin                 31                          31
+  Hiperparametros BO      learning_rate [0.1, 1.5]    learning_rate [0.1, 1.5]
+                          hessian [0.01, 100] (log2)  hessian [1, 100]
+  Metrica de la BO        AUC en 202104               ganancia suavizada en 202104
+  Datos de la BO          201901-202102, 10% CONTINUA 70% de 201901-202102, 3% CONTINUA
+  Semillas por punto BO   32                          32
+  kmaldicion              3                           4
+  Puntos de la BO         8 al azar + 10 bayesiana    12 al azar + 20 bayesiana
+  Modelo final            10% CONTINUA, 128 semillas  10% CONTINUA, 10 semillas
+                                                      (hessian x 0.10/0.03 por el cambio de undersampling)
+
+kmaldicion: cuando un punto de la BO supera al mejor, se lo vuelve a evaluar con otras tandas
+de semillas y se queda con el peor valor. Evita elegir un punto que salio bien por suerte.
+
+Semillerio: el modelo final es el promedio de muchos LightGBM iguales que solo cambian la
+semilla. Baja la varianza de la prediccion.
+
+Hiperparametros ganadores (mis primigenias, paso 1):
+  H64 238591     learning_rate 0.377  hessian 15.17   (AUC 0.93381)
+  H64 472103     learning_rate 0.343  hessian  4.61   (AUC 0.93389)
+  H64 619477     learning_rate 0.274  hessian  2.49   (AUC 0.93383)
+  rare64 238591  learning_rate 0.371  hessian 13.98   (ganancia BO 563.9 M)
+  rare64 472103  learning_rate 0.392  hessian  8.98   (ganancia BO 559.8 M)
+  rare64 619477  learning_rate 0.215  hessian  7.53   (ganancia BO 558.9 M)
+
+Infraestructura
+  Google Cloud, 2 VMs de 8 vCPU y 128 GB de RAM (la cuota permitia 16 vCPU en total).
+  Resultados por bucket de Cloud Storage; las VMs se apagan solas al terminar.
+  Tiempos aproximados: paso 1 de H64 ~4 h 30 por primigenia (casi todo es la BO);
+  paso 2 de H64 ~40 min; paso 2 de rare64 ~12 min.
+
+
+5. POR QUE ESTA RECETA (validacion en 202106, ganancia en millones)
+--------------------------------------------------------------------
+Medidas: meseta = maximo de la ganancia acumulada suavizada (media movil de 1001 envios);
+promedio = ganancia media en los cortes 9000, 9500, ..., 13000.
+
+                                  meseta   promedio 9k-13k
+  H64, 6 primigenias              510.3    505.0
+  rare64, 6 primigenias           506.9    496.6
+  H64 + rare64 (la entregada)     514.0    504.8
+  (rare64 con las mismas 6 primigenias que H64, ver abajo)
+
+- H64 le gano a A9 (la misma receta con 32 x 32) en las 3 primigenias.
+- Sumar rare64 a H64 sube la meseta (514.0 contra 510.3) y deja casi igual el promedio en los
+  cortes (504.8 contra 505.0). Las dos recetas ordenan distinto (una mide AUC sin internet, la
+  otra ganancia con internet), asi que se compensan errores cerca del corte.
+- Otras recetas probadas que NO mejoraron el ensamble: BF expansiva (con y sin BO), A9,
+  G (arbol grande de 1024 hojas) solo ayudaba cerca de 11000 envios y con una sola primigenia.
+- Mas primigenias es mejor en promedio (baja la varianza), pero es probabilistico: alguna
+  semilla puntual puede dar peor. Por eso las primigenias se fijan antes de mirar resultados.
+
+Cuantas primigenias de rare64 (se corrieron 10, entraron 6):
+Se corrio rare64 con 10 primigenias, 5 de cada uno: las 6 de H64 mas 100193 y 230047 (Agustin)
+y 345643 y 750019 (Patricio). Las 10 tienen bayesiana en 202106 y produccion en 202108.
+Al ensamble entraron solo las 6 que tambien tiene H64.
+
+  rare64 dentro del ensamble        meseta   promedio 9k-13k
+  6 (las mismas de H64, entregado)  514.0    504.8
+  8 (sin 100193 ni 230047)          512.5    503.4
+  10 (todas)                        510.3    501.6
+
+Por que 6:
+- Simetria con H64. H64 es la receta cara (~4 h 30 de bayesiana por primigenia) y tiene 6.
+  Usando las mismas 6 en rare64, cada primigenia aporta las dos recetas y ninguna pesa de mas.
+- En 202106 las 6 dieron la mejor meseta.
+Lo que hay que reconocer: la diferencia entre 6 y 10 (3.7 M) esta dentro del ruido; cambiar
+solo la semilla mueve la ganancia unos 4 a 5 M. En promedio mas primigenias es mejor (baja la
+varianza), asi que elegir por el resultado de 202106 tiene algo de sobreajuste a ese mes. Usar
+las 10 tambien hubiera sido razonable; la razon de fondo es la simetria con H64.
+Las predicciones de 202108 de las 4 primigenias extra estan generadas pero no se usaron.
+La tabla sale de validacion_202106.R, que parte de las predicciones originales de 202106.
+
+Corte (ganancia suavizada del ensamble en 202106, ventana 1001; pico 514.0 en 12349 envios):
+
+  envios   suavizada   distancia al pico   cuanto sube cada 100 envios
+  11300    509.6       -4.4                +0.91
+  11500    510.8       -3.2                +0.72
+  11700    512.5       -1.6                +0.64
+  11800    513.0       -1.0                +0.51
+  11900    513.4       -0.6                +0.34
+  12000    513.8       -0.2                +0.21
+  12200    513.8       -0.2                +0.02
+  12349    514.0       pico                 0
+
+- Hasta ~11700 la curva sube parejo, de 0.6 a 1.3 M cada 100 envios.
+- Entre 11700 y 11800 la subida se corta a la mitad (quiebre) y la curva queda a 1 M del pico:
+  de ahi en adelante casi no se gana nada mas. Con ventana 2001 el quiebre cae en el mismo lugar.
+- El corte se eligio a mano justo antes del quiebre: 11678. No tiene una formula detras; la idea
+  fue no ir hasta el pico de 202106, que puede ser suerte de ese mes, y quedarse donde la curva
+  deja de subir. Si en 202108 la meseta se corre un poco, a la izquierda del pico se pierde poco
+  (la curva es plana) y se evita mandar clientes de mas.
+
+
+6. CONTROLES DE LA ENTREGA
+--------------------------
+- 11678 clientes, entre 8500 y 14000.
+- Todos son numero_de_cliente con foto_mes = 202108 en el dataset original.
+- Sin repetidos ni vacios, un numero por linea, sin encabezado.

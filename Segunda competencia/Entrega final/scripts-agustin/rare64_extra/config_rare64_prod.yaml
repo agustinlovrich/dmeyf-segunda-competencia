@@ -1,0 +1,91 @@
+# config_rare64_prod.yaml (primigenias extra 100193 y 230047)
+# Produccion 202108 de rare64 para las otras dos primigenias que tenian bayesiana hecha.
+# Es la misma configuracion que la de scripts-agustin/, solo cambian las primigenias y sus hp_fijos.
+# Estas predicciones se generaron pero NO entraron en la entrega (ver RESUMEN.txt, seccion 5).
+# Carpetas en la VM.
+directorios:
+  datasets: "~/datasets"
+  exp: "~/exp"
+
+
+# Igual que config_rare64_prod.yaml: train_final 201901 a 202106, future 202108,
+# undersampling 0.03 en la BO y 0.10 en el modelo final, 10 semillas.
+training:
+  semilla_primigenia: [230047]
+  semillas: [230047, 230059, 230063, 230077, 230081, 137363,  284309,	417563,	638417,	873457]
+  train: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102]
+  validate: [202104]
+  train_final: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102,202103,202104,202105,202106]
+  future: [202108]
+  undersampling: 0.03
+  undersampling_final: 0.10
+  hp_conversion: true
+  training_pct: 70
+  cortes: !expr seq(from = 9000, to= 15000, by = 500)
+  semillas_finales: 10
+  campos_excluidos: ["numero_de_cliente", "foto_mes", "clase_ternaria"]
+
+# Bloque de la bayesiana: no se usa en produccion (los hiperparametros vienen de hp_fijos).
+bayesian:
+  exp_name: "rare64prod"
+  kmaldicion: 4
+  ksemillerio: 32
+  repe: 1
+  iteraciones: 20
+  init: 12
+
+# Mismos parametros fijos de LightGBM que rare64 (64 arboles x 64 hojas).
+lgbm:
+  hs:
+    learning_rate: !expr paradox::p_dbl(lower = 0.1, upper = 1.5)
+    min_sum_hessian_in_leaf: !expr paradox::p_dbl(lower = 1.0, upper = 100)
+  fijos:
+    boosting: "gbdt"
+    objective: "binary"
+    metric: "auc"
+    feature_pre_filter: FALSE
+    first_metric_only: FALSE
+    boost_from_average: TRUE
+    force_row_wise: TRUE
+    deterministic: TRUE
+    verbosity: -100
+    max_depth : -1
+    min_gain_to_split : 0
+    lambda_l1 : 0.0
+    lambda_l2 : 0.0
+    max_bin : 31
+    num_threads : 8
+
+    bagging_fraction : 1.0
+    pos_bagging_fraction : 1.0
+    neg_bagging_fraction : 1.0
+    is_unbalance : FALSE
+    scale_pos_weight : 1.0
+
+    drop_rate : 0.1
+    max_drop : 50
+    skip_drop : 0.5
+
+    extra_trees : FALSE
+
+    early_stopping : 0
+    min_data_in_leaf : 0
+    feature_fraction : 0.50
+    feature_fraction_bynode : 1.0
+    learning_rate : 0.005
+
+    num_iterations : 64
+    num_leaves : 64
+    min_sum_hessian_in_leaf : 1.0e-06
+
+notify: ""
+
+# hp_fijos: ganador de la BO en 202106 de cada primigenia (fila de mayor ganancia de su BO_log.txt).
+# Estan antes del ajuste 0.10/0.03, que lo hace el script.
+hp_fijos:
+  "100193":
+    learning_rate: 0.358092572931958
+    min_sum_hessian_in_leaf: 10.4037771536935
+  "230047":
+    learning_rate: 0.381405343611797
+    min_sum_hessian_in_leaf: 3.27104900506749

@@ -1,0 +1,97 @@
+exp_name: "C2-G-H64-p123457"
+
+directorios:  
+  datasets: "~/datasets"
+  exp: "~/exp_epic"
+
+notify: ""   # desactivado
+
+etapa:
+  dataquality: TRUE
+  datadrifting: FALSE
+  FEintrames: FALSE
+  FEhistlags: TRUE
+  FEhisttends: FALSE
+
+# agregado: campos a quitar antes del feature engineering (vacio = Epic tal cual)
+campos_quitar: ["internet"]
+
+# AGREGADO: pesos por mes ('ninguno' = sin pesos)
+pesos:
+  esquema: "ninguno"
+produccion:
+  train_final: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102,202103,202104,202105,202106]
+  future: [202108]
+  undersampling_final: 0.10
+  ranking_BO: [1]  # solo elijo el mejor de la Bayesian Optimization
+  hp_conversion: true
+  semillas_finales: 128
+  cortes: !expr seq(from = 8000, to= 15000, by = 500)
+
+
+training:
+  semilla_primigenia: [123457]
+  train: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102]
+  validate: [202104]
+  undersampling: 0.10
+  campos_excluidos: ["numero_de_cliente", "foto_mes", "clase_ternaria"]
+
+bayesian:
+  kmaldicion: 3
+  ksemillerio: 32
+  repe: 1
+  iteraciones_inteligentes: 10 
+  metrica: "auc"
+
+lgbm:
+  hs:
+    learning_rate: !expr paradox::p_dbl(lower = 0.1, upper = 1.5)
+    min_sum_hessian_in_leaf_log: !expr paradox::p_dbl(lower=  log2(1e-2), upper= log2(100) )
+  fijos:
+    boosting: "gbdt"
+    objective: "binary"
+    metric: "auc"
+    feature_pre_filter: FALSE
+    first_metric_only: FALSE
+    boost_from_average: TRUE
+    force_row_wise: TRUE
+    deterministic: TRUE
+    verbosity: -100
+    max_depth : -1
+    min_gain_to_split : 0
+    lambda_l1 : 0.0
+    lambda_l2 : 0.0
+    max_bin : 31
+    num_threads : 0
+
+    bagging_fraction : 1.0
+    pos_bagging_fraction : 1.0
+    neg_bagging_fraction : 1.0
+    is_unbalance : FALSE
+    scale_pos_weight : 1.0
+
+    drop_rate : 0.1
+    max_drop : 50
+    skip_drop : 0.5
+
+    extra_trees : FALSE
+
+    early_stopping : 0
+    min_data_in_leaf : 0
+    feature_fraction : 0.50
+    feature_fraction_bynode : 0.2
+
+    num_iterations : 64
+    num_leaves : 64
+    learning_rate : 0.02               # se modificara
+    min_sum_hessian_in_leaf : 1.0e-02  # se modificara
+    
+    
+
+
+lag12: FALSE
+
+# BO reutilizada: mejor fila del BO_log original (A9/H64 p123457)
+hp_fijos:
+  learning_rate: 0.382918852671776
+  min_sum_hessian_in_leaf: 11.588612074924

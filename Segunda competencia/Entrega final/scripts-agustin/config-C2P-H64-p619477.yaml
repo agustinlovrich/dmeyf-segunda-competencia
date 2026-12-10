@@ -1,0 +1,122 @@
+# config-C2P-H64-p619477.yaml
+# Paso 2 de H64, primigenia 619477: produccion. Sin bayesiana (hp_fijos al final del archivo),
+# modelo final con 201901-202106 y prediccion de 202108. Se corre con wf-epic.R.
+# Es igual al yaml del paso 1 salvo train_final, future, sin_etiqueta y hp_fijos.
+exp_name: "C2P-H64-p619477"
+
+# Carpetas en la VM: datasets (competencia_02_crudo.csv) y donde se guardan los resultados.
+directorios:
+  datasets: "~/datasets"
+  exp: "~/exp_epic"
+
+notify: ""
+
+# Etapas del workflow que se ejecutan. H64 usa data quality y lags (1 y 2) solamente.
+etapa:
+  dataquality: TRUE
+  datadrifting: FALSE
+  FEintrames: FALSE
+  FEhistlags: TRUE
+  FEhisttends: FALSE
+
+# Variables que se borran antes del feature engineering. internet cambia de comportamiento desde
+# 202010, por eso se saca.
+campos_quitar: ["internet"]
+
+# Sin pesos por mes: todas las filas pesan igual.
+pesos:
+  esquema: "ninguno"
+# MODELO FINAL
+# train_final: 201901 a 202106 (30 meses) | future: mes que se predice
+# undersampling_final: porcentaje de CONTINUA que se conserva (todas las bajas quedan)
+# ranking_BO [1]: usa solo el mejor punto de la BO | semillas_finales: semillerio de 128 modelos
+# hp_conversion: escala min_sum_hessian_in_leaf si cambia el undersampling (aca 0.10 y 0.10, no cambia)
+# cortes: envios donde se reporta la ganancia
+produccion:
+  train_final: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102,202103,202104,202105,202106]
+  future: [202108]
+  # 202108 no tiene clase: el script no calcula ganancia y solo guarda probabilidades.
+  sin_etiqueta: TRUE
+  undersampling_final: 0.10
+  ranking_BO: [1]
+  hp_conversion: true
+  semillas_finales: 128
+  cortes: !expr seq(from = 8000, to= 15000, by = 500)
+
+
+# BAYESIANA: entrena con 201901-202102 y mide en 202104 (202103 queda como hueco, igual que 202107
+# entre 202106 y 202108). semilla_primigenia: de ella salen todas las semillas de la corrida.
+training:
+  semilla_primigenia: [619477]
+  train: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102]
+  validate: [202104]
+  undersampling: 0.10
+  campos_excluidos: ["numero_de_cliente", "foto_mes", "clase_ternaria"]
+
+# kmaldicion 3: un punto que supera al mejor se evalua con 3 tandas de 32 semillas en total y se
+# queda con el peor valor. 8 puntos al azar + 10 elegidos por la bayesiana. Optimiza AUC en 202104.
+bayesian:
+  kmaldicion: 3
+  ksemillerio: 32
+  repe: 1
+  iteraciones_inteligentes: 10
+  metrica: "auc"
+
+# hs: lo que busca la BO. learning_rate entre 0.1 y 1.5; min_sum_hessian_in_leaf en log2, de 0.01 a 100.
+# fijos: el resto de LightGBM. Arboles chicos y pocos: 64 arboles de 64 hojas (de ahi el nombre H64),
+# feature_fraction 0.5 y feature_fraction_bynode 0.2 (cada corte mira pocas variables al azar),
+# max_bin 31, sin regularizacion L1/L2 y min_data_in_leaf 0.
+lgbm:
+  hs:
+    learning_rate: !expr paradox::p_dbl(lower = 0.1, upper = 1.5)
+    min_sum_hessian_in_leaf_log: !expr paradox::p_dbl(lower=  log2(1e-2), upper= log2(100) )
+  fijos:
+    boosting: "gbdt"
+    objective: "binary"
+    metric: "auc"
+    feature_pre_filter: FALSE
+    first_metric_only: FALSE
+    boost_from_average: TRUE
+    force_row_wise: TRUE
+    deterministic: TRUE
+    verbosity: -100
+    max_depth : -1
+    min_gain_to_split : 0
+    lambda_l1 : 0.0
+    lambda_l2 : 0.0
+    max_bin : 31
+    num_threads : 0
+
+    bagging_fraction : 1.0
+    pos_bagging_fraction : 1.0
+    neg_bagging_fraction : 1.0
+    is_unbalance : FALSE
+    scale_pos_weight : 1.0
+
+    drop_rate : 0.1
+    max_drop : 50
+    skip_drop : 0.5
+
+    extra_trees : FALSE
+
+    early_stopping : 0
+    min_data_in_leaf : 0
+    feature_fraction : 0.50
+    feature_fraction_bynode : 0.2
+
+    num_iterations : 64
+    num_leaves : 64
+    learning_rate : 0.02
+    min_sum_hessian_in_leaf : 1.0e-02
+
+
+
+
+# Sin lag12 (el mismo mes del anio anterior).
+lag12: FALSE
+
+# hp_fijos: hiperparametros ganadores de la BO del paso 1 (fila con mayor AUC del BO_log.txt de
+# C2-H64-p619477). Con hp_fijos, wf-epic.R no corre la bayesiana.
+hp_fijos:
+  learning_rate: 0.273778897930405
+  min_sum_hessian_in_leaf: 2.48844025031936
