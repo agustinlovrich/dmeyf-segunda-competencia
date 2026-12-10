@@ -1,7 +1,7 @@
 # config_rare64_prod.yaml (primigenias extra 100193 y 230047)
 # Produccion 202108 de rare64 para las otras dos primigenias que tenian bayesiana hecha.
 # Es la misma configuracion que la de scripts-agustin/, solo cambian las primigenias y sus hp_fijos.
-# Estas predicciones se generaron pero NO entraron en la entrega (ver RESUMEN.txt, seccion 5).
+# Estas predicciones se generaron pero NO entraron en la entrega (ver el README de la entrega).
 # Carpetas en la VM.
 directorios:
   datasets: "~/datasets"

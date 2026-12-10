@@ -27,7 +27,7 @@ Ensamble de dos recetas de LightGBM, cada una corrida con 6 semillas primigenias
 
 La diferencia entre 6 y 10 está dentro del ruido: cambiar solo la semilla mueve la ganancia 4 a 5 M. Usar 10 también hubiera sido razonable. La razón de fondo para quedarse con 6 es la simetría con H64. La tabla sale de [`validacion/validacion_202106.R`](validacion/validacion_202106.R).
 
-[`RESUMEN.txt`](RESUMEN.txt) tiene las especificaciones, los hiperparámetros, la validación en 202106 y la elección del corte.
+Las especificaciones de cada receta están en los yaml y en los comentarios de los scripts. La validación y la elección del corte están en [`validacion/validacion_202106.R`](validacion/validacion_202106.R).
 
 ## Estructura
 
